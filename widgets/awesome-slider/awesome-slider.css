@@ -1,0 +1,381 @@
+/* ==========================================================================
+   AWEA Slider — Zero-Shadow Architectural Hero (v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-slider-wrap {
+	--awea-slr-primary: var(--e-global-color-primary, #111827);
+	--awea-slr-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-slr-text: var(--e-global-color-text, #374151);
+	--awea-slr-accent: var(--e-global-color-accent, #38bdf8);
+	--awea-slr-surface: var(--e-global-color-background, #ffffff);
+	--awea-slr-kb-duration: 8000ms;
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+.awea-slider-wrap *,
+.awea-slider-wrap *::before,
+.awea-slider-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-slr-preset-saas .awea-slider-wrap a.awea-slide-btn-bg:hover {
+	transform: translateY(-2px);
+}
+
+.awea-slr-preset-agency .owl-item.active .awea-slide-bg {
+	transform: scale(1.06);
+}
+
+.awea-slr-preset-corporate .awea-slider-wrap a.awea-slide-btn-bg:hover,
+.awea-slr-preset-corporate .awea-slider-wrap a.awea-slide-btn-border:hover,
+.awea-slr-preset-corporate .awea-slider .owl-nav button:hover {
+	transform: none;
+}
+
+.awea-slr-preset-ecommerce .awea-slider-wrap a.awea-slide-btn-bg {
+	letter-spacing: 0.01em;
+}
+
+.awea-slider {
+	width: 100%;
+	position: relative;
+}
+
+/* 1. Slide Canvas, Ken Burns Layer & Background Overlay */
+.awea-slide-box {
+	position: relative;
+	width: 100%;
+	min-height: 85vh;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+	box-sizing: border-box;
+	z-index: 1;
+}
+
+.awea-slide-bg {
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	background-position: center;
+	z-index: 0;
+	transform: scale(1);
+	transition: transform var(--awea-slr-kb-duration, 8000ms) cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+.awea-slr-kb-yes .owl-item.active .awea-slide-bg {
+	transform: scale(1.07);
+}
+
+.awea-slide-box::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: #0f172a;
+	opacity: 0.55;
+	z-index: 1;
+	pointer-events: none;
+}
+
+/* 2. Slide Content Layout & Active Slide Choreography */
+.awea-slide-content {
+	--awea-slr-justify: center;
+	--awea-slr-ml: auto;
+	--awea-slr-mr: auto;
+
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 140px 60px;
+	text-align: center;
+	box-sizing: border-box;
+	word-break: break-word;
+}
+
+.awea-slide-subtitle,
+.awea-slide-title,
+.awea-slide-desc,
+.awea-slide-btn-row {
+	transition:
+		opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-slr-anim-fade-up .owl-item:not(.active) .awea-slide-subtitle,
+.awea-slr-anim-fade-up .owl-item:not(.active) .awea-slide-title,
+.awea-slr-anim-fade-up .owl-item:not(.active) .awea-slide-desc,
+.awea-slr-anim-fade-up .owl-item:not(.active) .awea-slide-btn-row,
+.awea-slr-anim-blur-fade .owl-item:not(.active) .awea-slide-subtitle,
+.awea-slr-anim-blur-fade .owl-item:not(.active) .awea-slide-title,
+.awea-slr-anim-blur-fade .owl-item:not(.active) .awea-slide-desc,
+.awea-slr-anim-blur-fade .owl-item:not(.active) .awea-slide-btn-row {
+	opacity: 0;
+}
+
+.awea-slr-anim-fade-up .owl-item:not(.active) .awea-slide-subtitle,
+.awea-slr-anim-fade-up .owl-item:not(.active) .awea-slide-title,
+.awea-slr-anim-fade-up .owl-item:not(.active) .awea-slide-desc,
+.awea-slr-anim-fade-up .owl-item:not(.active) .awea-slide-btn-row {
+	transform: translateY(18px);
+}
+
+.awea-slr-anim-blur-fade .owl-item:not(.active) .awea-slide-subtitle,
+.awea-slr-anim-blur-fade .owl-item:not(.active) .awea-slide-title,
+.awea-slr-anim-blur-fade .owl-item:not(.active) .awea-slide-desc,
+.awea-slr-anim-blur-fade .owl-item:not(.active) .awea-slide-btn-row {
+	filter: blur(6px);
+	transform: translateY(14px);
+}
+
+.awea-slr-anim-fade-up .owl-item.active .awea-slide-subtitle,
+.awea-slr-anim-blur-fade .owl-item.active .awea-slide-subtitle {
+	transition-delay: 80ms;
+}
+
+.awea-slr-anim-fade-up .owl-item.active .awea-slide-title,
+.awea-slr-anim-blur-fade .owl-item.active .awea-slide-title {
+	transition-delay: 160ms;
+}
+
+.awea-slr-anim-fade-up .owl-item.active .awea-slide-desc,
+.awea-slr-anim-blur-fade .owl-item.active .awea-slide-desc {
+	transition-delay: 240ms;
+}
+
+.awea-slr-anim-fade-up .owl-item.active .awea-slide-btn-row,
+.awea-slr-anim-blur-fade .owl-item.active .awea-slide-btn-row {
+	transition-delay: 320ms;
+}
+
+.awea-slide-subtitle {
+	display: block;
+	font-size: 1.15rem;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	color: var(--awea-slr-accent);
+	margin-bottom: 16px;
+	line-height: 1.3;
+}
+
+.awea-slider-wrap .awea-slide-title {
+	font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+	font-weight: 900;
+	line-height: 1.15;
+	letter-spacing: -0.025em;
+	color: #ffffff;
+	margin: 0 0 20px 0;
+	word-break: break-word;
+}
+
+.awea-slide-desc {
+	font-size: clamp(1rem, 1.8vw, 1.2rem);
+	line-height: 1.7;
+	color: rgba(255, 255, 255, 0.88);
+	max-width: 720px;
+	margin-top: 0;
+	margin-bottom: 32px;
+	margin-inline-start: var(--awea-slr-ml, auto);
+	margin-inline-end: var(--awea-slr-mr, auto);
+}
+
+/* 3. Action Buttons Row */
+.awea-slide-btn-row {
+	display: flex;
+	align-items: center;
+	justify-content: var(--awea-slr-justify, center);
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.awea-slider-wrap a.awea-slide-btn-bg,
+.awea-slider-wrap a.awea-slide-btn-border {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 14px 32px;
+	border-radius: 100px;
+	font-weight: 700;
+	font-size: 1rem;
+	text-decoration: none !important;
+	box-sizing: border-box;
+	box-shadow: none !important;
+	transition:
+		background-color 0.25s ease,
+		color 0.25s ease,
+		border-color 0.25s ease,
+		transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-slider-wrap a.awea-slide-btn-bg:hover,
+.awea-slider-wrap a.awea-slide-btn-bg:focus-visible,
+.awea-slider-wrap a.awea-slide-btn-border:hover,
+.awea-slider-wrap a.awea-slide-btn-border:focus-visible {
+	transform: translateY(-2px);
+	text-decoration: none !important;
+}
+
+.awea-slider-wrap a.awea-slide-btn-bg:focus-visible,
+.awea-slider-wrap a.awea-slide-btn-border:focus-visible {
+	outline: 2px solid var(--awea-slr-accent);
+	outline-offset: 3px;
+}
+
+/* 4. Owl Carousel Navigation Arrows (Theme-safe button reset) */
+.awea-slider .owl-nav {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	right: 0;
+	transform: translateY(-50%);
+	display: flex;
+	justify-content: space-between;
+	padding: 0 30px;
+	box-sizing: border-box;
+	pointer-events: none;
+	z-index: 10;
+}
+
+.awea-slider .owl-nav button.owl-prev,
+.awea-slider .owl-nav button.owl-next {
+	width: 50px;
+	height: 50px;
+	min-width: 0;
+	min-height: 0;
+	border-radius: 50%;
+	background-color: rgba(255, 255, 255, 0.15) !important;
+	background-image: none !important;
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border: 1px solid rgba(255, 255, 255, 0.2) !important;
+	color: #ffffff !important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	pointer-events: auto;
+	box-shadow: none !important;
+	transition:
+		background-color 0.25s ease,
+		color 0.25s ease,
+		border-color 0.25s ease,
+		transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+	outline: none;
+}
+
+.awea-slider .owl-nav button.owl-prev:hover,
+.awea-slider .owl-nav button.owl-next:hover,
+.awea-slider .owl-nav button.owl-prev:focus-visible,
+.awea-slider .owl-nav button.owl-next:focus-visible {
+	background-color: #ffffff !important;
+	color: #0f172a !important;
+	border-color: #ffffff !important;
+	transform: scale(1.06);
+}
+
+/* 5. Pagination Dots */
+.awea-slider .owl-dots {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	position: absolute;
+	bottom: 30px;
+	left: 0;
+	right: 0;
+	z-index: 10;
+}
+
+.awea-slider .owl-dots button.owl-dot {
+	width: 10px;
+	height: 10px;
+	min-width: 0;
+	min-height: 0;
+	border-radius: 50%;
+	background-color: rgba(255, 255, 255, 0.4);
+	background-image: none !important;
+	border: none !important;
+	box-shadow: none !important;
+	margin: 0;
+	padding: 0 !important;
+	outline: none;
+	cursor: pointer;
+	transition:
+		width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+		background-color 0.25s ease;
+}
+
+.awea-slider .owl-dots button.owl-dot:focus-visible {
+	outline: 2px solid var(--awea-slr-accent);
+	outline-offset: 2px;
+}
+
+.awea-slider .owl-dots button.owl-dot.active {
+	width: 32px;
+	border-radius: 100px;
+	background-color: #ffffff;
+}
+
+/* Accessibility & Mobile (<= 768px) */
+@media (prefers-reduced-motion: reduce) {
+	.awea-slide-bg,
+	.awea-slide-subtitle,
+	.awea-slide-title,
+	.awea-slide-desc,
+	.awea-slide-btn-row,
+	.awea-slider-wrap a.awea-slide-btn-bg,
+	.awea-slider-wrap a.awea-slide-btn-border,
+	.awea-slider .owl-nav button.owl-prev,
+	.awea-slider .owl-nav button.owl-next,
+	.awea-slider .owl-dots button.owl-dot {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.awea-slide-box {
+		min-height: 520px;
+	}
+
+	.awea-slide-content {
+		padding: 80px 20px;
+	}
+
+	.awea-slide-subtitle {
+		font-size: 0.95rem;
+		margin-bottom: 12px;
+	}
+
+	.awea-slide-btn-row {
+		flex-direction: column;
+		width: 100%;
+	}
+
+	.awea-slider-wrap a.awea-slide-btn-bg,
+	.awea-slider-wrap a.awea-slide-btn-border {
+		width: 100%;
+		text-align: center;
+	}
+
+	.awea-slider .owl-nav {
+		display: none;
+	}
+
+	.awea-slider .owl-dots {
+		bottom: 20px;
+	}
+}

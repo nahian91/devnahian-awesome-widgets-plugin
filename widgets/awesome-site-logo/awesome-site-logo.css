@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Awesome Site Logo — Zero-Shadow Architectural Branding (v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-site-logo-outer {
+	--awea-sl-primary: var(--e-global-color-primary, #111827);
+	--awea-sl-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-sl-text: var(--e-global-color-text, #374151);
+	--awea-sl-accent: var(--e-global-color-accent, #6366f1);
+	--awea-sl-surface: var(--e-global-color-background, #ffffff);
+	--awea-sl-align: flex-start;
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-site-logo-outer *,
+.awea-site-logo-outer *::before,
+.awea-site-logo-outer *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-sl-preset-saas .awea-site-logo-wrap a.awe-logo-link:hover {
+	transform: scale(1.025);
+}
+
+.awea-sl-preset-agency .awea-site-logo-wrap a.awea-logo-link:hover {
+	transform: translateY(-2px);
+}
+
+.awea-sl-preset-corporate .awea-site-logo-wrap a.awea-logo-link:hover {
+	transform: none;
+	opacity: 1;
+}
+
+.awea-sl-preset-ecommerce .awea-site-logo-wrap a.awea-logo-link:hover {
+	opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+1. Logo Wrapper, Entrance & Hover Motion
+   -------------------------------------------------------------------------- */
+.awea-site-logo-wrap {
+	display: inline-flex;
+	vertical-align: middle;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-sl-enter-fade-up .awea-site-logo-wrap {
+	animation: aweaSlFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaSlFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.awea-sl-enter-blur-fade .awea-site-logo-wrap {
+	animation: aweaSlBlurFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaSlBlurFade {
+	from {
+		opacity: 0;
+		filter: blur(5px);
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+.awea-site-logo-wrap .awe-logo-link,
+.awea-site-logo-wrap a.awe-logo-link:hover,
+.awea-site-logo-wrap a.awea-logo-link:focus {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	outline: none;
+	transition:
+		transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.25s ease;
+}
+
+.awea-sl-motion-none .awea-site-logo-wrap a.awe-logo-link:hover,
+.awea-sl-motion-none .awea-site-logo-wrap a.awe-logo-link:focus-visible {
+	transform: none;
+}
+
+.awea-sl-motion-scale .awea-site-logo-wrap a.awe-logo-link:hover,
+.awea-sl-motion-scale .awea-site-logo-wrap a.awea-logo-link:focus-visible {
+	transform: scale(1.03);
+}
+
+.awea-sl-motion-lift .awea-site-logo-wrap a.awe-logo-link:hover,
+.awea-sl-motion-lift .awea-site-logo-wrap a.awea-logo-link:focus-visible {
+	transform: translateY(-2px);
+}
+
+.awea-sl-motion-fade .awea-site-logo-wrap a.awe-logo-link:hover,
+.awea-sl-motion-fade .awea-site-logo-wrap a.awea-logo-link:focus-visible {
+	opacity: 0.82;
+}
+
+.awea-site-logo-wrap a.awe-logo-link:focus-visible {
+	outline: 2px solid var(--awea-sl-accent);
+	outline-offset: 4px;
+	border-radius: 6px;
+}
+
+/* Image Framing */
+.awea-site-logo-wrap .awe-image-logo-group {
+	display: inline-flex;
+	align-items: center;
+	position: relative;
+	overflow: visible;
+}
+
+.awea-site-logo-wrap img,
+.awea-site-logo-wrap svg {
+	display: block;
+	height: auto;
+	max-width: 100%;
+	transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+/* Dual / Hover Logo Swap Mechanism */
+.awea-site-logo-wrap .has-hover-logo {
+	position: relative;
+}
+
+.awea-site-logo-wrap .has-hover-logo .awe-hover-logo {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.awea-site-logo-wrap a.awe-logo-link:hover .has-hover-logo img:first-child,
+.awea-site-logo-wrap a.awe-logo-link:hover .has-hover-logo .awe-primary-logo,
+.awea-site-logo-wrap a.awea-logo-link:focus-visible .has-hover-logo img:first-child,
+.awea-site-logo-wrap a.awea-logo-link:focus-visible .has-hover-logo .awe-primary-logo {
+	opacity: 0;
+}
+
+.awea-site-logo-wrap a.awe-logo-link:hover .has-hover-logo .awe-hover-logo,
+.awea-site-logo-wrap a.awea-logo-link:focus-visible .has-hover-logo .awe-hover-logo {
+	opacity: 1;
+}
+
+/* Text Logo & Tagline Styles */
+.awea-site-logo-wrap .awe-text-logo-group {
+	display: flex;
+	flex-direction: column;
+	align-items: var(--awea-sl-align, flex-start);
+}
+
+.awea-site-logo-wrap .awe-logo-title {
+	line-height: 1.1;
+	color: var(--awea-sl-primary);
+	transition: color 0.25s ease;
+}
+
+.awea-site-logo-wrap .awe-logo-tagline {
+	color: var(--awea-sl-text);
+	opacity: 0.8;
+	margin-top: 4px;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+	.awea-site-logo-wrap,
+	.awea-site-logo-wrap a.awea-logo-link,
+	.awea-site-logo-wrap img,
+	.awea-site-logo-wrap svg,
+	.awea-site-logo-wrap .has-hover-logo .awe-hover-logo,
+	.awea-site-logo-wrap .awe-logo-title {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}

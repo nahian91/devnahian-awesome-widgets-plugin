@@ -1,0 +1,357 @@
+/* ==========================================================================
+   Awesome Countdown Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-countdown-wrap {
+	--awea-cd-primary: var(--e-global-color-primary, #111827);
+	--awea-cd-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-cd-text: var(--e-global-color-text, #374151);
+	--awea-cd-accent: var(--e-global-color-accent, #6366f1);
+	--awea-cd-surface: var(--e-global-color-background, #ffffff);
+	--awea-cd-border: color-mix(in srgb, currentColor 12%, transparent);
+	--awea-cd-bar-size: 4px;
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+	text-align: center;
+}
+
+.awea-countdown-wrap *,
+.awea-countdown-wrap *::before,
+.awea-countdown-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-cd-preset-saas .awea-time-cell:hover {
+	box-shadow: 0 18px 34px -14px color-mix(in srgb, var(--awea-cd-accent) 26%, transparent);
+}
+
+.awea-cd-preset-agency .awea-time-cell:hover {
+	transform: translateY(-5px);
+}
+
+.awea-cd-preset-corporate .awea-time-cell:hover,
+.awea-cd-preset-corporate .awea-countdown-wrap .awea-cd-btn:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-cd-preset-ecommerce .awea-countdown-wrap .awea-cd-btn {
+	box-shadow: 0 12px 26px -8px color-mix(in srgb, var(--awea-cd-accent) 45%, transparent);
+}
+
+/* Header */
+.awea-cd-header {
+	margin-bottom: 24px;
+}
+
+.awea-cd-sub {
+	display: block;
+	color: var(--awea-cd-accent);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	margin-bottom: 6px;
+}
+
+.awea-countdown-wrap .awea-cd-title {
+	margin: 0;
+	color: var(--awea-cd-primary);
+}
+
+/* --------------------------------------------------------------------------
+1. Timer Row
+   -------------------------------------------------------------------------- */
+.awea-timer-row {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.awea-timer-row.awea-is-hidden {
+	display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+2. Time Cells, Box Styles & Entrance
+   -------------------------------------------------------------------------- */
+.awea-time-cell {
+	position: relative;
+	overflow: hidden;
+	flex: 1 1 auto;
+	min-width: 120px;
+	max-width: 220px;
+	padding: 28px 20px 24px 20px;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-cd-border);
+	border-radius: 16px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-cd-index, 0) * 65ms), calc(var(--awea-cd-index, 0) * 65ms), calc(var(--awea-cd-index, 0) * 65ms), 0ms, calc(var(--awea-cd-index, 0) * 65ms), calc(var(--awea-cd-index, 0) * 65ms);
+}
+
+.awea-time-cell:hover {
+	transition-delay: 0ms !important;
+}
+
+.awea-cd-enter-fade-up .awea-time-cell:not(.is-visible),
+.awea-cd-enter-blur-fade .awea-time-cell:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-cd-enter-fade-up .awea-time-cell:not(.is-visible) {
+	transform: translateY(14px);
+}
+
+.awea-cd-enter-blur-fade .awea-time-cell:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(10px);
+}
+
+.awea-cd-enter-fade-up .awea-time-cell.is-visible,
+.awea-cd-enter-blur-fade .awea-time-cell.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+.awea-cd-style-tinted .awea-time-cell {
+	background-color: color-mix(in srgb, var(--awea-cd-accent) 10%, transparent);
+	border-color: color-mix(in srgb, var(--awea-cd-accent) 20%, transparent);
+}
+
+/* Split Flip Style */
+.awea-cd-style-split .awea-time-cell {
+	background: linear-gradient(
+		180deg,
+		color-mix(in srgb, currentColor 6%, transparent) 0%,
+		color-mix(in srgb, currentColor 6%, transparent) 49.5%,
+		color-mix(in srgb, currentColor 14%, transparent) 50%,
+		color-mix(in srgb, currentColor 2%, transparent) 50.5%,
+		color-mix(in srgb, currentColor 2%, transparent) 100%
+	);
+}
+
+.awea-cd-style-minimal .awea-time-cell {
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 10px 14px;
+	min-width: auto;
+}
+
+.awea-time-cell:hover {
+	border-color: var(--awea-cd-accent);
+	box-shadow: 0 16px 32px -14px color-mix(in srgb, var(--awea-cd-primary) 12%, transparent);
+}
+
+.awea-cd-motion-lift .awea-time-cell:hover {
+	transform: translateY(-4px);
+}
+
+.awea-cd-motion-scale .awea-time-cell:hover {
+	transform: scale(1.03);
+}
+
+/* Color Line Indicator */
+.awea-cd-accent-bar {
+	display: none;
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: var(--awea-cd-bar-size);
+	background-color: var(--awea-cd-accent);
+	pointer-events: none;
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-cd-bar-top-always .awea-cd-accent-bar,
+.awea-cd-bar-top-hover .awea-cd-accent-bar {
+	display: block;
+	top: 0;
+}
+
+.awea-cd-bar-top-hover .awea-cd-accent-bar {
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+.awea-cd-bar-top-hover .awea-time-cell:hover .awea-cd-accent-bar {
+	transform: scaleX(1);
+}
+
+.awea-cd-bar-bottom-always .awea-cd-accent-bar {
+	display: block;
+	bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+3. Numeric Digits, Tick Pulse & Unit Labels
+   -------------------------------------------------------------------------- */
+.awea-digit {
+	display: block;
+	color: var(--awea-cd-primary);
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: "tnum";
+	transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-digit.is-ticking {
+	animation: aweaCdTick 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes aweaCdTick {
+	0%   { transform: translateY(-3px); opacity: 0.72; }
+	100% { transform: translateY(0); opacity: 1; }
+}
+
+.awea-unit {
+	display: block;
+	color: var(--awea-cd-secondary);
+	line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+4. Separators
+   -------------------------------------------------------------------------- */
+.awea-colon-sep {
+	font-size: 28px;
+	font-weight: 800;
+	color: var(--awea-cd-accent);
+	line-height: 1;
+	user-select: none;
+	flex-shrink: 0;
+}
+
+.awea-cd-blink-yes .awea-colon-sep {
+	animation: aweaCdBlink 1s step-start infinite;
+}
+
+@keyframes aweaCdBlink {
+	50% {
+		opacity: 0.25;
+	}
+}
+
+/* --------------------------------------------------------------------------
+5. Action Button & Expired Notice
+   -------------------------------------------------------------------------- */
+.awea-cd-btn-wrap {
+	margin-top: 28px;
+}
+
+.awea-countdown-wrap .awea-cd-btn {
+	position: relative;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 14px 28px;
+	border-radius: 12px;
+	background-color: var(--awea-cd-accent);
+	color: var(--awea-cd-surface);
+	text-decoration: none !important;
+	box-shadow: none;
+	font-weight: 600;
+	transition: background-color 0.25s ease, color 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-countdown-wrap .awea-cd-btn:hover,
+.awea-countdown-wrap .awea-cd-btn:focus-visible {
+	background-color: var(--awea-cd-primary);
+	color: var(--awea-cd-surface);
+	text-decoration: none !important;
+	transform: translateY(-2px);
+}
+
+.awea-cd-btn-ico {
+	display: inline-flex;
+	align-items: center;
+	line-height: 1;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-cd-btn:hover .awea-cd-btn-ico {
+	transform: translateX(4px);
+}
+
+.awea-cd-btn-ico svg {
+	width: 13px;
+	height: 13px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-cd-btn-ico i {
+	font-size: 13px;
+}
+
+.awea-countdown-expired {
+	display: none;
+	padding: 26px 24px;
+	border-radius: 16px;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-cd-border);
+	color: var(--awea-cd-primary);
+	line-height: 1.4;
+}
+
+.awea-countdown-expired.awea-is-visible {
+	display: block !important;
+}
+
+/* --------------------------------------------------------------------------
+6. Accessibility & Responsive
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-time-cell,
+	.awea-digit,
+	.awea-cd-accent-bar,
+	.awea-colon-sep,
+	.awea-cd-btn {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.awea-timer-row {
+		gap: 10px;
+	}
+
+	.awea-time-cell {
+		min-width: calc(50% - 6px);
+		max-width: calc(50% - 6px);
+		padding: 20px 12px;
+		border-radius: 14px;
+	}
+
+	.awea-cd-style-minimal .awea-time-cell {
+		min-width: auto;
+		max-width: none;
+	}
+
+	.awea-colon-sep {
+		display: none;
+	}
+}

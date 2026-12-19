@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Awesome Step Flow Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-sf-container {
+	--awea-sf-primary: var(--e-global-color-primary, #111827);
+	--awea-sf-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-sf-text: var(--e-global-color-text, #374151);
+	--awea-sf-accent: var(--e-global-color-accent, #6366f1);
+	--awea-sf-surface: var(--e-global-color-background, #ffffff);
+	--awea-sf-border: color-mix(in srgb, currentColor 12%, transparent);
+	--awea-sf-line-size: 2px;
+
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.awea-sf-container *,
+.awea-sf-container *::before,
+.awea-sf-container *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-sf-preset-saas .awea-sf-card-yes .awea-sf-item.awea-sf-featured {
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-sf-active-accent) 26%, transparent);
+}
+
+.awea-sf-preset-agency .awea-sf-item:hover .awea-sf-box {
+	transform: rotate(-4deg) scale(1.06);
+}
+
+.awea-sf-preset-corporate .awea-sf-item:hover,
+.awea-sf-preset-corporate .awea-sf-item:hover .awea-sf-box,
+.awea-sf-preset-corporate .awea-sf-item:hover .awea-sf-num {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-sf-preset-ecommerce .awea-sf-item:hover {
+	border-color: var(--awea-sf-active-accent);
+}
+
+/* Header */
+.awea-sf-header {
+	text-align: center;
+	margin-bottom: 40px;
+}
+
+.awea-sf-eyebrow {
+	display: block;
+	color: var(--awea-sf-accent);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	margin-bottom: 6px;
+}
+
+.awea-sf-container .awea-sf-heading {
+	margin: 0;
+	color: var(--awea-sf-primary);
+}
+
+/* Flow Wrapper */
+.awea-sf-wrap {
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	width: 100%;
+	max-width: 1140px;
+	margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+1. Step Node, Entrance & Hover Effects
+   -------------------------------------------------------------------------- */
+.awea-sf-item {
+	--awea-sf-active-accent: var(--awea-sf-item-accent, var(--awea-sf-accent));
+	--awea-sf-soft-tint: color-mix(in srgb, var(--awea-sf-active-accent) 10%, transparent);
+
+	flex: 1 1 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	position: relative;
+	z-index: 2;
+	min-width: 0;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-sf-index, 0) * 65ms), calc(var(--awea-sf-index, 0) * 65ms), calc(var(--awea-sf-index, 0) * 65ms), 0ms, calc(var(--awea-sf-index, 0) * 65ms), calc(var(--awea-sf-index, 0) * 65ms);
+}
+
+.awea-sf-item:hover {
+	transition-delay: 0ms !important;
+}
+
+.awea-sf-enter-fade-up .awea-sf-item:not(.is-visible),
+.awea-sf-enter-blur-fade .awea-sf-item:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-sf-enter-fade-up .awea-sf-item:not(.is-visible) {
+	transform: translateY(16px);
+}
+
+.awea-sf-enter-blur-fade .awea-sf-item:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(12px);
+}
+
+.awea-sf-enter-fade-up .awea-sf-item.is-visible,
+.awea-sf-enter-blur-fade .awea-sf-item.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+.awea-sf-motion-lift .awea-sf-item:hover {
+	transform: translateY(-5px);
+}
+
+.awea-sf-motion-scale .awea-sf-item:hover {
+	transform: scale(1.02);
+}
+
+/* Optional Card Container Mode */
+.awea-sf-card-yes .awea-sf-item {
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-sf-border);
+	border-radius: 16px;
+	padding: 28px 24px;
+}
+
+.awea-sf-card-yes .awea-sf-item.awea-sf-featured {
+	border-color: var(--awea-sf-active-accent);
+	box-shadow: 0 16px 34px -12px color-mix(in srgb, var(--awea-sf-active-accent) 22%, transparent);
+}
+
+.awea-sf-card-yes .awea-sf-item:hover {
+	border-color: var(--awea-sf-active-accent);
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-sf-primary) 12%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+2. Icon Box, Shapes & Floating Number Badge
+   -------------------------------------------------------------------------- */
+.awea-sf-box {
+	position: relative;
+	width: 76px;
+	height: 76px;
+	border-radius: 18px;
+	background-color: var(--awea-sf-soft-tint);
+	border: 1px solid color-mix(in srgb, var(--awea-sf-active-accent) 18%, transparent);
+	color: var(--awea-sf-active-accent);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease,
+		transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-sf-shape-circle .awea-sf-box {
+	border-radius: 50% !important;
+}
+
+.awea-sf-shape-square .awea-sf-box {
+	border-radius: 0 !important;
+}
+
+.awea-sf-icon-solid .awea-sf-box {
+	background-color: var(--awea-sf-active-accent);
+	border-color: var(--awea-sf-active-accent);
+	color: var(--awea-sf-surface);
+}
+
+.awea-sf-icon-outlined .awea-sf-box {
+	background-color: var(--awea-sf-surface);
+	border-width: 1.5px;
+	border-color: var(--awea-sf-active-accent);
+	color: var(--awea-sf-active-accent);
+}
+
+.awea-sf-box i {
+	font-size: 24px;
+	line-height: 1;
+}
+
+.awea-sf-box svg {
+	width: 24px;
+	height: 24px;
+	display: block;
+	fill: currentColor;
+}
+
+.awea-sf-item:hover .awea-sf-box {
+	background-color: var(--awea-sf-active-accent);
+	border-color: var(--awea-sf-active-accent);
+	color: var(--awea-sf-surface);
+	transform: scale(1.04);
+}
+
+.awea-sf-item:hover .awea-sf-box svg {
+	fill: currentColor;
+}
+
+/* Floating Badge Pill */
+.awea-sf-num {
+	position: absolute;
+	top: -7px;
+	inset-inline-end: -7px;
+	width: 28px;
+	height: 28px;
+	border-radius: 100px;
+	background-color: var(--awea-sf-primary);
+	color: var(--awea-sf-surface);
+	border: 2px solid var(--awea-sf-surface);
+	font-size: 0.75em;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 3;
+	transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-sf-item:hover .awea-sf-num {
+	background-color: var(--awea-sf-active-accent);
+	transform: scale(1.06);
+}
+
+/* --------------------------------------------------------------------------
+3. Connecting Lines (Horizontal Default)
+   -------------------------------------------------------------------------- */
+.awea-sf-line {
+	flex: 0.45;
+	height: var(--awea-sf-line-size);
+	background-color: var(--awea-sf-border);
+	margin-top: 38px;
+	position: relative;
+	min-width: 28px;
+	overflow: hidden;
+	align-self: flex-start;
+}
+
+.awea-sf-line-dashed .awea-sf-line {
+	background-color: transparent !important;
+	border-top: var(--awea-sf-line-size) dashed color-mix(in srgb, currentColor 22%, transparent);
+	height: 0 !important;
+}
+
+.awea-sf-line-solid .awea-sf-line,
+.awea-sf-line-arrow .awea-sf-line {
+	background-color: var(--awea-sf-accent);
+	overflow: visible;
+}
+
+.awea-sf-line-arrow .awea-sf-line-arrow {
+	position: absolute;
+	inset-inline-end: -1px;
+	top: 50%;
+	width: 8px;
+	height: 8px;
+	border-top: var(--awea-sf-line-size) solid var(--awea-sf-accent);
+	border-right: var(--awea-sf-line-size) solid var(--awea-sf-accent);
+	transform: translateY(-50%) rotate(45deg);
+}
+
+.awea-sf-beam {
+	position: absolute;
+	inset: 0;
+	background-color: var(--awea-sf-accent);
+	animation: aweaSfFlowH 3s infinite cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes aweaSfFlowH {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(100%);
+	}
+}
+
+/* --------------------------------------------------------------------------
+4. Typography Body & Link
+   -------------------------------------------------------------------------- */
+.awea-sf-body {
+	margin-top: 20px;
+	padding: 0 10px;
+	width: 100%;
+}
+
+.awea-sf-subtitle {
+	display: block;
+	font-size: 0.78em;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: var(--awea-sf-accent);
+	margin-bottom: 4px;
+}
+
+.awea-sf-container .awea-sf-title {
+	margin: 0 0 8px 0;
+	color: var(--awea-sf-primary);
+	word-break: break-word;
+	transition: color 0.25s ease;
+}
+
+.awea-sf-container .awea-sf-title a,
+.awea-sf-container .awea-sf-title a:hover,
+.awea-sf-container .awea-sf-title a:focus {
+	color: inherit;
+	text-decoration: none !important;
+	box-shadow: none !important;
+}
+
+.awea-sf-container .awea-sf-title a:focus-visible {
+	outline: 2px solid var(--awea-sf-active-accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.awea-sf-item:hover .awea-sf-title,
+.awea-sf-item:hover .awea-sf-title a {
+	color: var(--awea-sf-active-accent);
+}
+
+.awea-sf-desc {
+	margin: 0;
+	color: var(--awea-sf-text);
+	word-break: break-word;
+}
+
+.awea-sf-container a.awea-sf-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 12px;
+	font-size: 0.88em;
+	font-weight: 600;
+	color: var(--awea-sf-active-accent);
+	text-decoration: none !important;
+	box-shadow: none !important;
+	transition: color 0.25s ease;
+}
+
+.awea-sf-container a.awea-sf-cta:hover,
+.awea-sf-container a.awea-sf-cta:focus-visible {
+	color: var(--awea-sf-primary);
+	text-decoration: none !important;
+}
+
+.awea-sf-cta svg {
+	width: 13px;
+	height: 13px;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-sf-cta:hover svg,
+.awea-sf-cta:focus-visible svg {
+	transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+5. Vertical Roadmap Direction Mode
+   -------------------------------------------------------------------------- */
+.awea-sf-dir-vertical .awea-sf-wrap {
+	flex-direction: column;
+	align-items: stretch;
+	max-width: 680px;
+}
+
+.awea-sf-dir-vertical .awea-sf-item {
+	flex: none;
+	flex-direction: row;
+	align-items: flex-start;
+	text-align: left;
+	gap: 20px;
+}
+
+.awea-sf-dir-vertical .awea-sf-body {
+	margin-top: 4px;
+	padding: 0;
+}
+
+.awea-sf-dir-vertical .awea-sf-line {
+	flex: none;
+	width: var(--awea-sf-line-size);
+	height: 36px;
+	min-width: 0;
+	margin: 10px 0 10px 37px;
+	align-self: flex-start;
+}
+
+.awea-sf-dir-vertical.awea-sf-card-yes .awea-sf-line {
+	margin-inline-start: 61px;
+}
+
+.awea-sf-dir-vertical.awea-sf-line-dashed .awea-sf-line {
+	border-top: none;
+	border-left: var(--awea-sf-line-size) dashed color-mix(in srgb, currentColor 22%, transparent);
+	width: 0 !important;
+}
+
+.awea-sf-dir-vertical.awea-sf-line-arrow .awea-sf-line-arrow {
+	right: auto;
+	top: auto;
+	bottom: -1px;
+	left: 50%;
+	transform: translateX(-50%) rotate(135deg);
+}
+
+.awea-sf-dir-vertical .awea-sf-beam {
+	animation: aweaSfFlowV 3s infinite cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes aweaSfFlowV {
+	0% {
+		transform: translateY(-100%);
+	}
+	100% {
+		transform: translateY(100%);
+	}
+}
+
+/* --------------------------------------------------------------------------
+6. Accessibility & Responsive Stacking
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-sf-beam {
+		animation: none !important;
+	}
+
+	.awea-sf-item,
+	.awea-sf-box,
+	.awea-sf-num,
+	.awea-sf-cta svg {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 850px) {
+	.awea-sf-dir-horizontal .awea-sf-wrap {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.awea-sf-dir-horizontal .awea-sf-item {
+		flex: none;
+		width: 100%;
+		max-width: 440px;
+	}
+
+	.awea-sf-dir-horizontal .awea-sf-line {
+		flex: none;
+		width: var(--awea-sf-line-size);
+		height: 34px;
+		margin: 12px auto !important;
+		min-width: 0;
+		align-self: center;
+	}
+
+	.awea-sf-dir-horizontal.awea-sf-line-dashed .awea-sf-line {
+		border-top: none;
+		border-left: var(--awea-sf-line-size) dashed color-mix(in srgb, currentColor 22%, transparent);
+		width: 0 !important;
+	}
+
+	.awea-sf-dir-horizontal.awea-sf-line-arrow .awea-sf-line-arrow {
+		right: auto;
+		top: auto;
+		bottom: -1px;
+		left: 50%;
+		transform: translateX(-50%) rotate(135deg);
+	}
+
+	.awea-sf-dir-horizontal .awea-sf-beam {
+		animation: aweaSfFlowV 3s infinite cubic-bezier(0.22, 1, 0.36, 1);
+	}
+}

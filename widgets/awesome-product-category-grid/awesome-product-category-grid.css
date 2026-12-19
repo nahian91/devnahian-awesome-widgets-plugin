@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Awesome Product Category Grid Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-product-category-grid-wrap {
+	--awea-pcg-primary: var(--e-global-color-primary, #111827);
+	--awea-pcg-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-pcg-text: var(--e-global-color-text, #374151);
+	--awea-pcg-accent: var(--e-global-color-accent, #6366f1);
+	--awea-pcg-surface: var(--e-global-color-background, #ffffff);
+	--awea-pcg-border: color-mix(in srgb, currentColor 12%, transparent);
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-product-category-grid-wrap *,
+.awea-product-category-grid-wrap *::before,
+.awea-product-category-grid-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-pcg-preset-saas .awea-product-category-grid-wrap a.awea-cat-card:hover {
+	box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--awea-pcg-accent) 24%, transparent);
+}
+
+.awea-pcg-preset-agency .awea-product-category-grid-wrap a.awea-cat-card:hover .awea-cat-image {
+	transform: scale(1.06) rotate(-1deg);
+}
+
+.awea-pcg-preset-corporate .awea-product-category-grid-wrap a.awea-cat-card:hover,
+.awea-pcg-preset-corporate .awea-product-category-grid-wrap a.awea-cat-card:hover .awea-cat-image,
+.awea-pcg-preset-corporate .awea-product-category-grid-wrap a.awea-cat-card:hover .awea-view-collection::after {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-pcg-preset-ecommerce .awea-product-category-grid-wrap .awea-view-collection {
+	font-weight: 600;
+}
+
+.awea-product-category-grid-wrap .awea-grid-wrapper {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 24px;
+	row-gap: 24px;
+	width: 100%;
+	align-items: stretch;
+}
+
+.awea-product-category-grid-wrap .awea-grid-item {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	transition:
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-pcg-index, 0) * 60ms);
+}
+
+.awea-pcg-enter-fade-up .awea-product-category-grid-wrap .awea-grid-item:not(.is-visible),
+.awea-pcg-enter-blur-fade .awea-product-category-grid-wrap .awea-grid-item:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-pcg-enter-fade-up .awea-product-category-grid-wrap .awea-grid-item:not(.is-visible) {
+	transform: translateY(16px);
+}
+
+.awea-pcg-enter-blur-fade .awea-product-category-grid-wrap .awea-grid-item:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(12px);
+}
+
+.awea-pcg-enter-fade-up .awea-product-category-grid-wrap .awea-grid-item.is-visible,
+.awea-pcg-enter-blur-fade .awea-product-category-grid-wrap .awea-grid-item.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+/* Shared Card Shell (Theme-safe link reset) */
+.awea-product-category-grid-wrap a.awea-cat-card,
+.awea-product-category-grid-wrap a.awea-cat-card:hover,
+.awea-product-category-grid-wrap a.awea-cat-card:focus {
+	position: relative;
+	overflow: hidden;
+	text-decoration: none !important;
+	box-shadow: none;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	isolation: isolate;
+	border-radius: 20px;
+	border: 1px solid var(--awea-pcg-border);
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-product-category-grid-wrap a.awea-cat-card:focus-visible {
+	outline: 2px solid var(--awea-pcg-accent);
+	outline-offset: 2px;
+}
+
+.awea-product-category-grid-wrap a.awea-cat-card:hover {
+	border-color: var(--awea-pcg-accent);
+	box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--awea-pcg-primary) 16%, transparent);
+}
+
+.awea-pcg-motion-lift .awea-product-category-grid-wrap a.awea-cat-card:hover {
+	transform: translateY(-6px);
+}
+
+.awea-pcg-motion-scale .awea-product-category-grid-wrap a.awea-cat-card:hover {
+	transform: scale(1.02);
+}
+
+.awea-product-category-grid-wrap .awea-cat-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+	display: block;
+}
+
+.awea-product-category-grid-wrap a.awea-cat-card:hover .awea-cat-image {
+	transform: scale(1.05);
+}
+
+/* ==========================================================================
+   MODE 1: Overlay Info Box (On Photo)
+   ========================================================================== */
+.awea-pcg-style-overlay .awea-product-category-grid-wrap a.awea-cat-card {
+	display: block;
+	height: 480px;
+	background-color: #0f172a;
+}
+
+.awea-pcg-style-overlay .awea-cat-media {
+	width: 100%;
+	height: 100%;
+}
+
+.awea-pcg-style-overlay .awea-product-category-grid-wrap a.awea-cat-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background: linear-gradient(to bottom, transparent 30%, rgba(15, 23, 42, 0.9) 100%);
+	transition: opacity 0.4s ease;
+}
+
+.awea-pcg-style-overlay .awea-cat-image {
+	filter: grayscale(15%) brightness(0.9);
+}
+
+.awea-pcg-style-overlay .awea-product-category-grid-wrap a.awea-cat-card:hover .awea-cat-image {
+	filter: grayscale(0%) brightness(1);
+}
+
+.awea-pcg-style-overlay .awea-cat-info {
+	position: absolute;
+	bottom: 20px;
+	inset-inline-start: 20px;
+	inset-inline-end: 20px;
+	padding: 22px;
+	background-color: rgba(15, 23, 42, 0.72);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 14px;
+	z-index: 2;
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	transition:
+		background-color 0.3s ease,
+		border-color 0.3s ease,
+		transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-pcg-style-overlay .awea-product-category-grid-wrap a.awea-cat-card:hover .awea-cat-info {
+	background-color: rgba(15, 23, 42, 0.84);
+	border-color: rgba(255, 255, 255, 0.28);
+	transform: translateY(-2px);
+}
+
+.awea-pcg-style-overlay .awea-cat-kicker {
+	color: rgba(255, 255, 255, 0.7);
+}
+
+.awea-pcg-style-overlay .awea-cat-title {
+	color: #ffffff;
+}
+
+.awea-pcg-style-overlay .awea-view-collection {
+	color: #ffffff;
+}
+
+/* ==========================================================================
+   MODE 2: Clean Card (Text Below Photo)
+   ========================================================================== */
+.awea-pcg-style-editorial .awea-product-category-grid-wrap a.awea-cat-card {
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.awea-pcg-style-editorial .awea-cat-media {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.awea-pcg-style-editorial .awea-cat-info {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	padding: 22px;
+}
+
+.awea-pcg-style-editorial .awea-cat-kicker {
+	color: var(--awea-pcg-accent);
+}
+
+.awea-pcg-style-editorial .awea-cat-title {
+	color: var(--awea-pcg-primary);
+}
+
+.awea-pcg-style-editorial .awea-view-collection {
+	color: var(--awea-pcg-accent);
+	margin-top: auto;
+}
+
+/* ==========================================================================
+   Shared Typography & Action Link
+   ========================================================================== */
+.awea-product-category-grid-wrap .awea-cat-kicker {
+	display: block;
+	margin-bottom: 6px;
+	line-height: 1.2;
+}
+
+.awea-product-category-grid-wrap .awea-cat-title {
+	margin: 0 0 14px 0;
+	line-height: 1.25;
+	word-break: break-word;
+}
+
+.awea-product-category-grid-wrap .awea-view-collection {
+	display: inline-flex;
+	align-items: center;
+	opacity: 0.88;
+	transition:
+		opacity 0.25s ease,
+		transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+	line-height: 1.2;
+}
+
+.awea-product-category-grid-wrap .awea-view-collection::after {
+	content: "→";
+	margin-inline-start: 8px;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-product-category-grid-wrap a.awea-cat-card:hover .awea-view-collection {
+	opacity: 1;
+}
+
+.awea-product-category-grid-wrap a.awea-cat-card:hover .awea-view-collection::after {
+	transform: translateX(4px);
+}
+
+/* Accessibility & Responsive */
+@media (prefers-reduced-motion: reduce) {
+	.awea-product-category-grid-wrap .awea-grid-item,
+	.awea-product-category-grid-wrap a.awea-cat-card,
+	.awea-product-category-grid-wrap .awea-cat-image,
+	.awea-product-category-grid-wrap .awea-cat-info,
+	.awea-product-category-grid-wrap .awea-view-collection::after {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.awea-pcg-style-overlay .awea-cat-info {
+		padding: 16px;
+		bottom: 12px;
+		inset-inline-start: 12px;
+		inset-inline-end: 12px;
+		border-radius: 12px;
+	}
+
+	.awea-product-category-grid-wrap .awea-view-collection {
+		opacity: 1;
+	}
+}

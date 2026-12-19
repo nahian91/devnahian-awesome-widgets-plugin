@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Awesome Team Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-tm-grid {
+	--awea-tm-primary: var(--e-global-color-primary, #111827);
+	--awea-tm-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-tm-text: var(--e-global-color-text, #374151);
+	--awea-tm-accent: var(--e-global-color-accent, #6366f1);
+	--awea-tm-surface: var(--e-global-color-background, #ffffff);
+	--awea-tm-border: color-mix(in srgb, currentColor 12%, transparent);
+
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 24px;
+	row-gap: 24px;
+	width: 100%;
+	box-sizing: border-box;
+	align-items: stretch;
+}
+
+.awea-tm-grid *,
+.awea-tm-grid *::before,
+.awea-tm-grid *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-tm-preset-saas .awea-tm-card.awea-tm-featured {
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-tm-active-accent) 26%, transparent);
+}
+
+.awea-tm-preset-agency .awea-tm-card:hover .awea-tm-media img {
+	transform: scale(1.06) rotate(-1deg);
+}
+
+.awea-tm-preset-corporate .awea-tm-card:hover,
+.awea-tm-preset-corporate .awea-tm-card:hover .awea-tm-media img,
+.awea-tm-preset-corporate .awea-tm-card a.awea-tm-soc-btn:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-tm-preset-ecommerce .awea-tm-card:hover {
+	border-color: var(--awea-tm-active-accent);
+	box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--awea-tm-active-accent) 24%, transparent);
+}
+
+.awea-tm-card {
+	--awea-tm-active-accent: var(--awea-tm-item-accent, var(--awea-tm-accent));
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	width: 100%;
+	padding: 12px;
+	border-radius: 20px;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-tm-border);
+	overflow: hidden;
+	box-sizing: border-box;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-tm-index, 0) * 65ms), calc(var(--awea-tm-index, 0) * 65ms), calc(var(--awea-tm-index, 0) * 65ms), 0ms, calc(var(--awea-tm-index, 0) * 65ms), calc(var(--awea-tm-index, 0) * 65ms);
+}
+
+.awea-tm-card:hover {
+	transition-delay: 0ms !important;
+	border-color: var(--awea-tm-active-accent);
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-tm-primary) 14%, transparent);
+}
+
+.awea-tm-enter-fade-up .awea-tm-card:not(.is-visible),
+.awea-tm-enter-blur-fade .awea-tm-card:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-tm-enter-fade-up .awea-tm-card:not(.is-visible) {
+	transform: translateY(16px);
+}
+
+.awea-tm-enter-blur-fade .awea-tm-card:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(12px);
+}
+
+.awea-tm-enter-fade-up .awea-tm-card.is-visible,
+.awea-tm-enter-blur-fade .awea-tm-card.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+.awea-tm-card.awea-tm-featured {
+	border-color: var(--awea-tm-active-accent);
+	box-shadow: 0 16px 34px -12px color-mix(in srgb, var(--awea-tm-active-accent) 22%, transparent);
+}
+
+.awea-tm-motion-lift .awea-tm-card:hover {
+	transform: translateY(-6px);
+}
+
+.awea-tm-motion-scale .awea-tm-card:hover {
+	transform: scale(1.02);
+}
+
+/* 1. Photo Canvas */
+.awea-tm-media {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	border-radius: 14px;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	flex-shrink: 0;
+}
+
+.awea-tm-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.awea-tm-card:hover .awea-tm-media img {
+	transform: scale(1.04);
+}
+
+/* Department Pill Badge */
+.awea-tm-badge {
+	position: absolute;
+	top: 12px;
+	inset-inline-start: 12px;
+	z-index: 2;
+	padding: 5px 12px;
+	border-radius: 100px;
+	background-color: var(--awea-tm-primary);
+	border: 1px solid color-mix(in srgb, var(--awea-tm-surface) 18%, transparent);
+	color: var(--awea-tm-surface);
+	font-size: 0.72em;
+	line-height: 1.2;
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	user-select: none;
+}
+
+.awea-tm-card .awea-tm-name a,
+.awea-tm-card .awea-tm-name a:hover,
+.awea-tm-card .awea-tm-name a:focus {
+	color: inherit;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	transition: color 0.25s ease;
+}
+
+.awea-tm-card .awea-tm-name a:hover,
+.awea-tm-card .awea-tm-name a:focus-visible {
+	color: var(--awea-tm-active-accent);
+}
+
+/* ==========================================================================
+   MODE 1: Overlay Info Box (Default)
+   ========================================================================== */
+.awea-tm-style-overlay .awea-tm-scrim {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(15, 23, 42, 0) 42%, rgba(15, 23, 42, 0.86) 100%);
+	pointer-events: none;
+	z-index: 1;
+}
+
+.awea-tm-style-overlay .awea-tm-panel {
+	position: absolute;
+	left: 22px;
+	right: 22px;
+	bottom: 22px;
+	padding: 18px;
+	border-radius: 14px;
+	background-color: rgba(15, 23, 42, 0.78);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	text-align: center;
+	z-index: 2;
+	box-sizing: border-box;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-tm-style-overlay .awea-tm-card:hover .awea-tm-panel {
+	transform: translateY(-2px);
+}
+
+.awea-tm-style-overlay .awea-tm-name {
+	color: #ffffff;
+	margin: 0 0 4px 0;
+	line-height: 1.25;
+}
+
+.awea-tm-style-overlay .awea-tm-role {
+	display: block;
+	color: var(--awea-tm-active-accent);
+	margin-bottom: 8px;
+}
+
+.awea-tm-style-overlay .awea-tm-bio {
+	color: rgba(255, 255, 255, 0.82);
+	margin: 0;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.awea-tm-style-overlay .awea-tm-socials {
+	max-height: 0;
+	opacity: 0;
+	overflow: hidden;
+	margin-top: 0;
+	transition:
+		max-height 0.35s ease,
+		opacity 0.3s ease,
+		margin-top 0.35s ease;
+}
+
+.awea-tm-style-overlay .awea-tm-card:hover .awea-tm-socials,
+.awea-tm-style-overlay .awea-tm-card:focus-within .awea-tm-socials,
+.awea-tm-style-overlay.awea-tm-dock-open-yes .awea-tm-socials {
+	max-height: 54px;
+	opacity: 1;
+	margin-top: 14px;
+}
+
+.awea-tm-style-overlay a.awea-tm-soc-btn {
+	background-color: rgba(255, 255, 255, 0.12);
+	border-color: rgba(255, 255, 255, 0.2);
+	color: #ffffff;
+}
+
+/* ==========================================================================
+   MODE 2: Clean Card (Text Below Photo)
+   ========================================================================== */
+.awea-tm-style-editorial .awea-tm-scrim {
+	display: none;
+}
+
+.awea-tm-style-editorial .awea-tm-panel {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	padding: 20px 10px 10px 10px;
+	text-align: left;
+	box-sizing: border-box;
+}
+
+.awea-tm-style-editorial .awea-tm-name {
+	color: var(--awea-tm-primary);
+	margin: 0 0 4px 0;
+	line-height: 1.25;
+}
+
+.awea-tm-style-editorial .awea-tm-role {
+	display: block;
+	color: var(--awea-tm-active-accent);
+	margin-bottom: 10px;
+}
+
+.awea-tm-style-editorial .awea-tm-bio {
+	color: var(--awea-tm-text);
+	margin: 0 0 18px 0;
+}
+
+.awea-tm-style-editorial .awea-tm-socials {
+	justify-content: flex-start;
+	margin-top: auto;
+}
+
+.awea-tm-style-editorial a.awea-tm-soc-btn {
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	border-color: var(--awea-tm-border);
+	color: var(--awea-tm-primary);
+}
+
+/* ==========================================================================
+   Shared Social Buttons (Theme-safe link reset)
+   ========================================================================== */
+.awea-tm-socials {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+}
+
+.awea-tm-card a.awea-tm-soc-btn {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	flex-shrink: 0;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease,
+		transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-tm-card a.awea-tm-soc-btn:focus-visible {
+	outline: 2px solid var(--awea-tm-active-accent);
+	outline-offset: 2px;
+}
+
+.awea-tm-card a.awea-tm-soc-btn i,
+.awea-tm-card a.awea-tm-soc-btn svg {
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+	display: block;
+	fill: currentColor;
+	line-height: 1;
+}
+
+.awea-tm-card a.awea-tm-soc-btn:hover,
+.awea-tm-card a.awea-tm-soc-btn:focus-visible {
+	background-color: var(--awea-tm-active-accent);
+	border-color: var(--awea-tm-active-accent);
+	color: var(--awea-tm-surface);
+	text-decoration: none !important;
+	transform: translateY(-2px);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+	.awea-tm-card,
+	.awea-tm-media img,
+	.awea-tm-panel,
+	.awea-tm-socials,
+	.awea-tm-card a.awea-tm-soc-btn {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+/* Mobile (<= 767px) */
+@media (max-width: 767px) {
+	.awea-tm-style-overlay .awea-tm-panel {
+		left: 18px;
+		right: 18px;
+		bottom: 18px;
+		padding: 14px;
+	}
+
+	.awea-tm-style-overlay .awea-tm-socials {
+		max-height: 50px !important;
+		opacity: 1 !important;
+		margin-top: 10px !important;
+	}
+}

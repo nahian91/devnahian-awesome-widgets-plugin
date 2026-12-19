@@ -1,0 +1,654 @@
+/* ==========================================================================
+   Awesome Business Hours Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-bh-root {
+	--awea-bh-primary: var(--e-global-color-primary, #111827);
+	--awea-bh-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-bh-text: var(--e-global-color-text, #374151);
+	--awea-bh-accent: var(--e-global-color-accent, #6366f1);
+	--awea-bh-surface: var(--e-global-color-background, #ffffff);
+	--awea-bh-bar-size: 4px;
+
+	/* Default: Auto (Site Colors) */
+	--awea-bh-bg: color-mix(in srgb, currentColor 3%, transparent);
+	--awea-bh-panel-bg: color-mix(in srgb, currentColor 4%, transparent);
+	--awea-bh-border: color-mix(in srgb, currentColor 12%, transparent);
+	--awea-bh-divider: color-mix(in srgb, currentColor 10%, transparent);
+	--awea-bh-title: var(--awea-bh-primary);
+	--awea-bh-desc: var(--awea-bh-text);
+	--awea-bh-muted: var(--awea-bh-secondary);
+	--awea-bh-day: var(--awea-bh-primary);
+	--awea-bh-time: var(--awea-bh-text);
+	--awea-bh-today-time: var(--awea-bh-primary);
+	--awea-bh-ico-bg: color-mix(in srgb, var(--awea-bh-accent) 10%, transparent);
+	--awea-bh-ico-border: color-mix(in srgb, var(--awea-bh-accent) 20%, transparent);
+	--awea-bh-ico-color: var(--awea-bh-accent);
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-bh-root *,
+.awea-bh-root *::before,
+.awea-bh-root *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-bh-preset-saas .awea-bh-card {
+	box-shadow: 0 18px 38px -18px color-mix(in srgb, var(--awea-bh-accent) 22%, transparent);
+}
+
+.awea-bh-preset-agency .awea-bh-row:hover .awea-bh-day-wrap {
+	transform: translateX(3px);
+}
+
+.awea-bh-preset-corporate .awea-bh-row:hover,
+.awea-bh-preset-corporate .awea-bh-row:hover .awea-bh-day-wrap,
+.awea-bh-preset-corporate .awea-bh-btn:hover {
+	transform: none;
+}
+
+.awea-bh-preset-ecommerce .awea-bh-btn {
+	box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--awea-bh-accent) 45%, transparent);
+}
+
+/* Dark Slate Preset */
+.awea-bh-theme-dark .awea-bh-root {
+	--awea-bh-bg: #0f172a;
+	--awea-bh-panel-bg: rgba(255, 255, 255, 0.03);
+	--awea-bh-border: rgba(255, 255, 255, 0.1);
+	--awea-bh-divider: rgba(255, 255, 255, 0.08);
+	--awea-bh-title: #ffffff;
+	--awea-bh-desc: #94a3b8;
+	--awea-bh-muted: #64748b;
+	--awea-bh-day: #f1f5f9;
+	--awea-bh-time: #94a3b8;
+	--awea-bh-today-time: #ffffff;
+	--awea-bh-ico-bg: rgba(255, 255, 255, 0.06);
+	--awea-bh-ico-border: rgba(255, 255, 255, 0.12);
+	--awea-bh-ico-color: #ffffff;
+}
+
+/* Clean Light Preset */
+.awea-bh-theme-light .awea-bh-root {
+	--awea-bh-bg: #ffffff;
+	--awea-bh-panel-bg: #f8fafc;
+	--awea-bh-border: #e2e8f0;
+	--awea-bh-divider: #e2e8f0;
+	--awea-bh-title: #0f172a;
+	--awea-bh-desc: #475569;
+	--awea-bh-muted: #64748b;
+	--awea-bh-day: #0f172a;
+	--awea-bh-time: #475569;
+	--awea-bh-today-time: #0f172a;
+	--awea-bh-ico-bg: #f1f5f9;
+	--awea-bh-ico-border: #e2e8f0;
+	--awea-bh-ico-color: #0f172a;
+}
+
+.awea-bh-card {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr 1.15fr;
+	background-color: var(--awea-bh-bg);
+	border: 1px solid var(--awea-bh-border);
+	border-radius: 20px;
+	overflow: hidden;
+	transition: border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+/* Swap Sides */
+.awea-bh-swap-yes .awea-bh-card {
+	grid-template-columns: 1.15fr 1fr;
+}
+
+.awea-bh-swap-yes .awea-bh-right {
+	order: -1;
+	border-left: none;
+	border-right: 1px solid var(--awea-bh-divider);
+}
+
+/* Accent Line Indicator */
+.awea-bh-accent-bar {
+	display: none;
+	position: absolute;
+	z-index: 3;
+	background-color: var(--awea-bh-accent);
+	pointer-events: none;
+}
+
+.awea-bh-bar-top-always .awea-bh-accent-bar {
+	display: block;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--awea-bh-bar-size);
+}
+
+.awea-bh-bar-bottom-always .awea-bh-accent-bar {
+	display: block;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: var(--awea-bh-bar-size);
+}
+
+.awea-bh-bar-left-always .awea-bh-accent-bar {
+	display: block;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: var(--awea-bh-bar-size);
+}
+
+/* Stacked Single-Column Mode */
+.awea-bh-mode-stacked .awea-bh-card {
+	grid-template-columns: 1fr;
+}
+
+/* --------------------------------------------------------------------------
+1. Left Status Panel
+   -------------------------------------------------------------------------- */
+.awea-bh-left {
+	padding: 44px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.awea-bh-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	padding: 7px 16px;
+	border-radius: 100px;
+	margin-bottom: 22px;
+	width: fit-content;
+	user-select: none;
+	line-height: 1.2;
+	font-weight: 600;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-bh-badge:hover {
+	transform: translateY(-1px);
+}
+
+.awea-bh-badge.is-open {
+	background-color: rgba(34, 197, 94, 0.14);
+	color: #16a34a;
+	border: 1px solid rgba(34, 197, 94, 0.28);
+}
+
+.awea-bh-theme-dark .awea-bh-badge.is-open {
+	color: #4ade80;
+}
+
+.awea-bh-badge.is-closed {
+	background-color: rgba(239, 68, 68, 0.12);
+	color: #dc2626;
+	border: 1px solid rgba(239, 68, 68, 0.26);
+}
+
+.awea-bh-theme-dark .awea-bh-badge.is-closed {
+	color: #f87171;
+}
+
+.awea-bh-pulse {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: currentColor;
+	position: relative;
+	flex-shrink: 0;
+}
+
+.awea-bh-pulse::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background-color: currentColor;
+	animation: aweaBhPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes aweaBhPulse {
+	0% {
+		transform: scale(1);
+		opacity: 0.85;
+	}
+	70% {
+		transform: scale(2.6);
+		opacity: 0;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 0;
+	}
+}
+
+.awea-bh-top-ico {
+	margin-bottom: 14px;
+	color: var(--awea-bh-accent);
+	line-height: 1;
+}
+
+.awea-bh-top-ico i {
+	font-size: 28px;
+}
+
+.awea-bh-top-ico svg {
+	width: 28px;
+	height: 28px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-bh-subtitle {
+	display: block;
+	margin: 0 0 8px 0;
+	color: var(--awea-bh-accent);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.awea-bh-root .awea-bh-title {
+	margin: 0 0 14px 0;
+	color: var(--awea-bh-title);
+	word-break: break-word;
+}
+
+.awea-bh-desc {
+	margin: 0 0 28px 0;
+	max-width: 440px;
+	color: var(--awea-bh-desc);
+	word-break: break-word;
+}
+
+/* Actions Wrapper (Phone & CTA Button) */
+.awea-bh-actions {
+	margin-top: auto;
+	padding-top: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.awea-bh-phone-label {
+	display: block;
+	color: var(--awea-bh-muted);
+	margin-bottom: 8px;
+}
+
+.awea-bh-root .awea-bh-phone-link,
+.awea-bh-root .awea-bh-phone-link:hover,
+.awea-bh-root .awea-bh-phone-link:focus {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	color: inherit;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.awea-bh-root .awea-bh-phone-link:hover {
+	opacity: 0.9;
+}
+
+.awea-bh-root .awea-bh-phone-link:focus-visible {
+	outline: 2px solid var(--awea-bh-accent);
+	outline-offset: 4px;
+	border-radius: 10px;
+}
+
+.awea-bh-phone-ico {
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background-color: var(--awea-bh-ico-bg);
+	border: 1px solid var(--awea-bh-ico-border);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--awea-bh-ico-color);
+	flex-shrink: 0;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.awea-bh-phone-link:hover .awea-bh-phone-ico {
+	transform: scale(1.06) rotate(-4deg);
+	background-color: var(--awea-bh-accent);
+	border-color: var(--awea-bh-accent);
+	color: var(--awea-bh-surface);
+}
+
+.awea-bh-phone-ico svg {
+	width: 17px;
+	height: 17px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-bh-phone-ico i {
+	font-size: 16px;
+	line-height: 1;
+}
+
+.awea-bh-phone-num {
+	color: var(--awea-bh-title);
+	font-weight: 700;
+}
+
+/* Action CTA Button */
+.awea-bh-root .awea-bh-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px 22px;
+	border-radius: 10px;
+	background-color: var(--awea-bh-accent);
+	color: var(--awea-bh-surface);
+	border: 1px solid transparent;
+	text-decoration: none !important;
+	box-shadow: none;
+	font-weight: 600;
+	width: fit-content;
+	transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-bh-root .awea-bh-btn:hover,
+.awea-bh-root .awea-bh-btn:focus-visible {
+	background-color: var(--awea-bh-primary);
+	color: var(--awea-bh-surface);
+	text-decoration: none !important;
+	transform: translateY(-2px);
+}
+
+.awea-bh-btn-ico {
+	display: inline-flex;
+	align-items: center;
+	line-height: 1;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-bh-btn:hover .awea-bh-btn-ico {
+	transform: translateX(4px);
+}
+
+.awea-bh-btn-ico svg {
+	width: 12px;
+	height: 12px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-bh-btn-ico i {
+	font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+2. Right Weekly Schedule & Row Hover/Entrance Motions
+   -------------------------------------------------------------------------- */
+.awea-bh-right {
+	padding: 44px;
+	background-color: var(--awea-bh-panel-bg);
+	border-left: 1px solid var(--awea-bh-divider);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.awea-bh-mode-stacked .awea-bh-right {
+	border-left: none;
+	border-right: none;
+	border-top: 1px solid var(--awea-bh-divider);
+}
+
+.awea-bh-list {
+	display: flex;
+	flex-direction: column;
+}
+
+.awea-bh-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	padding: 15px 0;
+	border-bottom: 1px solid var(--awea-bh-divider);
+	transition:
+		border-color 0.25s ease,
+		background-color 0.25s ease,
+		transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-bh-index, 0) * 45ms), calc(var(--awea-bh-index, 0) * 45ms), calc(var(--awea-bh-index, 0) * 45ms), 0ms, calc(var(--awea-bh-index, 0) * 45ms), calc(var(--awea-bh-index, 0) * 45ms);
+}
+
+.awea-bh-row:hover {
+	transition-delay: 0ms !important;
+}
+
+.awea-bh-row:first-child {
+	padding-top: 0;
+}
+
+.awea-bh-row:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+/* Row Hover Motion Variants */
+.awea-bh-motion-glide .awea-bh-row:hover .awea-bh-day-wrap {
+	transform: translateX(3px);
+}
+
+.awea-bh-motion-lift .awea-bh-row:hover {
+	transform: translateY(-1px);
+}
+
+/* Scroll Entrance */
+.awea-bh-enter-fade-up .awea-bh-row:not(.is-visible),
+.awea-bh-enter-blur-fade .awea-bh-row:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-bh-enter-fade-up .awea-bh-row:not(.is-visible) {
+	transform: translateY(10px);
+}
+
+.awea-bh-enter-blur-fade .awea-bh-row:not(.is-visible) {
+	filter: blur(5px);
+	transform: translateY(8px);
+}
+
+.awea-bh-enter-fade-up .awea-bh-row.is-visible,
+.awea-bh-enter-blur-fade .awea-bh-row.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+/* Row Style: Striped */
+.awea-bh-rows-striped .awea-bh-row {
+	border-bottom: none;
+	padding-left: 14px;
+	padding-right: 14px;
+	border-radius: 8px;
+}
+
+.awea-bh-rows-striped .awea-bh-row:first-child {
+	padding-top: 15px;
+}
+
+.awea-bh-rows-striped .awea-bh-row:last-child {
+	padding-bottom: 15px;
+}
+
+.awea-bh-rows-striped .awea-bh-row:nth-child(odd) {
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+/* Row Style: Rounded Pills */
+.awea-bh-rows-pills .awea-bh-list {
+	gap: 8px;
+}
+
+.awea-bh-rows-pills .awea-bh-row {
+	border: 1px solid var(--awea-bh-divider);
+	border-radius: 12px;
+	padding-left: 16px;
+	padding-right: 16px;
+	background-color: color-mix(in srgb, currentColor 2%, transparent);
+}
+
+.awea-bh-rows-pills .awea-bh-row:first-child {
+	padding-top: 15px;
+}
+
+.awea-bh-rows-pills .awea-bh-row:last-child {
+	padding-bottom: 15px;
+}
+
+.awea-bh-day-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-bh-dot {
+	display: none;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background-color: var(--awea-bh-accent);
+	flex-shrink: 0;
+}
+
+.awea-bh-row.is-today .awea-bh-dot {
+	display: inline-block;
+}
+
+.awea-bh-today-tag {
+	display: none;
+	font-size: 0.72em;
+	font-weight: 700;
+	line-height: 1;
+	padding: 3px 8px;
+	border-radius: 100px;
+	color: var(--awea-bh-accent);
+	background-color: color-mix(in srgb, var(--awea-bh-accent) 12%, transparent);
+	border: 1px solid color-mix(in srgb, var(--awea-bh-accent) 25%, transparent);
+}
+
+.awea-bh-row.is-today .awea-bh-today-tag {
+	display: inline-block;
+}
+
+.awea-bh-day {
+	color: var(--awea-bh-day);
+}
+
+.awea-bh-time-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	text-align: right;
+	gap: 2px;
+}
+
+.awea-bh-time {
+	color: var(--awea-bh-time);
+	font-variant-numeric: tabular-nums;
+}
+
+.awea-bh-day-note {
+	font-size: 0.78em;
+	opacity: 0.75;
+	color: var(--awea-bh-muted);
+}
+
+/* Active Current Day */
+.awea-bh-row.is-today {
+	border-bottom-color: var(--awea-bh-accent);
+}
+
+.awea-bh-row.is-today .awea-bh-day {
+	font-weight: 800;
+	color: var(--awea-bh-accent);
+}
+
+.awea-bh-row.is-today .awea-bh-time {
+	color: var(--awea-bh-today-time);
+	font-weight: 700;
+}
+
+/* Closed Day */
+.awea-bh-row.is-closed .awea-bh-day {
+	opacity: 0.55;
+}
+
+.awea-bh-row.is-closed .awea-bh-time {
+	color: #dc2626;
+	font-weight: 700;
+}
+
+.awea-bh-theme-dark .awea-bh-row.is-closed .awea-bh-time {
+	color: #f87171;
+}
+
+.awea-bh-tz {
+	margin-top: 20px;
+	font-size: 0.82em;
+	color: var(--awea-bh-muted);
+}
+
+/* --------------------------------------------------------------------------
+3. Accessibility & Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-bh-pulse::after,
+	.awea-bh-badge,
+	.awea-bh-phone-ico,
+	.awea-bh-btn,
+	.awea-bh-btn-ico,
+	.awea-bh-row,
+	.awea-bh-day-wrap {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 900px) {
+	.awea-bh-card,
+	.awea-bh-swap-yes .awea-bh-card {
+		grid-template-columns: 1fr;
+		border-radius: 16px;
+	}
+
+	.awea-bh-swap-yes .awea-bh-right {
+		order: 0;
+		border-right: none;
+	}
+
+	.awea-bh-left {
+		padding: 32px 24px;
+	}
+
+	.awea-bh-right {
+		padding: 28px 24px 32px 24px;
+		border-left: none;
+		border-top: 1px solid var(--awea-bh-divider);
+	}
+}

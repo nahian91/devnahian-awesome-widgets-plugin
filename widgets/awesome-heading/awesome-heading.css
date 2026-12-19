@@ -1,0 +1,619 @@
+/* ==========================================================================
+   Awesome Heading Widget (Global Token Edition v3.2.0 - Production Ready)
+   ========================================================================== */
+
+.awea-hd-wrap {
+	--awea-hd-primary: var(--e-global-color-primary, #111827);
+	--awea-hd-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-hd-text: var(--e-global-color-text, #374151);
+	--awea-hd-accent: var(--e-global-color-accent, #6366f1);
+	--awea-hd-surface: var(--e-global-color-background, #ffffff);
+	--awea-hd-border: color-mix(in srgb, currentColor 14%, transparent);
+	--awea-hd-justify: center;
+	--awea-hd-ml: auto;
+	--awea-hd-mr: auto;
+	--awea-hd-bg-left: 50%;
+	--awea-hd-bg-tx: -50%;
+
+	position: relative;
+	width: 100%;
+	max-width: 820px;
+	margin-inline-start: var(--awea-hd-ml, auto);
+	margin-inline-end: var(--awea-hd-mr, auto);
+	text-align: center;
+	box-sizing: border-box;
+}
+
+.awea-hd-wrap *,
+.awea-hd-wrap *::before,
+.awea-hd-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* Optional Side Line (Adapts to Left or Right Alignment) */
+.awea-hd-sbar-yes.awea-hd-align-left .awea-hd-wrap {
+	border-inline-start: 3px solid var(--awea-hd-accent);
+	padding-inline-start: 20px;
+}
+
+.awea-hd-sbar-yes.awea-hd-align-right .awea-hd-wrap {
+	border-inline-end: 3px solid var(--awea-hd-accent);
+	padding-inline-end: 20px;
+}
+
+/* Background Watermark Text */
+.awea-hd-bg-text {
+	position: absolute;
+	top: -20px;
+	left: var(--awea-hd-bg-left, 50%);
+	transform: translateX(var(--awea-hd-bg-tx, -50%));
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: clip;
+	font-size: clamp(3.5rem, 10vw, 7.5rem);
+	font-weight: 800;
+	line-height: 1;
+	color: var(--awea-hd-primary);
+	opacity: 0.04;
+	pointer-events: none;
+	user-select: none;
+	white-space: nowrap;
+	z-index: 0;
+}
+
+.awea-hd-badge-wrap,
+.awea-hd-subtitle,
+.awea-hd-title,
+.awea-hd-div-wrap,
+.awea-hd-desc,
+.awea-hd-actions {
+	position: relative;
+	z-index: 1;
+}
+
+.awea-hd-badge-wrap,
+.awea-hd-div-wrap,
+.awea-hd-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: var(--awea-hd-justify, center);
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-hd-preset-saas .awea-hd-hl {
+	background-size: 200% auto;
+}
+
+.awea-hd-preset-saas .awea-hd-btn-primary {
+	box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--awea-hd-accent) 45%, transparent);
+}
+
+.awea-hd-preset-agency .awea-hd-hl {
+	display: inline-block;
+	transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+}
+
+.awea-hd-preset-agency .awea-hd-wrap:hover .awea-hd-hl {
+	transform: translateY(-2px) scale(1.02);
+}
+
+.awea-hd-preset-corporate .awea-hd-btn {
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.awea-hd-preset-corporate .awea-hd-btn:hover,
+.awea-hd-preset-corporate .awea-hd-btn:focus-visible {
+	transform: none;
+}
+
+.awea-hd-preset-ecommerce .awea-hd-btn-primary {
+	box-shadow: 0 12px 28px -8px color-mix(in srgb, var(--awea-hd-accent) 50%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+1. Tag Pill Badge
+   -------------------------------------------------------------------------- */
+.awea-hd-badge-wrap {
+	margin-bottom: 20px;
+}
+
+.awea-hd-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 16px;
+	border-radius: 100px;
+	background-color: color-mix(in srgb, var(--awea-hd-accent) 8%, transparent);
+	border: 1px solid color-mix(in srgb, var(--awea-hd-accent) 20%, transparent);
+	color: var(--awea-hd-accent);
+	font-weight: 600;
+	line-height: 1.2;
+	user-select: none;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.awea-hd-wrap:hover .awea-hd-badge {
+	transform: translateY(-1px);
+}
+
+.awea-hd-pulse {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: currentColor;
+	flex-shrink: 0;
+	animation: aweaHdPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes aweaHdPulse {
+	0%, 100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.45;
+		transform: scale(0.8);
+	}
+}
+
+.awea-hd-badge-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+.awea-hd-badge-ico svg {
+	width: 12px;
+	height: 12px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-hd-badge-ico i {
+	font-size: 12px;
+	line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+2. Headings & Highlight Modes
+   -------------------------------------------------------------------------- */
+.awea-hd-subtitle {
+	display: block;
+	margin: 0 0 10px 0;
+	color: var(--awea-hd-secondary);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.awea-hd-wrap .awea-hd-title {
+	margin: 0 0 22px 0;
+	color: var(--awea-hd-primary);
+	word-break: break-word;
+}
+
+.awea-hd-wrap .awea-hd-title a,
+.awea-hd-wrap .awea-hd-title a:hover,
+.awea-hd-wrap .awea-hd-title a:focus {
+	color: inherit;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	transition: color 0.25s ease;
+}
+
+.awea-hd-wrap .awea-hd-title a:hover,
+.awea-hd-wrap .awea-hd-title a:focus-visible {
+	color: var(--awea-hd-accent);
+}
+
+.awea-hd-hl {
+	--awea-hl-accent: var(--awea-hd-accent);
+	--awea-hl-accent-2: var(--awea-hd-primary);
+	color: var(--awea-hl-accent);
+	transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+}
+
+/* Highlight: Color Gradient */
+.awea-hd-hl-gradient .awea-hd-hl {
+	background: linear-gradient(120deg, var(--awea-hl-accent), var(--awea-hl-accent-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* Highlight: Clean Underline */
+.awea-hd-hl-underline .awea-hd-hl {
+	position: relative;
+	display: inline-block;
+	text-decoration: underline;
+	text-decoration-color: var(--awea-hl-accent);
+	text-decoration-thickness: 0.09em;
+	text-underline-offset: 0.14em;
+}
+
+/* Highlight: Soft Marker */
+.awea-hd-hl-marker .awea-hd-hl {
+	display: inline-block;
+	padding: 0.02em 0.24em;
+	border-radius: 0.2em;
+	background-color: color-mix(in srgb, var(--awea-hl-accent) 12%, transparent);
+}
+
+/* Highlight: Tinted Pill Box */
+.awea-hd-hl-box .awea-hd-hl {
+	display: inline-block;
+	padding: 0.04em 0.28em;
+	border-radius: 0.28em;
+	background-color: color-mix(in srgb, var(--awea-hl-accent) 12%, transparent);
+	border: 1px solid color-mix(in srgb, var(--awea-hl-accent) 26%, transparent);
+}
+
+/* Highlight: Outline Text Stroke */
+.awea-hd-hl-stroke .awea-hd-hl {
+	color: transparent;
+	-webkit-text-stroke: 1.5px var(--awea-hl-accent);
+}
+
+/* Highlight Micro-Animations */
+.awea-hd-hlanim-pop .awea-hd-wrap:hover .awea-hd-hl {
+	display: inline-block;
+	transform: translateY(-2px) scale(1.03);
+}
+
+.awea-hd-hlanim-shimmer .awea-hd-hl {
+	position: relative;
+	display: inline-block;
+	background-image: linear-gradient(
+		110deg,
+		currentColor 35%,
+		color-mix(in srgb, var(--awea-hd-surface) 85%, currentColor) 50%,
+		currentColor 65%
+	);
+	background-size: 220% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	animation: aweaHdTextShimmer 4.2s ease-in-out infinite;
+}
+
+@keyframes aweaHdTextShimmer {
+	0%, 45% { background-position: 100% 0; }
+	100%    { background-position: -100% 0; }
+}
+
+/* --------------------------------------------------------------------------
+3. Dividers (Animated Beam / Solid / Gradient / Three Dots / Icon Line)
+   -------------------------------------------------------------------------- */
+.awea-hd-div-wrap {
+	width: 100%;
+	margin-bottom: 24px;
+}
+
+.awea-hd-div {
+	--awea-hd-div-start: var(--awea-hd-accent);
+	--awea-hd-div-end: var(--awea-hd-primary);
+	position: relative;
+	width: 96px;
+	height: 2px;
+	background-color: var(--awea-hd-border);
+	border-radius: 100px;
+	overflow: hidden;
+}
+
+.awea-hd-div-solid .awea-hd-div,
+.awea-hd-div-icon .awea-hd-div {
+	background-color: var(--awea-hd-accent);
+}
+
+.awea-hd-div-gradient .awea-hd-div {
+	background: linear-gradient(90deg, var(--awea-hd-div-start), var(--awea-hd-div-end));
+}
+
+.awea-hd-div-icon-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.awea-hd-div-icon .awea-hd-div {
+	width: 48px;
+}
+
+.awea-hd-div-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--awea-hd-accent);
+	line-height: 1;
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-hd-wrap:hover .awea-hd-div-ico {
+	transform: rotate(15deg) scale(1.1);
+}
+
+.awea-hd-div-ico i {
+	font-size: 14px;
+}
+
+.awea-hd-div-ico svg {
+	width: 14px;
+	height: 14px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-hd-div-beam .awea-hd-div::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background-color: var(--awea-hd-accent);
+	animation: aweaHdBeam 3s infinite cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes aweaHdBeam {
+	0% {
+		left: -100%;
+	}
+	50% {
+		left: 0%;
+	}
+	100% {
+		left: 100%;
+	}
+}
+
+.awea-hd-dots {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.awea-hd-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: var(--awea-hd-accent);
+	transition: transform 0.3s ease;
+}
+
+.awea-hd-dot:nth-child(2) {
+	opacity: 0.55;
+}
+
+.awea-hd-dot:nth-child(3) {
+	opacity: 0.25;
+}
+
+.awea-hd-wrap:hover .awea-hd-dot:nth-child(1) { transform: translateY(-2px); }
+.awea-hd-wrap:hover .awea-hd-dot:nth-child(2) { transform: translateY(-1px); }
+
+/* --------------------------------------------------------------------------
+4. Description
+   -------------------------------------------------------------------------- */
+.awea-hd-desc {
+	max-width: 660px;
+	margin-top: 0;
+	margin-bottom: 32px;
+	margin-inline-start: var(--awea-hd-ml, auto);
+	margin-inline-end: var(--awea-hd-mr, auto);
+	color: var(--awea-hd-text);
+	word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+5. Action Buttons & Motion Variants
+   -------------------------------------------------------------------------- */
+.awea-hd-actions {
+	gap: 12px;
+}
+
+.awea-hd-wrap .awea-hd-btn {
+	position: relative;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 14px 28px;
+	border-radius: 12px;
+	line-height: 1.2;
+	font-weight: 600;
+	text-decoration: none !important;
+	box-shadow: none;
+	border: 1px solid transparent;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.25s ease,
+		color 0.25s ease,
+		transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-hd-wrap .awea-hd-btn:focus-visible {
+	outline: 2px solid var(--awea-hd-accent);
+	outline-offset: 3px;
+}
+
+.awea-hd-wrap .awea-hd-btn-primary {
+	background-color: var(--awea-hd-primary);
+	color: var(--awea-hd-surface);
+}
+
+.awea-hd-wrap .awea-hd-btn-primary:hover,
+.awea-hd-wrap .awea-hd-btn-primary:focus-visible {
+	background-color: var(--awea-hd-accent);
+	color: var(--awea-hd-surface);
+	text-decoration: none !important;
+	transform: translateY(-2px);
+}
+
+.awea-hd-wrap .awea-hd-btn-secondary {
+	background-color: transparent;
+	color: var(--awea-hd-primary);
+	border-color: var(--awea-hd-border);
+}
+
+.awea-hd-wrap .awea-hd-btn-secondary:hover,
+.awea-hd-wrap .awea-hd-btn-secondary:focus-visible {
+	background-color: color-mix(in srgb, var(--awea-hd-accent) 8%, transparent);
+	border-color: var(--awea-hd-accent);
+	color: var(--awea-hd-accent);
+	text-decoration: none !important;
+	transform: translateY(-2px);
+}
+
+.awea-hd-btnanim-none .awea-hd-wrap .awea-hd-btn:hover,
+.awea-hd-btnanim-none .awea-hd-wrap .awea-hd-btn:focus-visible {
+	transform: none;
+}
+
+.awea-hd-btnanim-scale .awea-hd-wrap .awea-hd-btn:hover,
+.awea-hd-btnanim-scale .awea-hd-wrap .awea-hd-btn:focus-visible {
+	transform: scale(1.03);
+}
+
+.awea-hd-btnanim-sheen .awea-hd-btn::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -120%;
+	width: 65%;
+	height: 100%;
+	background: linear-gradient(
+		105deg,
+		transparent 20%,
+		color-mix(in srgb, var(--awea-hd-surface) 28%, transparent) 50%,
+		transparent 80%
+	);
+	transform: skewX(-20deg);
+	pointer-events: none;
+}
+
+.awea-hd-btnanim-sheen .awea-hd-btn:hover::after {
+	animation: aweaHdBtnSheen 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes aweaHdBtnSheen {
+	0%   { left: -120%; }
+	100% { left: 160%; }
+}
+
+.awea-hd-btn-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	flex-shrink: 0;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-hd-btnanim-lift .awea-hd-btn:hover .awea-hd-ico-right,
+.awea-hd-preset-custom .awea-hd-btn:hover .awea-hd-ico-right {
+	transform: translateX(4px);
+}
+
+.awea-hd-btnanim-lift .awea-hd-btn:hover .awea-hd-ico-left,
+.awea-hd-preset-custom .awea-hd-btn:hover .awea-hd-ico-left {
+	transform: translateX(-4px);
+}
+
+.awea-hd-btn-ico svg {
+	width: 13px;
+	height: 13px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-hd-btn-ico i {
+	font-size: 13px;
+	line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+6. Entrance Reveal Animations
+   -------------------------------------------------------------------------- */
+.awea-hd-enter-fade-up .awea-hd-wrap {
+	animation: aweaHdFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaHdFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.awea-hd-enter-blur-fade .awea-hd-wrap {
+	animation: aweaHdBlurFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaHdBlurFade {
+	from {
+		opacity: 0;
+		filter: blur(8px);
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+/* --------------------------------------------------------------------------
+7. Accessibility & Responsive
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-hd-wrap,
+	.awea-hd-pulse,
+	.awea-hd-div-beam .awea-hd-div::after,
+	.awea-hd-hlanim-shimmer .awea-hd-hl,
+	.awea-hd-btnanim-sheen .awea-hd-btn::after,
+	.awea-hd-btn,
+	.awea-hd-btn-ico,
+	.awea-hd-hl,
+	.awea-hd-badge,
+	.awea-hd-div-ico,
+	.awea-hd-dot {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.awea-hd-title {
+		margin-bottom: 18px;
+	}
+
+	.awea-hd-div-wrap {
+		margin-bottom: 20px;
+	}
+
+	.awea-hd-desc {
+		margin-bottom: 26px;
+	}
+
+	.awea-hd-actions {
+		width: 100%;
+		flex-direction: column;
+	}
+
+	.awea-hd-wrap .awea-hd-btn {
+		padding: 13px 22px;
+	}
+}

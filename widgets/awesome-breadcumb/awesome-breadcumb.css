@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Awesome Breadcrumb Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-bc-hero {
+	--awea-bc-primary: var(--e-global-color-primary, #111827);
+	--awea-bc-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-bc-text: var(--e-global-color-text, #374151);
+	--awea-bc-accent: var(--e-global-color-accent, #6366f1);
+	--awea-bc-surface: var(--e-global-color-background, #ffffff);
+	--awea-bc-border: color-mix(in srgb, currentColor 14%, transparent);
+	--awea-bc-bar-size: 4px;
+	--awea-bc-justify: center;
+	--awea-bc-ml: auto;
+	--awea-bc-mr: auto;
+
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	background-size: cover;
+	background-position: center;
+	z-index: 1;
+	box-sizing: border-box;
+}
+
+.awea-bc-hero *,
+.awea-bc-hero *::before,
+.awea-bc-hero *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-bc-preset-saas .awea-bc-pill-yes ol.awea-bc-list {
+	box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--awea-bc-accent) 22%, transparent);
+}
+
+.awea-bc-preset-agency .awea-bc-item a:hover .awea-bc-home-ico {
+	transform: scale(1.12);
+}
+
+.awea-bc-preset-corporate .awea-bc-pill-yes ol.awea-bc-list {
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+.awea-bc-preset-ecommerce .awea-bc-item.is-current {
+	font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+1. Backdrop Overlay & Accent Line
+   -------------------------------------------------------------------------- */
+.awea-bc-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--awea-bc-primary);
+	opacity: 0;
+	pointer-events: none;
+	z-index: -1;
+	transition: opacity 0.3s ease;
+}
+
+.awea-bc-accent-bar {
+	display: none;
+	position: absolute;
+	z-index: 3;
+	left: 0;
+	right: 0;
+	height: var(--awea-bc-bar-size);
+	background: var(--awea-bc-accent);
+	pointer-events: none;
+}
+
+.awea-bc-bar-bottom-always .awea-bc-accent-bar {
+	display: block;
+	bottom: 0;
+}
+
+.awea-bc-bar-top-always .awea-bc-accent-bar {
+	display: block;
+	top: 0;
+}
+
+.awea-bc-inner {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	max-width: 1240px;
+	margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+2. Page Title & Subtitle
+   -------------------------------------------------------------------------- */
+.awea-bc-header {
+	margin-bottom: 16px;
+}
+
+.awea-bc-eyebrow {
+	display: block;
+	margin: 0 0 8px 0;
+	color: var(--awea-bc-accent);
+}
+
+.awea-bc-hero .awea-bc-title {
+	margin: 0;
+	color: var(--awea-bc-primary);
+	word-break: break-word;
+}
+
+.awea-bc-subtitle {
+	max-width: 640px;
+	margin: 10px var(--awea-bc-mr, auto) 0 var(--awea-bc-ml, auto);
+	color: var(--awea-bc-text);
+	word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+3. Breadcrumb Navigation Trail & Micro-Animations (Theme-safe reset)
+   -------------------------------------------------------------------------- */
+.awea-bc-nav {
+	display: flex;
+	align-items: center;
+	justify-content: var(--awea-bc-justify, center);
+}
+
+.awea-bc-nav-top {
+	margin-bottom: 16px;
+}
+
+.awea-bc-hero ol.awea-bc-list {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: var(--awea-bc-justify, center);
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.awea-bc-pill-yes .awea-bc-hero ol.awea-bc-list {
+	padding: 8px 18px !important;
+	border-radius: 100px;
+	background-color: color-mix(in srgb, currentColor 5%, transparent);
+	border: 1px solid var(--awea-bc-border);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	transition: border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.awea-bc-pill-yes .awea-bc-hero ol.awea-bc-list:hover {
+	border-color: color-mix(in srgb, var(--awea-bc-accent) 32%, transparent);
+}
+
+.awea-bc-hero ol.awea-bc-list li.awea-bc-item {
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+}
+
+.awea-bc-item a,
+.awea-bc-text {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.awea-bc-hero .awea-bc-item a,
+.awea-bc-hero .awea-bc-item a:hover,
+.awea-bc-hero .awea-bc-item a:focus {
+	color: var(--awea-bc-text);
+	text-decoration: none !important;
+	box-shadow: none !important;
+	transition: color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-bc-motion-glide .awea-bc-hero .awea-bc-item a:hover,
+.awea-bc-motion-glide .awea-bc-hero .awea-bc-item a:focus-visible {
+	transform: translateX(2px);
+}
+
+.awea-bc-motion-lift .awea-bc-hero .awea-bc-item a:hover,
+.awea-bc-motion-lift .awea-bc-hero .awea-bc-item a:focus-visible {
+	transform: translateY(-1px);
+}
+
+.awea-bc-hero .awea-bc-item a:hover,
+.awea-bc-hero .awea-bc-item a:focus-visible {
+	color: var(--awea-bc-accent);
+}
+
+.awea-bc-hero .awea-bc-item a:focus-visible {
+	outline: 2px solid var(--awea-bc-accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.awea-bc-home-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	flex-shrink: 0;
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-bc-home-ico svg {
+	width: 13px;
+	height: 13px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-bc-home-ico i {
+	font-size: 13px;
+	line-height: 1;
+}
+
+.awea-bc-item.is-current {
+	color: var(--awea-bc-primary);
+}
+
+/* --------------------------------------------------------------------------
+4. Separators
+   -------------------------------------------------------------------------- */
+.awea-bc-sep {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 10px;
+	color: var(--awea-bc-accent);
+	opacity: 0.75;
+	user-select: none;
+	line-height: 1;
+	flex-shrink: 0;
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.awea-bc-item:hover .awea-bc-sep {
+	opacity: 1;
+	transform: translateX(1px);
+}
+
+.awea-bc-sep svg {
+	width: 13px;
+	height: 13px;
+	display: block;
+}
+
+.awea-bc-sep i {
+	font-size: 12px;
+	line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+5. Entrance Reveal Animations
+   -------------------------------------------------------------------------- */
+.awea-bc-enter-fade-up .awea-bc-inner {
+	animation: aweaBcFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaBcFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.awea-bc-enter-blur-fade .awea-bc-inner {
+	animation: aweaBcBlurFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaBcBlurFade {
+	from {
+		opacity: 0;
+		filter: blur(6px);
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+/* --------------------------------------------------------------------------
+6. Accessibility & Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-bc-hero::before,
+	.awea-bc-inner,
+	.awea-bc-pill-yes .awea-bc-hero ol.awea-bc-list,
+	.awea-bc-item a,
+	.awea-bc-home-ico,
+	.awea-bc-sep {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.awea-bc-hero ol.awea-bc-list {
+		row-gap: 4px;
+	}
+
+	.awea-bc-pill-yes .awea-bc-hero ol.awea-bc-list {
+		padding: 7px 14px !important;
+		border-radius: 16px;
+	}
+}

@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Awesome Post Grid Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-post-grid-wrap {
+	--awea-pg-primary: var(--e-global-color-primary, #111827);
+	--awea-pg-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-pg-text: var(--e-global-color-text, #374151);
+	--awea-pg-accent: var(--e-global-color-accent, #6366f1);
+	--awea-pg-surface: var(--e-global-color-background, #ffffff);
+	--awea-pg-border: color-mix(in srgb, currentColor 12%, transparent);
+	--awea-pg-bar-size: 4px;
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-post-grid-wrap *,
+.awea-post-grid-wrap *::before,
+.awea-post-grid-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-pg-preset-saas .awea-post-grid-wrap .awea-blog-card:hover {
+	box-shadow: 0 20px 40px -16px color-mix(in srgb, var(--awea-pg-accent) 22%, transparent);
+}
+
+.awea-pg-preset-agency .awea-post-grid-wrap .awea-blog-card:hover .awea-blog-img {
+	transform: scale(1.06) rotate(-1deg);
+}
+
+.awea-pg-preset-corporate .awea-post-grid-wrap .awea-blog-card:hover,
+.awea-pg-preset-corporate .awea-post-grid-wrap .awea-blog-card:hover .awea-blog-img {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-pg-preset-ecommerce .awea-post-grid-wrap .awea-blog-link {
+	font-weight: 600;
+}
+
+.awea-grid-row {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 24px;
+	row-gap: 24px;
+	width: 100%;
+	align-items: stretch;
+}
+
+.awea-grid-item {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	transition:
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-pg-index, 0) * 60ms);
+}
+
+.awea-pg-enter-fade-up .awea-grid-item:not(.is-visible),
+.awea-pg-enter-blur-fade .awea-grid-item:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-pg-enter-fade-up .awea-grid-item:not(.is-visible) {
+	transform: translateY(16px);
+}
+
+.awea-pg-enter-blur-fade .awea-grid-item:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(12px);
+}
+
+.awea-pg-enter-fade-up .awea-grid-item.is-visible,
+.awea-pg-enter-blur-fade .awea-grid-item.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Blog Card Shell (Scoped to .awea-post-grid-wrap)
+   -------------------------------------------------------------------------- */
+.awea-post-grid-wrap .awea-blog-card {
+	position: relative;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-pg-border);
+	border-radius: 16px;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: 100%;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-post-grid-wrap .awea-blog-card:hover {
+	border-color: var(--awea-pg-accent);
+	box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--awea-pg-primary) 12%, transparent);
+}
+
+.awea-pg-motion-lift .awea-post-grid-wrap .awea-blog-card:hover {
+	transform: translateY(-6px);
+}
+
+.awea-pg-motion-scale .awea-post-grid-wrap .awea-blog-card:hover {
+	transform: scale(1.02);
+}
+
+/* Accent Line Indicator */
+.awea-pg-accent-bar {
+	display: none;
+	position: absolute;
+	z-index: 3;
+	left: 0;
+	right: 0;
+	height: var(--awea-pg-bar-size);
+	background-color: var(--awea-pg-accent);
+	pointer-events: none;
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-pg-bar-top-always .awea-pg-accent-bar,
+.awea-pg-bar-top-hover .awea-pg-accent-bar {
+	display: block;
+	top: 0;
+}
+
+.awea-pg-bar-top-hover .awea-pg-accent-bar {
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+.awea-pg-bar-top-hover .awea-blog-card:hover .awea-pg-accent-bar {
+	transform: scaleX(1);
+}
+
+.awea-pg-bar-bottom-hover .awea-pg-accent-bar {
+	display: block;
+	bottom: 0;
+	transform: scaleX(0);
+	transform-origin: center;
+}
+
+.awea-pg-bar-bottom-hover .awea-blog-card:hover .awea-pg-accent-bar {
+	transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Featured Image Frame
+   -------------------------------------------------------------------------- */
+.awea-post-grid-wrap .awea-blog-img-wrap {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	border-radius: 12px;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	margin-bottom: 18px;
+}
+
+.awea-post-grid-wrap .awea-blog-img-link {
+	display: block;
+	width: 100%;
+	height: 100%;
+	text-decoration: none !important;
+	box-shadow: none !important;
+}
+
+.awea-post-grid-wrap .awea-blog-img-link:focus-visible {
+	outline: 2px solid var(--awea-pg-accent);
+	outline-offset: -2px;
+}
+
+.awea-post-grid-wrap .awea-blog-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.awea-post-grid-wrap .awea-blog-card:hover .awea-blog-img {
+	transform: scale(1.05);
+}
+
+.awea-post-grid-wrap a.awea-blog-badge,
+.awea-post-grid-wrap a.awea-blog-badge:hover,
+.awea-post-grid-wrap a.awea-blog-badge:focus {
+	position: absolute;
+	top: 12px;
+	inset-inline-start: 12px;
+	z-index: 2;
+	padding: 5px 12px;
+	border-radius: 100px;
+	background-color: var(--awea-pg-accent);
+	border: 1px solid color-mix(in srgb, var(--awea-pg-surface) 20%, transparent);
+	color: var(--awea-pg-surface);
+	text-decoration: none !important;
+	box-shadow: none !important;
+	font-size: 0.72em;
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	line-height: 1.2;
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.awea-post-grid-wrap a.awea-blog-badge:hover,
+.awea-post-grid-wrap a.awea-blog-badge:focus-visible {
+	opacity: 0.95;
+	transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   Card Body & Typography
+   -------------------------------------------------------------------------- */
+.awea-post-grid-wrap .awea-blog-body {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+}
+
+.awea-post-grid-wrap .awea-blog-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	color: var(--awea-pg-secondary);
+	margin-bottom: 10px;
+	line-height: 1.2;
+}
+
+.awea-post-grid-wrap .awea-meta-dot {
+	opacity: 0.4;
+}
+
+.awea-post-grid-wrap .awea-blog-title {
+	margin-top: 0;
+	margin-bottom: 12px;
+	word-break: break-word;
+}
+
+.awea-post-grid-wrap .awea-blog-title a,
+.awea-post-grid-wrap .awea-blog-title a:hover,
+.awea-post-grid-wrap .awea-blog-title a:focus {
+	text-decoration: none !important;
+	box-shadow: none !important;
+	color: var(--awea-pg-primary);
+	transition: color 0.25s ease;
+}
+
+.awea-post-grid-wrap .awea-blog-title a:focus-visible {
+	outline: 2px solid var(--awea-pg-accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.awea-post-grid-wrap .awea-blog-card:hover .awea-blog-title a,
+.awea-post-grid-wrap .awea-blog-title a:hover {
+	color: var(--awea-pg-accent);
+}
+
+.awea-post-grid-wrap .awea-blog-desc {
+	color: var(--awea-pg-text);
+	margin-top: 0;
+	margin-bottom: 20px;
+	word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Card Footer Lockup
+   -------------------------------------------------------------------------- */
+.awea-post-grid-wrap .awea-blog-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 16px;
+	border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+	margin-top: auto;
+	gap: 12px;
+}
+
+.awea-post-grid-wrap a.awea-blog-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	padding: 8px 16px;
+	border-radius: 100px;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	color: var(--awea-pg-primary);
+	border: 1px solid transparent;
+	transition:
+		background-color 0.25s ease,
+		color 0.25s ease;
+	line-height: 1;
+}
+
+.awea-post-grid-wrap a.awea-blog-link:focus-visible {
+	outline: 2px solid var(--awea-pg-accent);
+	outline-offset: 2px;
+}
+
+.awea-post-grid-wrap a.awea-blog-link svg {
+	width: 13px;
+	height: 13px;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-post-grid-wrap .awea-blog-card:hover a.awea-blog-link,
+.awea-post-grid-wrap a.awea-blog-link:hover,
+.awea-post-grid-wrap a.awea-blog-link:focus-visible {
+	background-color: var(--awea-pg-accent);
+	color: var(--awea-pg-surface);
+	text-decoration: none !important;
+}
+
+.awea-post-grid-wrap .awea-blog-card:hover a.awea-blog-link svg {
+	transform: translateX(4px);
+}
+
+.awea-post-num {
+	color: var(--awea-pg-secondary);
+	opacity: 0.45;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility & Responsive
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-grid-item,
+	.awea-post-grid-wrap .awea-blog-card,
+	.awea-post-grid-wrap .awea-blog-img,
+	.awea-post-grid-wrap a.awea-blog-badge,
+	.awea-post-grid-wrap a.awea-blog-link,
+	.awea-post-grid-wrap a.awea-blog-link svg,
+	.awea-pg-accent-bar {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 640px) {
+	.awea-post-grid-wrap .awea-blog-card {
+		padding: 18px;
+		border-radius: 14px;
+	}
+
+	.awea-post-grid-wrap .awea-blog-footer {
+		flex-direction: row;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.awea-post-grid-wrap a.awea-blog-link {
+		width: auto;
+		flex-grow: 1;
+		justify-content: center;
+	}
+}

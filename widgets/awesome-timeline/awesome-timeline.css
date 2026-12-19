@@ -1,0 +1,490 @@
+/* ==========================================================================
+   Awesome Timeline Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-tl-container {
+	--awea-tl-primary: var(--e-global-color-primary, #111827);
+	--awea-tl-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-tl-text: var(--e-global-color-text, #374151);
+	--awea-tl-accent: var(--e-global-color-accent, #6366f1);
+	--awea-tl-border: color-mix(in srgb, currentColor 12%, transparent);
+	--awea-tl-halo: var(--e-global-color-background, #ffffff);
+	--awea-tl-bar-size: 4px;
+
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.awea-tl-container *,
+.awea-tl-container *::before,
+.awea-tl-container *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-tl-preset-saas .awea-tl-featured .awea-tl-card {
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-tl-active-accent) 24%, transparent);
+}
+
+.awea-tl-preset-agency .awea-tl-item:hover .awea-tl-dot {
+	transform: translateX(-50%) scale(1.08);
+}
+
+.awea-tl-preset-corporate .awea-tl-item:hover .awea-tl-card,
+.awea-tl-preset-corporate .awea-tl-item:hover .awea-tl-dot {
+	transform: translateX(-50%);
+	box-shadow: none;
+}
+
+.awea-tl-preset-ecommerce .awea-tl-item:hover .awea-tl-card {
+	border-color: var(--awea-tl-active-accent);
+	box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--awea-tl-active-accent) 22%, transparent);
+}
+
+/* Header */
+.awea-tl-header {
+	text-align: center;
+	margin-bottom: 40px;
+}
+
+.awea-tl-eyebrow {
+	display: block;
+	color: var(--awea-tl-accent);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	margin-bottom: 6px;
+}
+
+.awea-tl-container .awea-tl-heading {
+	margin: 0;
+	color: var(--awea-tl-primary);
+}
+
+/* Timeline Wrapper */
+.awea-tl-wrap {
+	width: 100%;
+	max-width: 1060px;
+	margin: 0 auto;
+	position: relative;
+	padding: 8px 0;
+}
+
+/* --------------------------------------------------------------------------
+1. Connecting Spine Line
+   -------------------------------------------------------------------------- */
+.awea-tl-wrap::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 0;
+	width: 0;
+	height: 100%;
+	border-left-style: solid;
+	border-left-width: 2px;
+	border-left-color: color-mix(in srgb, var(--awea-tl-accent) 28%, transparent);
+	transform: translateX(-50%);
+	pointer-events: none;
+	z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+2. Alternating Item Positioning (Default)
+   -------------------------------------------------------------------------- */
+.awea-tl-item {
+	--awea-tl-active-accent: var(--awea-tl-item-accent, var(--awea-tl-accent));
+	--awea-tl-soft-tint: color-mix(in srgb, var(--awea-tl-active-accent) 10%, transparent);
+
+	display: flex;
+	justify-content: flex-end;
+	padding-right: 50%;
+	margin-bottom: 32px;
+	position: relative;
+	width: 100%;
+	transition:
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-tl-index, 0) * 65ms);
+}
+
+.awea-tl-item:last-child {
+	margin-bottom: 0 !important;
+}
+
+.awea-tl-mode-alternating .awea-tl-item:nth-child(even) {
+	justify-content: flex-start;
+	padding-right: 0;
+	padding-left: 50%;
+}
+
+.awea-tl-mode-alternating .awea-tl-item:nth-child(odd) .awea-tl-card {
+	margin-right: 38px;
+}
+
+.awea-tl-mode-alternating .awea-tl-item:nth-child(even) .awea-tl-card {
+	margin-left: 38px;
+}
+
+/* Left Spine Layout Mode */
+.awea-tl-mode-left .awea-tl-wrap::before {
+	left: 18px;
+	transform: translateX(-50%);
+}
+
+.awea-tl-mode-left .awea-tl-item {
+	justify-content: flex-start;
+	padding-left: 56px;
+	padding-right: 0;
+}
+
+.awea-tl-mode-left .awea-tl-dot {
+	left: 18px;
+	transform: translateX(-50%);
+}
+
+/* Right Spine Layout Mode */
+.awea-tl-mode-right .awea-tl-wrap::before {
+	left: auto;
+	right: 18px;
+	transform: translateX(50%);
+}
+
+.awea-tl-mode-right .awea-tl-item {
+	justify-content: flex-end;
+	padding-right: 56px;
+	padding-left: 0;
+	text-align: right;
+}
+
+.awea-tl-mode-right .awea-tl-dot {
+	left: auto;
+	right: 18px;
+	transform: translateX(50%);
+}
+
+/* IntersectionObserver Reveal Fallback (when view() timeline is unsupported) */
+@supports not (animation-timeline: view()) {
+	.awea-tl-anim-yes.awea-tl-enter-fade-up .awea-tl-item:not(.is-visible),
+	.awea-tl-anim-yes.awea-tl-enter-blur-fade .awea-tl-item:not(.is-visible) {
+		opacity: 0;
+	}
+
+	.awea-tl-anim-yes.awea-tl-enter-blur-fade .awea-tl-item:not(.is-visible) {
+		filter: blur(6px);
+	}
+
+	.awea-tl-anim-yes .awea-tl-item.is-visible {
+		opacity: 1;
+		filter: blur(0);
+	}
+}
+
+/* Progressive Scroll Reveal */
+@supports (animation-timeline: view()) {
+	.awea-tl-anim-yes .awea-tl-item {
+		view-timeline-name: --awea-tl-scroll;
+		view-timeline-axis: block;
+		animation-timeline: --awea-tl-scroll;
+		animation-name: aweaTlReveal;
+		animation-range: entry 5% cover 28%;
+		animation-fill-mode: both;
+	}
+
+	@keyframes aweaTlReveal {
+		from {
+			opacity: 0.15;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+}
+
+/* --------------------------------------------------------------------------
+3. Node Circles & Shapes
+   -------------------------------------------------------------------------- */
+.awea-tl-dot {
+	position: absolute;
+	left: 50%;
+	top: 28px;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background-color: var(--awea-tl-halo);
+	border: 2px solid var(--awea-tl-active-accent);
+	outline: 5px solid var(--awea-tl-halo);
+	color: var(--awea-tl-active-accent);
+	transform: translateX(-50%);
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease,
+		transform 0.25s ease;
+}
+
+.awea-tl-nshape-rounded .awea-tl-dot {
+	border-radius: 10px;
+}
+
+.awea-tl-nshape-square .awea-tl-dot {
+	border-radius: 0;
+}
+
+.awea-tl-dot i {
+	font-size: 13px;
+	line-height: 1;
+}
+
+.awea-tl-dot svg {
+	width: 13px;
+	height: 13px;
+	display: block;
+	fill: currentColor;
+}
+
+.awea-tl-dot-num {
+	font-size: 0.75em;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.awea-tl-dot-core {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: currentColor;
+}
+
+.awea-tl-item:hover .awea-tl-dot {
+	background-color: var(--awea-tl-active-accent);
+	border-color: var(--awea-tl-active-accent);
+	color: var(--e-global-color-background, #ffffff);
+}
+
+/* --------------------------------------------------------------------------
+4. Milestone Card Box & Hover Motion
+   -------------------------------------------------------------------------- */
+.awea-tl-card {
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-tl-border);
+	border-radius: 16px;
+	padding: 28px;
+	word-break: break-word;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-tl-featured .awea-tl-card {
+	border-color: var(--awea-tl-active-accent);
+	box-shadow: 0 16px 34px -12px color-mix(in srgb, var(--awea-tl-active-accent) 20%, transparent);
+}
+
+.awea-tl-item:hover .awea-tl-card {
+	border-color: var(--awea-tl-active-accent);
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-tl-primary) 12%, transparent);
+}
+
+.awea-tl-motion-lift .awea-tl-item:hover .awea-tl-card {
+	transform: translateY(-5px);
+}
+
+.awea-tl-motion-scale .awea-tl-item:hover .awea-tl-card {
+	transform: scale(1.02);
+}
+
+/* Accent Line Indicator */
+.awea-tl-accent-bar {
+	display: none;
+	position: absolute;
+	z-index: 3;
+	left: 0;
+	right: 0;
+	height: var(--awea-tl-bar-size);
+	background-color: var(--awea-tl-active-accent);
+	pointer-events: none;
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-tl-bar-top-always .awea-tl-accent-bar,
+.awea-tl-bar-top-hover .awea-tl-accent-bar {
+	display: block;
+	top: 0;
+}
+
+.awea-tl-bar-top-hover .awea-tl-accent-bar {
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+.awea-tl-bar-top-hover .awea-tl-item:hover .awea-tl-accent-bar {
+	transform: scaleX(1);
+}
+
+.awea-tl-bar-bottom-hover .awea-tl-accent-bar {
+	display: block;
+	bottom: 0;
+	transform: scaleX(0);
+	transform-origin: center;
+}
+
+.awea-tl-bar-bottom-hover .awea-tl-item:hover .awea-tl-accent-bar {
+	transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+5. Tag Badge, Typography, Bullets, Media & Action Link
+   -------------------------------------------------------------------------- */
+.awea-tl-tag {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 12px;
+	border-radius: 100px;
+	background-color: var(--awea-tl-soft-tint);
+	border: 1px solid color-mix(in srgb, var(--awea-tl-active-accent) 20%, transparent);
+	color: var(--awea-tl-active-accent);
+	font-weight: 700;
+	line-height: 1.2;
+	margin-bottom: 12px;
+}
+
+.awea-tl-container .awea-tl-title {
+	margin: 0 0 10px 0;
+	color: var(--awea-tl-primary);
+	line-height: 1.28;
+}
+
+.awea-tl-desc {
+	margin: 0;
+	color: var(--awea-tl-text);
+}
+
+.awea-tl-container ul.awea-tl-bullets {
+	margin: 14px 0 0 0 !important;
+	padding-left: 18px;
+	color: var(--awea-tl-text);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.awea-tl-mode-right .awea-tl-container ul.awea-tl-bullets {
+	list-style-position: inside;
+	padding-left: 0;
+}
+
+.awea-tl-media {
+	margin-top: 16px;
+	border-radius: 12px;
+	overflow: hidden;
+	border: 1px solid var(--awea-tl-border);
+}
+
+.awea-tl-media img {
+	width: 100%;
+	height: auto;
+	display: block;
+	object-fit: cover;
+}
+
+.awea-tl-container a.awea-tl-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 16px;
+	color: var(--awea-tl-active-accent);
+	text-decoration: none !important;
+	box-shadow: none !important;
+	font-weight: 600;
+	line-height: 1.2;
+	transition: color 0.25s ease;
+}
+
+.awea-tl-container a.awea-tl-link:focus-visible {
+	outline: 2px solid var(--awea-tl-active-accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.awea-tl-container a.awea-tl-link svg {
+	width: 14px;
+	height: 14px;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-tl-container a.awea-tl-link:hover,
+.awea-tl-container a.awea-tl-link:focus-visible {
+	color: var(--awea-tl-primary);
+	text-decoration: none !important;
+}
+
+.awea-tl-container a.awea-tl-link:hover svg {
+	transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+6. Accessibility & Responsive
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-tl-anim-yes .awea-tl-item {
+		animation: none !important;
+		opacity: 1 !important;
+		transform: none !important;
+	}
+
+	.awea-tl-dot,
+	.awea-tl-card,
+	.awea-tl-link svg,
+	.awea-tl-accent-bar {
+		transition: none !important;
+		transform: none !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.awea-tl-wrap::before,
+	.awea-tl-mode-left .awea-tl-wrap::before,
+	.awea-tl-mode-right .awea-tl-wrap::before {
+		left: 18px;
+		right: auto;
+		transform: translateX(-50%);
+	}
+
+	.awea-tl-item,
+	.awea-tl-mode-alternating .awea-tl-item:nth-child(even),
+	.awea-tl-mode-right .awea-tl-item {
+		justify-content: flex-start !important;
+		padding-left: 52px !important;
+		padding-right: 0 !important;
+		text-align: left;
+	}
+
+	.awea-tl-dot,
+	.awea-tl-mode-left .awea-tl-dot,
+	.awea-tl-mode-right .awea-tl-dot {
+		left: 18px !important;
+		right: auto !important;
+		transform: translateX(-50%) !important;
+	}
+
+	.awea-tl-mode-alternating .awea-tl-item:nth-child(odd) .awea-tl-card,
+	.awea-tl-mode-alternating .awea-tl-item:nth-child(even) .awea-tl-card {
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+	}
+
+	.awea-tl-card {
+		padding: 22px 20px;
+		border-radius: 14px;
+	}
+}

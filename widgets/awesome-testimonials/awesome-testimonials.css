@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Awesome Testimonials Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+@property --awea-ts-angle {
+	syntax: "<angle>";
+	initial-value: 0deg;
+	inherits: false;
+}
+
+.awea-ts-grid {
+	--awea-ts-primary: var(--e-global-color-primary, #111827);
+	--awea-ts-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-ts-text: var(--e-global-color-text, #374151);
+	--awea-ts-accent: var(--e-global-color-accent, #6366f1);
+	--awea-ts-surface: var(--e-global-color-background, #ffffff);
+	--awea-ts-border: color-mix(in srgb, currentColor 12%, transparent);
+
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 24px;
+	row-gap: 24px;
+	width: 100%;
+	box-sizing: border-box;
+	align-items: stretch;
+}
+
+.awea-ts-grid *,
+.awea-ts-grid *::before,
+.awea-ts-grid *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-ts-preset-saas .awea-ts-card.awea-ts-featured {
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-ts-active-accent) 26%, transparent);
+}
+
+.awea-ts-preset-agency .awea-ts-card:hover .awea-ts-quote-mark {
+	transform: rotate(-6deg) scale(1.06);
+}
+
+.awea-ts-preset-corporate .awea-ts-card:hover,
+.awea-ts-preset-corporate .awea-ts-card:hover .awea-ts-quote-mark,
+.awea-ts-preset-corporate .awea-ts-card:hover .awea-ts-avatar,
+.awea-ts-preset-corporate .awea-ts-card:hover .awea-ts-verify {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-ts-preset-ecommerce .awea-ts-card:hover {
+	border-color: var(--awea-ts-active-accent);
+	box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--awea-ts-active-accent) 24%, transparent);
+}
+
+.awea-ts-card {
+	--awea-ts-active-accent: var(--awea-ts-item-accent, var(--awea-ts-accent));
+	--awea-ts-beam: var(--awea-ts-active-accent);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	width: 100%;
+	padding: 32px 30px;
+	border-radius: 16px;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-ts-border);
+	overflow: hidden;
+	box-sizing: border-box;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-ts-index, 0) * 65ms), calc(var(--awea-ts-index, 0) * 65ms), calc(var(--awea-ts-index, 0) * 65ms), 0ms, calc(var(--awea-ts-index, 0) * 65ms), calc(var(--awea-ts-index, 0) * 65ms);
+}
+
+.awea-ts-card:hover {
+	transition-delay: 0ms !important;
+	border-color: var(--awea-ts-active-accent);
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-ts-primary) 12%, transparent);
+}
+
+.awea-ts-enter-fade-up .awea-ts-card:not(.is-visible),
+.awea-ts-enter-blur-fade .awea-ts-card:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-ts-enter-fade-up .awea-ts-card:not(.is-visible) {
+	transform: translateY(16px);
+}
+
+.awea-ts-enter-blur-fade .awea-ts-card:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(12px);
+}
+
+.awea-ts-enter-fade-up .awea-ts-card.is-visible,
+.awea-ts-enter-blur-fade .awea-ts-card.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+.awea-ts-card.awea-ts-featured {
+	border-color: var(--awea-ts-active-accent);
+	box-shadow: 0 16px 34px -12px color-mix(in srgb, var(--awea-ts-active-accent) 22%, transparent);
+}
+
+.awea-ts-motion-lift .awea-ts-card:hover {
+	transform: translateY(-5px);
+}
+
+.awea-ts-motion-scale .awea-ts-card:hover {
+	transform: scale(1.02);
+}
+
+/* Kinetic Border Glow */
+.awea-ts-beam-yes .awea-ts-card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1.5px;
+	background: conic-gradient(from var(--awea-ts-angle), transparent 70%, var(--awea-ts-beam), transparent);
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	pointer-events: none;
+}
+
+@keyframes aweaTsSpin {
+	to {
+		--awea-ts-angle: 360deg;
+	}
+}
+
+.awea-ts-beam-yes .awea-ts-card:hover::after {
+	opacity: 1;
+	animation: aweaTsSpin 3.5s linear infinite;
+}
+
+/* Quote Watermark */
+.awea-ts-quote-mark {
+	position: absolute;
+	top: 24px;
+	inset-inline-end: 24px;
+	width: 40px;
+	height: 40px;
+	opacity: 0.1;
+	color: var(--awea-ts-active-accent);
+	z-index: 1;
+	pointer-events: none;
+	transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-ts-card:hover .awea-ts-quote-mark {
+	opacity: 0.18;
+	transform: scale(1.05);
+}
+
+/* Rating Stars */
+.awea-ts-stars {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	position: relative;
+	z-index: 2;
+	margin-bottom: 16px;
+}
+
+.awea-ts-stars i {
+	font-size: 14px;
+	line-height: 1;
+}
+
+.awea-star-on {
+	color: #f59e0b;
+}
+
+.awea-star-off {
+	color: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+/* Review Headline & Speech (Theme-safe blockquote reset) */
+.awea-ts-headline {
+	margin: 0 0 8px 0;
+	position: relative;
+	z-index: 2;
+	color: var(--awea-ts-primary);
+	word-break: break-word;
+}
+
+.awea-ts-card blockquote.awea-ts-text {
+	margin: 0 0 24px 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	position: relative;
+	z-index: 2;
+	color: var(--awea-ts-text);
+	font-style: italic;
+	word-break: break-word;
+}
+
+.awea-ts-card blockquote.awea-ts-text::before,
+.awea-ts-card blockquote.awea-ts-text::after {
+	content: none !important;
+}
+
+/* Customer Footer (Bottom-Anchored Across Equal-Height Cards) */
+.awea-ts-card footer.awea-ts-footer {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: auto;
+	padding: 18px 0 0 0 !important;
+	background: transparent !important;
+	border: none;
+	border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+	position: relative;
+	z-index: 2;
+}
+
+.awea-ts-avatar {
+	width: 48px;
+	height: 48px;
+	border-radius: 100%;
+	object-fit: cover;
+	flex-shrink: 0;
+	border: 1px solid var(--awea-ts-border);
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-ts-card:hover .awea-ts-avatar {
+	transform: scale(1.05);
+}
+
+.awea-ts-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.awea-ts-card .awea-ts-name {
+	margin: 0;
+	color: var(--awea-ts-primary);
+	word-break: break-word;
+}
+
+.awea-ts-role {
+	font-style: normal;
+	color: var(--awea-ts-secondary);
+	display: block;
+	word-break: break-word;
+}
+
+/* Verified Badge */
+.awea-ts-verify {
+	margin-inline-start: auto;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background-color: color-mix(in srgb, var(--awea-ts-active-accent) 14%, transparent);
+	color: var(--awea-ts-active-accent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-ts-card:hover .awea-ts-verify {
+	transform: scale(1.08);
+}
+
+.awea-ts-verify svg {
+	width: 12px;
+	height: 12px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+	.awea-ts-beam-yes .awea-ts-card:hover::after {
+		animation: none !important;
+	}
+
+	.awea-ts-card,
+	.awea-ts-quote-mark,
+	.awea-ts-avatar,
+	.awea-ts-verify {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+/* Mobile (<= 767px) */
+@media (max-width: 767px) {
+	.awea-ts-card {
+		padding: 24px 20px;
+		border-radius: 14px;
+	}
+
+	.awea-ts-quote-mark {
+		top: 18px;
+		inset-inline-end: 18px;
+		width: 32px;
+		height: 32px;
+	}
+
+	.awea-ts-card footer.awea-ts-footer {
+		gap: 12px;
+	}
+}

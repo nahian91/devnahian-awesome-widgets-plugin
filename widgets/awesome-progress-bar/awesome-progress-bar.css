@@ -1,0 +1,380 @@
+/* ==========================================================================
+   Awesome Progress Bar Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-progress-wrapper {
+	--awea-pb-primary: var(--e-global-color-primary, #111827);
+	--awea-pb-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-pb-text: var(--e-global-color-text, #374151);
+	--awea-pb-accent: var(--e-global-color-accent, #6366f1);
+	--awea-pb-surface: var(--e-global-color-background, #ffffff);
+	--awea-pb-track: color-mix(in srgb, currentColor 12%, transparent);
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-progress-wrapper *,
+.awea-progress-wrapper *::before,
+.awea-progress-wrapper *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-pb-preset-saas .awea-progress-circle-fill {
+	filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--awea-pb-accent) 30%, transparent));
+}
+
+.awea-pb-preset-agency .awea-pb-item:hover {
+	transform: translateY(-3px);
+}
+
+.awea-pb-preset-corporate .awea-pb-item:hover {
+	transform: none;
+}
+
+.awea-pb-preset-ecommerce .awea-line-fill {
+	box-shadow: 0 2px 10px color-mix(in srgb, var(--awea-pb-item-accent) 32%, transparent);
+}
+
+/* Scroll Entrance & Hover Motion */
+.awea-pb-item {
+	transition:
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-pb-index, 0) * 65ms);
+}
+
+.awea-pb-item:hover {
+	transition-delay: 0ms !important;
+}
+
+.awea-pb-enter-fade-up .awea-pb-item:not(.is-visible),
+.awea-pb-enter-blur-fade .awea-pb-item:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-pb-enter-fade-up .awea-pb-item:not(.is-visible) {
+	transform: translateY(14px);
+}
+
+.awea-pb-enter-blur-fade .awea-pb-item:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(10px);
+}
+
+.awea-pb-enter-fade-up .awea-pb-item.is-visible,
+.awea-pb-enter-blur-fade .awea-pb-item.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+.awea-pb-motion-lift .awea-pb-item:hover {
+	transform: translateY(-3px);
+}
+
+.awea-pb-motion-scale .awea-pb-item:hover {
+	transform: scale(1.025);
+}
+
+/* --------------------------------------------------------------------------
+1. Circular Ring & Half Gauge Styles
+   -------------------------------------------------------------------------- */
+.awea-style-circle,
+.awea-style-gauge {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.awea-radial-container {
+	position: relative;
+	width: 200px;
+	max-width: 100%;
+	aspect-ratio: 1 / 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.awea-radial-container.awea-is-gauge {
+	aspect-ratio: 100 / 58;
+}
+
+.awea-progress-wrapper svg.awea-progress-svg {
+	transform: rotate(-90deg);
+	width: 100%;
+	height: 100%;
+	max-width: 100%;
+	display: block;
+}
+
+.awea-progress-wrapper svg.awea-gauge-svg {
+	transform: none;
+}
+
+.awea-progress-svg circle,
+.awea-progress-svg path {
+	fill: none;
+	stroke-linecap: round;
+}
+
+.awea-progress-track {
+	stroke: var(--awea-pb-track);
+	stroke-width: 8px;
+}
+
+.awea-progress-circle-fill {
+	stroke: var(--awea-pb-accent);
+	stroke-width: 8px;
+	stroke-dasharray: 263.89;
+	stroke-dashoffset: 263.89;
+	transition: stroke 0.3s ease, filter 0.3s ease;
+}
+
+.awea-is-gauge .awea-progress-circle-fill {
+	stroke-dasharray: 131.95;
+	stroke-dashoffset: 131.95;
+}
+
+.awea-radial-content {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 18px;
+	gap: 6px;
+	pointer-events: none;
+}
+
+.awea-gauge-content {
+	justify-content: flex-end;
+	padding-bottom: 4px;
+}
+
+/* --------------------------------------------------------------------------
+2. Horizontal Bar & Bars List Styles
+   -------------------------------------------------------------------------- */
+.awea-style-line,
+.awea-style-list {
+	width: 100%;
+}
+
+.awea-pb-list {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.awea-linear-container {
+	--awea-pb-item-accent: var(--awea-pb-accent);
+	position: relative;
+	width: 100%;
+}
+
+.awea-linear-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-bottom: 10px;
+	gap: 12px;
+}
+
+.awea-pb-label-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.awea-pb-ico {
+	display: inline-flex;
+	align-items: center;
+	color: var(--awea-pb-accent);
+	line-height: 1;
+}
+
+.awea-pb-ico svg {
+	width: 15px;
+	height: 15px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-pb-ico i {
+	font-size: 15px;
+}
+
+.awea-line-track {
+	width: 100%;
+	height: 10px;
+	background-color: var(--awea-pb-track);
+	border-radius: 100px;
+	overflow: hidden;
+	position: relative;
+}
+
+.awea-line-fill {
+	position: relative;
+	overflow: hidden;
+	height: 100%;
+	width: 0%;
+	background-color: var(--awea-pb-item-accent);
+	border-radius: 100px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	transition: background-color 0.3s ease;
+	will-change: width;
+}
+
+.awea-pb-num-inside .awea-line-fill {
+	min-width: fit-content;
+}
+
+/* Striped Bar Pattern */
+.awea-pb-stripe-yes .awea-line-fill {
+	background-image: linear-gradient(
+		45deg,
+		rgba(255, 255, 255, 0.18) 25%,
+		transparent 25%,
+		transparent 50%,
+		rgba(255, 255, 255, 0.18) 50%,
+		rgba(255, 255, 255, 0.18) 75%,
+		transparent 75%,
+		transparent
+	);
+	background-size: 20px 20px;
+}
+
+.awea-pb-shimmer-yes .awea-line-fill::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		color-mix(in srgb, var(--awea-pb-surface) 32%, transparent) 50%,
+		transparent 100%
+	);
+	animation: aweaPbShimmer 2.4s infinite ease-in-out;
+}
+
+@keyframes aweaPbShimmer {
+	0% {
+		transform: translateX(-100%);
+	}
+	100% {
+		transform: translateX(100%);
+	}
+}
+
+/* Number Display Modes (Tooltip Pill & Inside Bar) */
+.awea-line-inside-num {
+	display: none;
+	font-size: 0.72em;
+	font-weight: 700;
+	color: var(--awea-pb-surface);
+	padding: 0 10px;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.awea-pb-num-inside .awea-linear-meta .awea-progress-percent {
+	display: none;
+}
+
+.awea-pb-num-inside .awea-line-inside-num {
+	display: inline-block;
+}
+
+.awea-pb-num-tooltip .awea-linear-container {
+	padding-top: 26px;
+}
+
+.awea-pb-num-tooltip .awea-linear-meta .awea-progress-percent {
+	position: absolute;
+	top: 0;
+	left: clamp(18px, var(--awea-pb-pos, 0%), calc(100% - 18px));
+	transform: translateX(-50%);
+	padding: 3px 8px;
+	border-radius: 6px;
+	background-color: var(--awea-pb-primary);
+	color: var(--awea-pb-surface);
+	font-size: 0.75em;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.awea-pb-num-tooltip .awea-linear-meta .awea-progress-percent::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border: 4px solid transparent;
+	border-top-color: var(--awea-pb-primary);
+}
+
+.awea-pb-subtext {
+	display: block;
+	margin-top: 8px;
+	font-size: 0.82em;
+	opacity: 0.72;
+	color: var(--awea-pb-text);
+}
+
+/* --------------------------------------------------------------------------
+3. Typography Defaults
+   -------------------------------------------------------------------------- */
+.awea-progress-percent {
+	line-height: 1;
+	color: var(--awea-pb-primary);
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.awea-style-line .awea-progress-percent,
+.awea-style-list .awea-progress-percent {
+	line-height: 1.2;
+}
+
+.awea-progress-label {
+	color: var(--awea-pb-secondary);
+	line-height: 1.35;
+	word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+4. Accessibility & Mobile
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-pb-item,
+	.awea-pb-shimmer-yes .awea-line-fill::after {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.awea-radial-container {
+		width: min(200px, 80vw);
+	}
+
+	.awea-radial-content {
+		padding: 12px;
+	}
+}

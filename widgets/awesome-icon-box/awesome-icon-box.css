@@ -1,0 +1,947 @@
+/* ==========================================================================
+   Awesome Icon Box Widget (Global Token Edition v3.2.0 - Production Ready)
+   ========================================================================== */
+
+.awea-icb-grid {
+	--awea-icb-primary: var(--e-global-color-primary, #111827);
+	--awea-icb-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-icb-text: var(--e-global-color-text, #374151);
+	--awea-icb-accent: var(--e-global-color-accent, #6366f1);
+	--awea-icb-surface: var(--e-global-color-background, #ffffff);
+	--awea-icb-border: color-mix(in srgb, currentColor 12%, transparent);
+	--awea-icb-btn-align: flex-start;
+	--awea-icb-bar-size: 4px;
+	--awea-icb-stagger: 28px;
+	--awea-icb-lift: 6px;
+	--awea-icb-spot-size: 280px;
+
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 24px;
+	row-gap: 24px;
+	width: 100%;
+	box-sizing: border-box;
+	align-items: stretch;
+	perspective: 1200px;
+}
+
+.awea-icb-grid *,
+.awea-icb-grid *::before,
+.awea-icb-grid *::after {
+	box-sizing: border-box;
+}
+
+/* Staggered Even Columns on Desktop (Using margin-top so transform animations never conflict) */
+@media (min-width: 1025px) {
+	.awea-icb-stagger-yes .awea-icb-card:nth-child(even) {
+		margin-top: var(--awea-icb-stagger);
+	}
+}
+
+.awea-icb-card {
+	--awea-icb-card-bg: color-mix(in srgb, currentColor 3%, transparent);
+	--awea-icb-active-accent: var(--awea-icb-item-accent, var(--awea-icb-accent));
+	--awea-icb-soft-tint: color-mix(in srgb, var(--awea-icb-active-accent) 10%, transparent);
+	--mx: 50%;
+	--my: 50%;
+	--rx: 0deg;
+	--ry: 0deg;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	text-align: left;
+	gap: 22px;
+	height: 100%;
+	width: 100%;
+	background-color: var(--awea-icb-card-bg);
+	border: 1px solid var(--awea-icb-border);
+	border-radius: 16px;
+	padding: 32px 28px;
+	overflow: hidden;
+	transform-style: preserve-3d;
+	transition:
+		background-color 0.3s ease,
+		border-color 0.3s ease,
+		box-shadow 0.35s ease,
+		transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scope GPU layer promotion only to active interaction states */
+.awea-icb-card:hover {
+	will-change: transform, box-shadow;
+}
+
+/* Full-Bleed Top Banner Mode */
+.awea-icb-card.awea-icb-has-banner {
+	flex-direction: column;
+	gap: 0;
+	padding: 0;
+}
+
+.awea-icb-banner-media {
+	width: 100%;
+	height: 200px;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+
+.awea-icb-banner-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-icb-card.awea-icb-has-banner:hover .awea-icb-banner-media img {
+	transform: scale(1.04);
+}
+
+.awea-icb-card.awea-icb-has-banner .awea-icb-body {
+	padding: 32px 28px;
+}
+
+.awea-icb-card:hover {
+	border-color: var(--awea-icb-active-accent);
+	box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--awea-icb-primary) 12%, transparent);
+}
+
+/* Featured Card State */
+.awea-icb-card.awea-icb-featured {
+	border-color: var(--awea-icb-active-accent);
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-icb-active-accent) 20%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Site Style Presets (One-Click Cohesive Choreography)
+   -------------------------------------------------------------------------- */
+.awea-icb-preset-saas .awea-icb-card:hover {
+	transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(6px);
+	transition: transform 0.12s ease-out, border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.awea-icb-preset-saas .awea-icb-spotlight-layer {
+	display: block;
+}
+
+.awea-icb-preset-saas .awea-icb-card:hover .awea-icb-spotlight-layer {
+	opacity: 1;
+}
+
+.awea-icb-preset-saas .awea-icb-card:hover .awea-icb-icon {
+	box-shadow: 0 0 0 8px color-mix(in srgb, var(--awea-icb-active-accent) 16%, transparent);
+}
+
+.awea-icb-preset-agency .awea-icb-card:hover {
+	transform: translateY(calc(var(--awea-icb-lift) * -1));
+}
+
+.awea-icb-preset-agency .awea-icb-spotlight-layer,
+.awea-icb-preset-agency .awea-icb-sheen-layer {
+	display: block;
+}
+
+.awea-icb-preset-agency .awea-icb-card:hover .awea-icb-spotlight-layer {
+	opacity: 1;
+}
+
+.awea-icb-preset-agency .awea-icb-card:hover .awea-icb-sheen-layer {
+	animation: aweaIcbSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.awea-icb-preset-agency .awea-icb-icon {
+	animation: aweaIcbIdleFloat 3.6s ease-in-out infinite;
+}
+
+.awea-icb-preset-corporate .awea-icb-card:hover {
+	transform: translateY(calc(var(--awea-icb-lift) * -0.75));
+}
+
+.awea-icb-preset-corporate .awea-icb-card:hover .awea-icb-icon {
+	transform: scale(1.06);
+}
+
+.awea-icb-preset-ecommerce .awea-icb-card:hover {
+	border-color: var(--awea-icb-active-accent);
+	box-shadow:
+		0 0 0 1px var(--awea-icb-active-accent),
+		0 16px 36px -10px color-mix(in srgb, var(--awea-icb-active-accent) 32%, transparent);
+}
+
+.awea-icb-preset-ecommerce .awea-icb-sheen-layer {
+	display: block;
+}
+
+.awea-icb-preset-ecommerce .awea-icb-card:hover .awea-icb-sheen-layer {
+	animation: aweaIcbSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.awea-icb-preset-ecommerce .awea-icb-card:hover .awea-icb-icon {
+	animation: aweaIcbBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Card Hover Motion Variants
+   -------------------------------------------------------------------------- */
+.awea-icb-motion-lift .awea-icb-card:hover {
+	transform: translateY(calc(var(--awea-icb-lift) * -1));
+}
+
+.awea-icb-motion-scale .awea-icb-card:hover {
+	transform: scale(1.02);
+}
+
+.awea-icb-motion-tilt .awea-icb-card:hover {
+	transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(6px);
+	transition:
+		transform 0.12s ease-out,
+		border-color 0.3s ease,
+		box-shadow 0.35s ease;
+}
+
+.awea-icb-motion-glow .awea-icb-card:hover {
+	border-color: var(--awea-icb-active-accent);
+	box-shadow:
+		0 0 0 1px var(--awea-icb-active-accent),
+		0 16px 36px -10px color-mix(in srgb, var(--awea-icb-active-accent) 32%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Cursor Spotlight Halo & Glass Sheen Sweep
+   -------------------------------------------------------------------------- */
+.awea-icb-spotlight-layer {
+	display: none;
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	opacity: 0;
+	border-radius: inherit;
+	background: radial-gradient(
+		var(--awea-icb-spot-size) circle at var(--mx) var(--my),
+		color-mix(in srgb, var(--awea-icb-active-accent) 14%, transparent),
+		transparent 70%
+	);
+	transition: opacity 0.35s ease;
+}
+
+.awea-icb-spotlight-yes .awea-icb-spotlight-layer {
+	display: block;
+}
+
+.awea-icb-spotlight-yes .awea-icb-card:hover .awea-icb-spotlight-layer {
+	opacity: 1;
+}
+
+.awea-icb-sheen-layer {
+	display: none;
+	position: absolute;
+	top: 0;
+	left: -120%;
+	width: 75%;
+	height: 100%;
+	z-index: 2;
+	pointer-events: none;
+	background: linear-gradient(
+		105deg,
+		transparent 20%,
+		color-mix(in srgb, #ffffff 22%, transparent) 50%,
+		transparent 80%
+	);
+	transform: skewX(-20deg);
+}
+
+.awea-icb-sheen-yes .awea-icb-sheen-layer {
+	display: block;
+}
+
+.awea-icb-sheen-yes .awea-icb-card:hover .awea-icb-sheen-layer {
+	animation: aweaIcbSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes aweaIcbSheen {
+	0%   { left: -120%; }
+	100% { left: 160%; }
+}
+
+/* --------------------------------------------------------------------------
+   Accent Line Indicator
+   -------------------------------------------------------------------------- */
+.awea-icb-accent-bar {
+	display: none;
+	position: absolute;
+	z-index: 3;
+	background: var(--awea-icb-active-accent);
+	pointer-events: none;
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.awea-icb-bar-top-hover .awea-icb-accent-bar,
+.awea-icb-bar-top-always .awea-icb-accent-bar {
+	display: block;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--awea-icb-bar-size);
+}
+
+.awea-icb-bar-top-hover .awea-icb-accent-bar {
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+.awea-icb-bar-top-hover .awea-icb-card:hover .awea-icb-accent-bar {
+	transform: scaleX(1);
+}
+
+.awea-icb-bar-bottom-hover .awea-icb-accent-bar {
+	display: block;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: var(--awea-icb-bar-size);
+	transform: scaleX(0);
+	transform-origin: center;
+}
+
+.awea-icb-bar-bottom-hover .awea-icb-card:hover .awea-icb-accent-bar {
+	transform: scaleX(1);
+}
+
+.awea-icb-bar-left-hover .awea-icb-accent-bar,
+.awea-icb-bar-left-always .awea-icb-accent-bar {
+	display: block;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: var(--awea-icb-bar-size);
+}
+
+.awea-icb-bar-left-hover .awea-icb-accent-bar {
+	transform: scaleY(0);
+	transform-origin: top center;
+}
+
+.awea-icb-bar-left-hover .awea-icb-card:hover .awea-icb-accent-bar {
+	transform: scaleY(1);
+}
+
+/* --------------------------------------------------------------------------
+   Decorative Background Watermark
+   -------------------------------------------------------------------------- */
+.awea-icb-watermark {
+	position: absolute;
+	right: -18px;
+	bottom: -22px;
+	z-index: 1;
+	font-size: 130px;
+	line-height: 1;
+	color: var(--awea-icb-active-accent);
+	opacity: 0.05;
+	pointer-events: none;
+	transform: rotate(-12deg);
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.awea-icb-watermark svg {
+	width: 130px;
+	height: 130px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-icb-card:hover .awea-icb-watermark {
+	opacity: 0.09;
+	transform: rotate(-4deg) scale(1.06);
+}
+
+/* Whole-Card Overlay Link */
+.awea-icb-card-clickable {
+	cursor: pointer;
+}
+
+.awea-icb-card .awea-icb-cover-link {
+	position: absolute;
+	inset: 0;
+	z-index: 4;
+	text-decoration: none !important;
+	border-radius: inherit;
+}
+
+.awea-icb-card .awea-icb-cover-link:focus-visible {
+	outline: 2px solid var(--awea-icb-active-accent);
+	outline-offset: 2px;
+}
+
+/* Corner Badge Pill */
+.awea-icb-badge {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	z-index: 3;
+	padding: 4px 10px;
+	border-radius: 100px;
+	background-color: var(--awea-icb-soft-tint);
+	border: 1px solid color-mix(in srgb, var(--awea-icb-active-accent) 20%, transparent);
+	color: var(--awea-icb-active-accent);
+	font-size: 0.72em;
+	font-weight: 600;
+	line-height: 1.2;
+	user-select: none;
+	backdrop-filter: blur(6px);
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-icb-card:hover .awea-icb-badge {
+	transform: translateY(-2px);
+}
+
+.awea-icb-pos-right .awea-icb-card:not(.awea-icb-has-banner) .awea-icb-badge {
+	right: auto;
+	left: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Media Base, Views (Default / Stacked / Framed) & Shapes
+   -------------------------------------------------------------------------- */
+.awea-icb-icon {
+	position: relative;
+	z-index: 2;
+	width: 60px;
+	height: 60px;
+	border-radius: 16px;
+	color: var(--awea-icb-active-accent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition:
+		background-color 0.3s ease,
+		border-color 0.3s ease,
+		color 0.3s ease,
+		box-shadow 0.3s ease,
+		transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-icb-icon i {
+	font-size: 24px;
+	line-height: 1;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-icb-icon svg {
+	width: 24px;
+	height: 24px;
+	display: block;
+	fill: currentColor;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-icb-icon img {
+	width: 28px;
+	height: 28px;
+	object-fit: contain;
+	display: block;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-icb-media-text {
+	line-height: 1;
+	font-weight: 700;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* VIEW 1: Default */
+.awea-icb-view-default .awea-icb-icon {
+	width: auto;
+	height: auto;
+	padding: 0;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	clip-path: none !important;
+	box-shadow: none !important;
+}
+
+.awea-icb-view-default .awea-icb-card:hover .awea-icb-icon {
+	color: var(--awea-icb-active-accent);
+}
+
+/* VIEW 2: Stacked */
+.awea-icb-view-stacked .awea-icb-icon {
+	background-color: var(--awea-icb-soft-tint);
+	border: none;
+}
+
+.awea-icb-view-stacked .awea-icb-card:hover .awea-icb-icon {
+	background-color: var(--awea-icb-active-accent);
+	color: var(--awea-icb-surface);
+}
+
+.awea-icb-view-stacked .awea-icb-card:hover .awea-icb-icon svg {
+	fill: currentColor;
+}
+
+/* VIEW 3: Framed */
+.awea-icb-view-framed .awea-icb-icon {
+	background-color: transparent;
+	border-style: solid;
+	border-width: 1.5px;
+	border-color: var(--awea-icb-active-accent);
+}
+
+.awea-icb-view-framed .awea-icb-card:hover .awea-icb-icon {
+	background-color: var(--awea-icb-active-accent);
+	border-color: var(--awea-icb-active-accent);
+	color: var(--awea-icb-surface);
+}
+
+.awea-icb-view-framed .awea-icb-card:hover .awea-icb-icon svg {
+	fill: currentColor;
+}
+
+/* SHAPES */
+.awea-icb-shape-circle .awea-icb-icon {
+	border-radius: 50% !important;
+}
+
+.awea-icb-shape-square .awea-icb-icon {
+	border-radius: 0 !important;
+}
+
+.awea-icb-shape-rounded .awea-icb-icon {
+	border-radius: 16px;
+}
+
+.awea-icb-shape-squircle .awea-icb-icon {
+	border-radius: 38% 62% 63% 37% / 41% 44% 56% 59% !important;
+}
+
+.awea-icb-shape-hexagon .awea-icb-icon {
+	border-radius: 0 !important;
+	border: none !important;
+	clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+/* Framed Hexagon */
+.awea-icb-view-framed.awea-icb-shape-hexagon .awea-icb-icon {
+	background-color: var(--awea-icb-active-accent);
+}
+
+.awea-icb-view-framed.awea-icb-shape-hexagon .awea-icb-icon::before {
+	content: "";
+	position: absolute;
+	inset: 2px;
+	background-color: var(--awea-icb-card-bg);
+	clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+	z-index: -1;
+	transition: background-color 0.3s ease;
+}
+
+.awea-icb-view-framed.awea-icb-shape-hexagon .awea-icb-card:hover .awea-icb-icon::before {
+	background-color: var(--awea-icb-active-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Icon Hover Micro-Animations
+   -------------------------------------------------------------------------- */
+.awea-icb-ianim-scale .awea-icb-card:hover .awea-icb-icon {
+	transform: scale(1.07);
+}
+
+.awea-icb-ianim-rotate .awea-icb-card:hover .awea-icb-icon {
+	transform: rotate(-8deg) scale(1.05);
+}
+
+.awea-icb-ianim-float .awea-icb-card:hover .awea-icb-icon {
+	transform: translateY(-5px);
+}
+
+.awea-icb-ianim-pulse .awea-icb-card:hover .awea-icb-icon {
+	box-shadow: 0 0 0 8px color-mix(in srgb, var(--awea-icb-active-accent) 16%, transparent);
+}
+
+.awea-icb-ianim-flip .awea-icb-card:hover .awea-icb-icon {
+	transform: rotateY(180deg);
+}
+
+.awea-icb-ianim-flip .awea-icb-card:hover .awea-icb-icon i,
+.awea-icb-ianim-flip .awea-icb-card:hover .awea-icb-icon svg,
+.awea-icb-ianim-flip .awea-icb-card:hover .awea-icb-icon img,
+.awea-icb-ianim-flip .awea-icb-card:hover .awea-icb-media-text {
+	transform: rotateY(-180deg);
+}
+
+.awea-icb-ianim-bounce .awea-icb-card:hover .awea-icb-icon {
+	animation: aweaIcbBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes aweaIcbBounce {
+	0%   { transform: scale(1) translateY(0); }
+	35%  { transform: scale(1.12) translateY(-7px); }
+	70%  { transform: scale(0.97) translateY(1px); }
+	100% { transform: scale(1.04) translateY(-2px); }
+}
+
+.awea-icb-ianim-orbit .awea-icb-icon::after {
+	content: "";
+	position: absolute;
+	inset: -5px;
+	border-radius: inherit;
+	border: 1.5px dashed var(--awea-icb-active-accent);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s ease;
+}
+
+.awea-icb-ianim-orbit .awea-icb-card:hover .awea-icb-icon::after {
+	opacity: 0.7;
+	animation: aweaIcbSpin 8s linear infinite;
+}
+
+@keyframes aweaIcbSpin {
+	to { transform: rotate(360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   Continuous Idle Ambient Animations
+   -------------------------------------------------------------------------- */
+.awea-icb-ambient-breathe .awea-icb-icon {
+	animation: aweaIcbBreathe 3.4s ease-in-out infinite;
+}
+
+@keyframes aweaIcbBreathe {
+	0%, 100% { transform: scale(1); }
+	50%      { transform: scale(1.05); }
+}
+
+.awea-icb-ambient-float .awea-icb-icon {
+	animation: aweaIcbIdleFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes aweaIcbIdleFloat {
+	0%, 100% { transform: translateY(0); }
+	50%      { transform: translateY(-4px); }
+}
+
+.awea-icb-ambient-shimmer .awea-icb-card.awea-icb-featured::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 60%;
+	height: 100%;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		color-mix(in srgb, var(--awea-icb-active-accent) 12%, transparent),
+		transparent
+	);
+	transform: skewX(-18deg);
+	pointer-events: none;
+	animation: aweaIcbIdleShimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes aweaIcbIdleShimmer {
+	0%, 40% { left: -100%; }
+	100%    { left: 160%; }
+}
+
+/* --------------------------------------------------------------------------
+   Staggered Scroll Entrance
+   -------------------------------------------------------------------------- */
+.awea-icb-entrance-fade-up .awea-icb-card,
+.awea-icb-entrance-zoom-in .awea-icb-card,
+.awea-icb-entrance-blur-fade .awea-icb-card {
+	opacity: 0;
+	transition:
+		opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 0.3s ease,
+		border-color 0.3s ease,
+		box-shadow 0.35s ease;
+	transition-delay: calc(var(--awea-icb-index, 0) * 75ms);
+}
+
+.awea-icb-entrance-fade-up .awea-icb-card {
+	transform: translateY(24px);
+}
+
+.awea-icb-entrance-zoom-in .awea-icb-card {
+	transform: scale(0.94) translateY(12px);
+}
+
+.awea-icb-entrance-blur-fade .awea-icb-card {
+	filter: blur(8px);
+	transform: translateY(16px);
+}
+
+.awea-icb-entrance-fade-up .awea-icb-card.is-visible,
+.awea-icb-entrance-zoom-in .awea-icb-card.is-visible,
+.awea-icb-entrance-blur-fade .awea-icb-card.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0) scale(1);
+}
+
+.awea-icb-card.is-visible:hover {
+	transition-delay: 0ms !important;
+}
+
+/* --------------------------------------------------------------------------
+   Content Body, Subtitle, Title, Description, Checklist & Footer
+   -------------------------------------------------------------------------- */
+.awea-icb-body {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 100%;
+	width: 100%;
+}
+
+.awea-icb-subtitle {
+	display: inline-block;
+	margin: 0 0 6px 0;
+	color: var(--awea-icb-secondary);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	transition: color 0.25s ease;
+}
+
+.awea-icb-card .awea-icb-title {
+	margin: 0 0 10px 0;
+	color: var(--awea-icb-primary);
+	word-break: break-word;
+	transition: color 0.25s ease;
+}
+
+.awea-icb-card .awea-icb-title a,
+.awea-icb-card .awea-icb-title a:hover,
+.awea-icb-card .awea-icb-title a:focus {
+	color: inherit;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	transition: color 0.25s ease;
+}
+
+.awea-icb-card .awea-icb-title a:focus-visible {
+	outline: 2px solid var(--awea-icb-active-accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.awea-icb-card:hover .awea-icb-title,
+.awea-icb-card:hover .awea-icb-title a {
+	color: var(--awea-icb-active-accent);
+}
+
+.awea-icb-desc {
+	margin: 0 0 20px 0;
+	color: var(--awea-icb-text);
+	word-break: break-word;
+	transition: color 0.25s ease;
+}
+
+/* Feature Checklist (Theme-safe reset) */
+.awea-icb-card ul.awea-icb-features {
+	list-style: none !important;
+	margin: 0 0 22px 0 !important;
+	padding: 0 !important;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+}
+
+.awea-icb-card ul.awea-icb-features li {
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	color: var(--awea-icb-text);
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.awea-icb-card:hover ul.awea-icb-features li {
+	transform: translateX(3px);
+}
+
+.awea-icb-feat-div-yes .awea-icb-card ul.awea-icb-features li:not(:last-child) {
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--awea-icb-border);
+}
+
+.awea-icb-feat-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: var(--awea-icb-active-accent);
+}
+
+.awea-icb-feat-ico i {
+	font-size: 14px;
+	line-height: 1;
+}
+
+.awea-icb-feat-ico svg {
+	width: 14px;
+	height: 14px;
+	fill: currentColor;
+	display: block;
+}
+
+/* Bottom-Anchored Footer & Action Button */
+.awea-icb-footer-wrap {
+	width: 100%;
+	margin-top: auto;
+	display: flex;
+	flex-direction: column;
+	align-items: var(--awea-icb-btn-align, flex-start);
+	gap: 10px;
+}
+
+.awea-icb-btn-wrap {
+	width: 100%;
+	display: flex;
+	justify-content: var(--awea-icb-btn-align, flex-start);
+}
+
+.awea-icb-meta {
+	display: block;
+	font-size: 0.82em;
+	opacity: 0.75;
+	color: var(--awea-icb-text);
+	transition: color 0.25s ease;
+}
+
+.awea-icb-card .awea-icb-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 11px 20px;
+	border-radius: 10px;
+	background-color: var(--awea-icb-primary);
+	color: var(--awea-icb-surface);
+	border: 1px solid transparent;
+	text-decoration: none !important;
+	box-shadow: none;
+	font-weight: 600;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.25s ease,
+		color 0.25s ease;
+}
+
+.awea-icb-card .awea-icb-btn:focus-visible {
+	outline: 2px solid var(--awea-icb-active-accent);
+	outline-offset: 2px;
+}
+
+.awea-icb-card .awea-icb-btn:hover,
+.awea-icb-card:hover .awea-icb-btn {
+	background-color: var(--awea-icb-active-accent);
+	color: var(--awea-icb-surface);
+	text-decoration: none !important;
+}
+
+.awea-icb-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	flex-shrink: 0;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-icb-btn:hover .awea-icb-ico-right,
+.awea-icb-card:hover .awea-icb-ico-right {
+	transform: translateX(4px);
+}
+
+.awea-icb-btn:hover .awea-icb-ico-left,
+.awea-icb-card:hover .awea-icb-ico-left {
+	transform: translateX(-4px);
+}
+
+.awea-icb-ico svg {
+	width: 12px;
+	height: 12px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-icb-ico i {
+	font-size: 12px;
+	line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility & Responsive
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-icb-card,
+	.awea-icb-icon,
+	.awea-icb-icon i,
+	.awea-icb-icon svg,
+	.awea-icb-icon img,
+	.awea-icb-icon::after,
+	.awea-icb-ico,
+	.awea-icb-accent-bar,
+	.awea-icb-watermark,
+	.awea-icb-banner-media img,
+	.awea-icb-spotlight-layer,
+	.awea-icb-sheen-layer,
+	.awea-icb-features li,
+	.awea-icb-badge {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		opacity: 1 !important;
+		filter: none !important;
+		will-change: auto !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.awea-icb-card:not(.awea-icb-has-banner),
+	.awea-icb-card.awea-icb-has-banner .awea-icb-body {
+		padding: 24px 20px;
+	}
+
+	.awea-icb-card {
+		border-radius: 14px;
+		gap: 18px;
+	}
+
+	.awea-icb-view-stacked .awea-icb-icon,
+	.awea-icb-view-framed .awea-icb-icon {
+		width: 50px;
+		height: 50px;
+	}
+
+	.awea-icb-icon i {
+		font-size: 20px;
+	}
+
+	.awea-icb-icon svg,
+	.awea-icb-icon img {
+		width: 20px;
+		height: 20px;
+	}
+
+	.awea-icb-desc {
+		margin-bottom: 18px;
+	}
+}

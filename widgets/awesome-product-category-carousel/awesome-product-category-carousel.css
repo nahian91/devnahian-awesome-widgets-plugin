@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Awesome Product Category Carousel Widget (Global Token Edition v3.0.0)
+   ========================================================================== */
+
+.awea-product-category-carousel-wrap {
+	--awea-pcc-primary: var(--e-global-color-primary, #111827);
+	--awea-pcc-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-pcc-text: var(--e-global-color-text, #374151);
+	--awea-pcc-accent: var(--e-global-color-accent, #6366f1);
+	--awea-pcc-surface: var(--e-global-color-background, #ffffff);
+	--awea-pcc-border: color-mix(in srgb, currentColor 12%, transparent);
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-product-category-carousel-wrap *,
+.awea-product-category-carousel-wrap *::before,
+.awea-product-category-carousel-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-pcc-preset-saas .awea-product-category-carousel-wrap .awea-product-category:hover {
+	box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--awea-pcc-accent) 24%, transparent);
+}
+
+.awea-pcc-preset-agency .awea-product-category-carousel-wrap .awea-product-category:hover .awea-product-category-img-link img {
+	transform: scale(1.06) rotate(-1deg);
+}
+
+.awea-pcc-preset-corporate .awea-product-category-carousel-wrap .awea-product-category:hover,
+.awea-pcc-preset-corporate .awea-product-category-carousel-wrap .awea-product-category:hover .awea-product-category-img-link img,
+.awea-pcc-preset-corporate .awea-pcc-style-overlay .awea-product-category:hover .awea-product-category-content,
+.awea-pcc-preset-corporate .awea-product-category-carousel-wrap .awea-carousel-arrow-border:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-pcc-preset-ecommerce .awea-product-category-carousel-wrap a.awea-product-category-link {
+	font-weight: 600;
+}
+
+.awea-product-category-carousel {
+	width: 100%;
+	position: relative;
+}
+
+/* Category Card Shell & Entrance */
+.awea-product-category-carousel-wrap .awea-product-category {
+	position: relative;
+	width: 100%;
+	border-radius: 20px;
+	overflow: hidden;
+	border: 1px solid var(--awea-pcc-border);
+	display: flex;
+	flex-direction: column;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-pcc-enter-fade-up .awea-product-category-carousel-wrap .awea-product-category {
+	animation: aweaPccFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaPccFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.awea-pcc-enter-blur-fade .awea-product-category-carousel-wrap .awea-product-category {
+	animation: aweaPccBlurFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaPccBlurFade {
+	from {
+		opacity: 0;
+		filter: blur(6px);
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+.awea-pcc-motion-lift .awea-product-category-carousel-wrap .awea-product-category:hover {
+	transform: translateY(-4px);
+}
+
+.awea-pcc-motion-scale .awea-product-category-carousel-wrap .awea-product-category:hover {
+	transform: scale(1.015);
+}
+
+.awea-product-category-carousel-wrap .awea-product-category:hover {
+	border-color: var(--awea-pcc-accent);
+	box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--awea-pcc-primary) 16%, transparent);
+}
+
+/* Thumbnail Image Canvas */
+.awea-product-category-carousel-wrap a.awea-product-category-img-link {
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	text-decoration: none !important;
+	box-shadow: none !important;
+}
+
+.awea-product-category-carousel-wrap a.awea-product-category-img-link:focus-visible {
+	outline: 2px solid var(--awea-pcc-accent);
+	outline-offset: -2px;
+}
+
+.awea-product-category-carousel-wrap .awea-product-category-img-link img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.awea-product-category-carousel-wrap .awea-product-category:hover .awea-product-category-img-link img {
+	transform: scale(1.05);
+}
+
+/* ==========================================================================
+   MODE 1: Overlay Info Box (On Photo)
+   ========================================================================== */
+.awea-pcc-style-overlay .awea-product-category {
+	display: block;
+	aspect-ratio: 4 / 5;
+	background-color: #0f172a;
+}
+
+.awea-pcc-style-overlay .awea-product-category-img-link {
+	height: 100%;
+}
+
+.awea-pcc-style-overlay .awea-product-category-content {
+	position: absolute;
+	inset-inline-start: 12px;
+	inset-inline-end: 12px;
+	bottom: 12px;
+	background-color: rgba(15, 23, 42, 0.78);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 14px;
+	padding: 14px 18px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	z-index: 2;
+	transition: background-color 0.3s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-pcc-style-overlay .awea-product-category:hover .awea-product-category-content {
+	transform: translateY(-2px);
+}
+
+.awea-pcc-style-overlay a.awea-product-category-link {
+	color: #ffffff;
+}
+
+.awea-pcc-style-overlay .awea-category-count {
+	color: rgba(255, 255, 255, 0.72);
+}
+
+/* ==========================================================================
+   MODE 2: Clean Card (Text Below Photo)
+   ========================================================================== */
+.awea-pcc-style-editorial .awea-product-category {
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.awea-pcc-style-editorial .awea-product-category-img-link {
+	aspect-ratio: 4 / 5;
+}
+
+.awea-pcc-style-editorial .awea-product-category-content {
+	padding: 16px 18px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.awea-pcc-style-editorial a.awea-product-category-link {
+	color: var(--awea-pcc-primary);
+}
+
+.awea-pcc-style-editorial .awea-category-count {
+	color: var(--awea-pcc-secondary);
+}
+
+/* Shared Typography (Theme-safe link reset) */
+.awea-product-category-carousel-wrap a.awea-product-category-link,
+.awea-product-category-carousel-wrap a.awea-product-category-link:hover,
+.awea-product-category-carousel-wrap a.awea-product-category-link:focus {
+	text-decoration: none !important;
+	box-shadow: none !important;
+	line-height: 1.25;
+	transition: color 0.25s ease;
+	word-break: break-word;
+}
+
+.awea-product-category-carousel-wrap a.awea-product-category-link:focus-visible {
+	outline: 2px solid var(--awea-pcc-accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.awea-product-category-carousel-wrap .awea-product-category:hover a.awea-product-category-link,
+.awea-product-category-carousel-wrap a.awea-product-category-link:hover {
+	color: var(--awea-pcc-accent);
+}
+
+.awea-product-category-carousel-wrap .awea-category-count {
+	flex-shrink: 0;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Owl Carousel Navigation & Pagination Dots (Theme-safe button reset) */
+.awea-product-category-carousel.owl-carousel .owl-stage-outer {
+	padding: 8px 0;
+}
+
+.awea-product-category-carousel .owl-nav {
+	position: static;
+}
+
+.awea-product-category-carousel .owl-nav button.owl-prev,
+.awea-product-category-carousel .owl-nav button.owl-next {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	z-index: 10;
+	outline: none;
+}
+
+.awea-product-category-carousel .owl-nav button.owl-prev {
+	inset-inline-start: -20px;
+}
+
+.awea-product-category-carousel .owl-nav button.owl-next {
+	inset-inline-end: -20px;
+}
+
+.awea-product-category-carousel-wrap .awea-carousel-arrow-border {
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--awea-pcc-surface);
+	border: 1px solid var(--awea-pcc-border);
+	cursor: pointer;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease,
+		box-shadow 0.25s ease,
+		transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-product-category-carousel-wrap .awea-carousel-arrow-border i {
+	color: var(--awea-pcc-primary);
+	transition: color 0.25s ease;
+}
+
+.awea-product-category-carousel-wrap .awea-carousel-arrow-border:focus-visible {
+	outline: 2px solid var(--awea-pcc-accent);
+	outline-offset: 2px;
+}
+
+.awea-product-category-carousel-wrap .awea-carousel-arrow-border:hover,
+.awea-product-category-carousel-wrap .awea-carousel-arrow-border:focus-visible {
+	background-color: var(--awea-pcc-accent);
+	border-color: var(--awea-pcc-accent);
+	color: var(--awea-pcc-surface);
+	transform: scale(1.05);
+}
+
+.awea-product-category-carousel-wrap .awea-carousel-arrow-border:hover i {
+	color: var(--awea-pcc-surface);
+}
+
+.awea-product-category-carousel .owl-dots {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-top: 24px;
+}
+
+.awea-product-category-carousel .owl-dots button.owl-dot {
+	width: 8px;
+	height: 8px;
+	min-width: 0;
+	min-height: 0;
+	border-radius: 50%;
+	background-color: color-mix(in srgb, currentColor 20%, transparent);
+	border: none !important;
+	box-shadow: none !important;
+	margin: 0 5px;
+	padding: 0 !important;
+	outline: none;
+	cursor: pointer;
+	transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.awea-product-category-carousel .owl-dots button.owl-dot:focus-visible {
+	outline: 2px solid var(--awea-pcc-accent);
+	outline-offset: 2px;
+}
+
+.awea-product-category-carousel .owl-dots button.owl-dot.active {
+	background-color: var(--awea-pcc-accent);
+	transform: scale(1.25);
+}
+
+/* Accessibility & Responsive */
+@media (prefers-reduced-motion: reduce) {
+	.awea-product-category-carousel-wrap .awea-product-category,
+	.awea-product-category-carousel-wrap .awea-product-category-img-link img,
+	.awea-pcc-style-overlay .awea-product-category-content,
+	.awea-product-category-carousel-wrap .awea-carousel-arrow-border,
+	.awea-product-category-carousel .owl-dots button.owl-dot {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.awea-product-category-carousel .owl-nav button.owl-prev {
+		inset-inline-start: -6px;
+	}
+	.awea-product-category-carousel .owl-nav button.owl-next {
+		inset-inline-end: -6px;
+	}
+	.awea-product-category-carousel-wrap .awea-carousel-arrow-border {
+		width: 36px;
+		height: 36px;
+	}
+	.awea-product-category-carousel-wrap .awea-product-category {
+		border-radius: 16px;
+	}
+	.awea-pcc-style-overlay .awea-product-category-content {
+		inset-inline-start: 8px;
+		inset-inline-end: 8px;
+		bottom: 8px;
+		padding: 10px 14px;
+		border-radius: 12px;
+	}
+}

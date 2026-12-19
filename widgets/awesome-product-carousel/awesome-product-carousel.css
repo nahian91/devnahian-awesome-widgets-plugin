@@ -1,0 +1,423 @@
+/* ==========================================================================
+   Awesome Product Carousel Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-product-carousel-wrap {
+	--awea-prc-primary: var(--e-global-color-primary, #111827);
+	--awea-prc-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-prc-text: var(--e-global-color-text, #374151);
+	--awea-prc-accent: var(--e-global-color-accent, #6366f1);
+	--awea-prc-surface: var(--e-global-color-background, #ffffff);
+	--awea-prc-border: color-mix(in srgb, currentColor 12%, transparent);
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-product-carousel-wrap *,
+.awea-product-carousel-wrap *::before,
+.awea-product-carousel-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-prc-preset-saas .awea-product-carousel-wrap .awea-product-card:hover {
+	box-shadow: 0 20px 40px -16px color-mix(in srgb, var(--awea-prc-accent) 22%, transparent);
+}
+
+.awea-prc-preset-agency .awea-product-carousel-wrap .awea-product-card:hover .awea-product-img {
+	transform: scale(1.06) rotate(-1deg);
+}
+
+.awea-prc-preset-corporate .awea-product-carousel-wrap .awea-product-card:hover,
+.awea-prc-preset-corporate .awea-product-carousel-wrap .awea-product-card:hover .awea-product-img,
+.awea-prc-preset-corporate .awea-product-carousel-wrap .awea-carousel-arrow-border:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-prc-preset-ecommerce .awea-product-carousel-wrap a.awea-product-cart-btn {
+	font-weight: 600;
+}
+
+.awea-product-carousel {
+	width: 100%;
+	position: relative;
+}
+
+/* Product Card Shell & Entrance */
+.awea-product-carousel-wrap .awea-product-card {
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-prc-border);
+	border-radius: 20px;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: 100%;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-prc-enter-fade-up .awea-product-carousel-wrap .awea-product-card {
+	animation: aweaPrcFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaPrcFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.awea-prc-enter-blur-fade .awea-product-carousel-wrap .awea-product-card {
+	animation: aweaPrcBlurFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaPrcBlurFade {
+	from {
+		opacity: 0;
+		filter: blur(6px);
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+.awea-prc-motion-lift .awea-product-carousel-wrap .awea-product-card:hover {
+	transform: translateY(-4px);
+}
+
+.awea-prc-motion-scale .awea-product-carousel-wrap .awea-product-card:hover {
+	transform: scale(1.015);
+}
+
+.awea-product-carousel-wrap .awea-product-card:hover {
+	border-color: var(--awea-prc-accent);
+	box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--awea-prc-primary) 12%, transparent);
+}
+
+/* Featured Image Frame */
+.awea-product-carousel-wrap .awea-product-img-wrap {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	border-radius: 14px;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	margin-bottom: 18px;
+}
+
+.awea-product-carousel-wrap .awea-product-img-link {
+	display: block;
+	width: 100%;
+	height: 100%;
+	text-decoration: none !important;
+}
+
+.awea-product-carousel-wrap .awea-product-img-link:focus-visible {
+	outline: 2px solid var(--awea-prc-accent);
+	outline-offset: -2px;
+}
+
+.awea-product-carousel-wrap .awea-product-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.awea-product-carousel-wrap .awea-product-card:hover .awea-product-img {
+	transform: scale(1.05);
+}
+
+/* Sale Badge */
+.awea-product-carousel-wrap .awea-product-sale-badge {
+	position: absolute;
+	top: 12px;
+	inset-inline-start: 12px;
+	z-index: 2;
+	padding: 4px 10px;
+	border-radius: 100px;
+	background-color: var(--awea-prc-accent);
+	color: var(--awea-prc-surface);
+	font-size: 0.72em;
+	line-height: 1.2;
+}
+
+/* Card Body & Typography */
+.awea-product-carousel-wrap .awea-product-body {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+}
+
+.awea-product-carousel-wrap .awea-prc-cat {
+	color: var(--awea-prc-accent);
+	margin: 0 0 6px 0;
+	line-height: 1.3;
+}
+
+.awea-product-carousel-wrap .awea-product-title {
+	margin-top: 0;
+	margin-bottom: 8px;
+	line-height: 1.3;
+	word-break: break-word;
+}
+
+.awea-product-carousel-wrap .awea-product-title a,
+.awea-product-carousel-wrap .awea-product-title a:hover,
+.awea-product-carousel-wrap .awea-product-title a:focus {
+	text-decoration: none !important;
+	box-shadow: none !important;
+	color: var(--awea-prc-primary);
+	transition: color 0.25s ease;
+}
+
+.awea-product-carousel-wrap .awea-product-card:hover .awea-product-title a,
+.awea-product-carousel-wrap .awea-product-title a:hover {
+	color: var(--awea-prc-accent);
+}
+
+.awea-product-carousel-wrap .awea-prc-rating {
+	margin-bottom: 8px;
+	font-size: 0.78rem;
+}
+
+.awea-product-carousel-wrap .awea-product-price {
+	color: var(--awea-prc-accent);
+	margin-bottom: 20px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+}
+
+.awea-product-carousel-wrap .awea-product-price ins {
+	text-decoration: none;
+	color: inherit;
+}
+
+.awea-product-carousel-wrap .awea-product-price del {
+	font-size: 0.85em;
+	color: var(--awea-prc-text);
+	opacity: 0.55;
+	margin-inline-end: 6px;
+}
+
+/* Footer Cart Button (Theme-safe WooCommerce reset) */
+.awea-product-carousel-wrap .awea-product-footer {
+	margin-top: auto;
+	padding-top: 16px;
+	border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.awea-product-carousel-wrap .awea-product-footer .added_to_cart {
+	display: none !important;
+}
+
+.awea-product-carousel-wrap a.awea-product-cart-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	padding: 12px 24px;
+	border-radius: 100px;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	background-color: var(--awea-prc-primary);
+	color: var(--awea-prc-surface);
+	border: 1px solid transparent;
+	transition:
+		background-color 0.25s ease,
+		color 0.25s ease,
+		transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+	line-height: 1;
+}
+
+.awea-product-carousel-wrap a.awea-product-cart-btn:focus-visible {
+	outline: 2px solid var(--awea-prc-accent);
+	outline-offset: 2px;
+}
+
+.awea-product-carousel-wrap .awea-product-card:hover a.awea-product-cart-btn,
+.awea-product-carousel-wrap a.awea-product-cart-btn:hover,
+.awea-product-carousel-wrap a.awea-product-cart-btn:focus-visible {
+	background-color: var(--awea-prc-accent);
+	color: var(--awea-prc-surface);
+	text-decoration: none !important;
+}
+
+.awea-product-carousel-wrap a.awea-product-cart-btn i {
+	font-size: 14px;
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-product-carousel-wrap .awea-product-card:hover a.awea-product-cart-btn i {
+	transform: scale(1.08);
+}
+
+.awea-product-carousel-wrap a.awea-view-cart-btn {
+	display: none;
+	background-color: #16a34a !important;
+	color: #ffffff !important;
+}
+
+.awea-product-carousel-wrap .product-in-cart .awea-add-to-cart-btn {
+	display: none;
+}
+
+.awea-product-carousel-wrap .product-in-cart .awea-view-cart-btn {
+	display: inline-flex;
+}
+
+/* Owl Carousel Navigation & Dots (Theme-safe button reset) */
+.awea-product-carousel.owl-carousel .owl-stage-outer {
+	padding: 8px 0;
+}
+
+.awea-product-carousel .owl-nav {
+	position: static;
+}
+
+.awea-product-carousel .owl-nav button.owl-prev,
+.awea-product-carousel .owl-nav button.owl-next {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	z-index: 10;
+	outline: none;
+}
+
+.awea-product-carousel .owl-nav button.owl-prev {
+	inset-inline-start: -20px;
+}
+
+.awea-product-carousel .owl-nav button.owl-next {
+	inset-inline-end: -20px;
+}
+
+.awea-product-carousel-wrap .awea-carousel-arrow-border {
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--awea-prc-surface);
+	border: 1px solid var(--awea-prc-border);
+	cursor: pointer;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease,
+		transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-product-carousel-wrap .awea-carousel-arrow-border i {
+	color: var(--awea-prc-primary);
+	transition: color 0.25s ease;
+}
+
+.awea-product-carousel-wrap .awea-carousel-arrow-border:focus-visible {
+	outline: 2px solid var(--awea-prc-accent);
+	outline-offset: 2px;
+}
+
+.awea-product-carousel-wrap .awea-carousel-arrow-border:hover,
+.awea-product-carousel-wrap .awea-carousel-arrow-border:focus-visible {
+	background-color: var(--awea-prc-accent);
+	border-color: var(--awea-prc-accent);
+	color: var(--awea-prc-surface);
+	transform: scale(1.05);
+}
+
+.awea-product-carousel-wrap .awea-carousel-arrow-border:hover i {
+	color: var(--awea-prc-surface);
+}
+
+.awea-product-carousel .owl-dots {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-top: 24px;
+}
+
+.awea-product-carousel .owl-dots button.owl-dot {
+	width: 8px;
+	height: 8px;
+	min-width: 0;
+	min-height: 0;
+	border-radius: 50%;
+	background-color: color-mix(in srgb, currentColor 20%, transparent);
+	border: none !important;
+	box-shadow: none !important;
+	margin: 0 5px;
+	padding: 0 !important;
+	outline: none;
+	cursor: pointer;
+	transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.awea-product-carousel .owl-dots button.owl-dot:focus-visible {
+	outline: 2px solid var(--awea-prc-accent);
+	outline-offset: 2px;
+}
+
+.awea-product-carousel .owl-dots button.owl-dot.active {
+	background-color: var(--awea-prc-accent);
+	transform: scale(1.25);
+}
+
+/* Accessibility & Mobile */
+@media (prefers-reduced-motion: reduce) {
+	.awea-product-carousel-wrap .awea-product-card,
+	.awea-product-carousel-wrap .awea-product-img,
+	.awea-product-carousel-wrap a.awea-product-cart-btn,
+	.awea-product-carousel-wrap a.awea-product-cart-btn i,
+	.awea-product-carousel-wrap .awea-carousel-arrow-border {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.awea-product-carousel .owl-nav button.owl-prev {
+		inset-inline-start: -6px;
+	}
+	.awea-product-carousel .owl-nav button.owl-next {
+		inset-inline-end: -6px;
+	}
+	.awea-product-carousel-wrap .awea-carousel-arrow-border {
+		width: 36px;
+		height: 36px;
+	}
+	.awea-product-carousel-wrap .awea-product-card {
+		padding: 18px;
+		border-radius: 16px;
+	}
+}

@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Awesome Copyright Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-cp-wrap {
+	--awea-cp-primary: var(--e-global-color-primary, #111827);
+	--awea-cp-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-cp-text: var(--e-global-color-text, #374151);
+	--awea-cp-accent: var(--e-global-color-accent, #6366f1);
+	--awea-cp-surface: var(--e-global-color-background, #ffffff);
+
+	width: 100%;
+	box-sizing: border-box;
+	color: var(--awea-cp-text);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+
+.awea-cp-wrap *,
+.awea-cp-wrap *::before,
+.awea-cp-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-cp-preset-saas .awea-cp-wrap a[href] {
+	font-weight: 500;
+}
+
+.awea-cp-preset-agency .awea-cp-wrap a[href]:hover,
+.awea-cp-preset-agency .awea-cp-wrap a[href]:focus-visible {
+	transform: translateX(2px);
+}
+
+.awea-cp-preset-corporate .awea-cp-wrap a[href] {
+	text-decoration: none;
+}
+
+.awea-cp-preset-corporate .awea-cp-wrap a[href]:hover,
+.awea-cp-preset-corporate .awea-cp-wrap a[href]:focus-visible {
+	text-decoration: underline;
+	transform: none;
+}
+
+.awea-cp-preset-ecommerce .awea-cp-sep {
+	color: var(--awea-cp-accent);
+	opacity: 0.9;
+}
+
+.awea-cp-meta-group {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+/* Stacked Layout Direction */
+.awea-cp-dir-stack .awea-cp-wrap {
+	flex-direction: column;
+	gap: 6px;
+}
+
+.awea-cp-dir-stack .awea-cp-sep-lead {
+	display: none;
+}
+
+.awea-cp-primary p {
+	margin: 0;
+	display: inline;
+}
+
+.awea-cp-wrap a[href] {
+	display: inline-block;
+	color: var(--awea-cp-primary);
+	text-decoration: underline;
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 3px;
+	box-shadow: none !important;
+	transition: color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-cp-motion-none .awea-cp-wrap a[href]:hover,
+.awea-cp-motion-none .awea-cp-wrap a[href]:focus-visible {
+	transform: none;
+}
+
+.awea-cp-motion-glide .awea-cp-wrap a[href]:hover,
+.awea-cp-motion-glide .awea-cp-wrap a[href]:focus-visible {
+	transform: translateX(2px);
+}
+
+.awea-cp-motion-lift .awea-cp-wrap a[href]:hover,
+.awea-cp-motion-lift .awea-cp-wrap a[href]:focus-visible {
+	transform: translateY(-1px);
+}
+
+.awea-cp-wrap a[href]:hover,
+.awea-cp-wrap a[href]:focus-visible {
+	color: var(--awea-cp-accent);
+}
+
+.awea-cp-wrap a[href]:focus-visible {
+	outline: 2px solid var(--awea-cp-accent);
+	outline-offset: 2px;
+	border-radius: 3px;
+}
+
+.awea-cp-sep {
+	color: var(--awea-cp-accent);
+	opacity: 0.65;
+	user-select: none;
+	line-height: 1;
+}
+
+.awea-cp-secondary {
+	color: var(--awea-cp-secondary);
+}
+
+/* --------------------------------------------------------------------------
+1. Entrance Reveal Animations
+   -------------------------------------------------------------------------- */
+.awea-cp-enter-fade-up .awea-cp-wrap {
+	animation: aweaCpFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaCpFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.awea-cp-enter-blur-fade .awea-cp-wrap {
+	animation: aweaCpBlurFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaCpBlurFade {
+	from {
+		opacity: 0;
+		filter: blur(5px);
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+	.awea-cp-wrap,
+	.awea-cp-wrap a[href] {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+/* Mobile Stacking (<= 640px) */
+@media (max-width: 640px) {
+	.awea-cp-dir-inline .awea-cp-wrap {
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.awea-cp-dir-inline .awea-cp-sep-lead {
+		display: none;
+	}
+}

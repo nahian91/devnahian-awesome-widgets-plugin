@@ -1,0 +1,562 @@
+/* ==========================================================================
+   Awesome Contact Info Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-ci-wrap {
+	--awea-ci-primary: var(--e-global-color-primary, #111827);
+	--awea-ci-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-ci-text: var(--e-global-color-text, #374151);
+	--awea-ci-accent: var(--e-global-color-accent, #6366f1);
+	--awea-ci-surface: var(--e-global-color-background, #ffffff);
+	--awea-ci-border: color-mix(in srgb, currentColor 12%, transparent);
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-ci-wrap *,
+.awea-ci-wrap *::before,
+.awea-ci-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-ci-preset-saas .awea-ci-row.awea-ci-featured {
+	box-shadow: 0 16px 34px -14px color-mix(in srgb, var(--awea-ci-active-accent) 26%, transparent);
+}
+
+.awea-ci-preset-agency .awea-ci-row:hover .awea-ci-icon {
+	transform: rotate(-4deg) scale(1.06);
+}
+
+.awea-ci-preset-corporate .awea-ci-row:hover,
+.awea-ci-preset-corporate .awea-ci-row:hover .awea-ci-icon,
+.awea-ci-preset-corporate .awea-ci-row:hover .awea-ci-arrow,
+.awea-ci-preset-corporate .awea-ci-soc-btn:hover {
+	transform: none;
+}
+
+.awea-ci-preset-ecommerce .awea-ci-row:hover {
+	border-color: var(--awea-ci-active-accent);
+	box-shadow: 0 14px 28px -12px color-mix(in srgb, var(--awea-ci-active-accent) 24%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+1. Directory Header
+   -------------------------------------------------------------------------- */
+.awea-ci-header {
+	margin-bottom: 28px;
+	border-inline-start: 3px solid var(--awea-ci-accent);
+	padding-inline-start: 16px;
+}
+
+.awea-ci-halign-right .awea-ci-header {
+	border-inline-start: none;
+	padding-inline-start: 0;
+	border-inline-end: 3px solid var(--awea-ci-accent);
+	padding-inline-end: 16px;
+}
+
+.awea-ci-halign-center .awea-ci-header,
+.awea-ci-header.awea-ci-no-bar {
+	border-inline-start: none;
+	border-inline-end: none;
+	padding-inline-start: 0;
+	padding-inline-end: 0;
+}
+
+.awea-ci-status-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 4px 12px;
+	border-radius: 100px;
+	margin-bottom: 10px;
+	font-size: 0.75em;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #16a34a;
+	background-color: rgba(34, 197, 94, 0.12);
+	border: 1px solid rgba(34, 197, 94, 0.28);
+}
+
+.awea-ci-status-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background-color: currentColor;
+}
+
+.awea-ci-eyebrow {
+	display: block;
+	margin: 0 0 6px 0;
+	color: var(--awea-ci-accent);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.awea-ci-wrap .awea-ci-title {
+	margin: 0;
+	color: var(--awea-ci-primary);
+	word-break: break-word;
+}
+
+.awea-ci-subtitle {
+	margin: 6px 0 0 0;
+	color: var(--awea-ci-text);
+	word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+2. Responsive Contact Grid, Cards & Scroll Entrance
+   -------------------------------------------------------------------------- */
+.awea-ci-grid {
+	display: grid;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	column-gap: 14px;
+	row-gap: 14px;
+	width: 100%;
+	align-items: stretch;
+}
+
+.awea-ci-row {
+	--awea-ci-active-accent: var(--awea-ci-item-accent, var(--awea-ci-accent));
+	--awea-ci-soft-tint: color-mix(in srgb, var(--awea-ci-active-accent) 10%, transparent);
+
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	height: 100%;
+	padding: 20px 22px;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-ci-border);
+	border-radius: 16px;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-ci-index, 0) * 60ms), calc(var(--awea-ci-index, 0) * 60ms), calc(var(--awea-ci-index, 0) * 60ms), 0ms, calc(var(--awea-ci-index, 0) * 60ms), calc(var(--awea-ci-index, 0) * 60ms);
+}
+
+.awea-ci-row:hover {
+	transition-delay: 0ms !important;
+}
+
+/* Featured Card State */
+.awea-ci-row.awea-ci-featured {
+	border-color: var(--awea-ci-active-accent);
+	box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--awea-ci-active-accent) 20%, transparent);
+}
+
+/* Card Hover Motion Variants */
+.awea-ci-motion-lift .awea-ci-row:hover {
+	transform: translateY(-4px);
+}
+
+.awea-ci-motion-scale .awea-ci-row:hover {
+	transform: scale(1.015);
+}
+
+/* Scroll Entrance */
+.awea-ci-enter-fade-up .awea-ci-row:not(.is-visible),
+.awea-ci-enter-blur-fade .awea-ci-row:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-ci-enter-fade-up .awea-ci-row:not(.is-visible) {
+	transform: translateY(14px);
+}
+
+.awea-ci-enter-blur-fade .awea-ci-row:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(10px);
+}
+
+.awea-ci-enter-fade-up .awea-ci-row.is-visible,
+.awea-ci-enter-blur-fade .awea-ci-row.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+/* Vertical Card Layout Mode */
+.awea-ci-dir-vertical .awea-ci-row {
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.awea-ci-dir-vertical .awea-ci-actions {
+	margin-top: auto;
+	padding-top: 6px;
+	width: 100%;
+	justify-content: space-between;
+}
+
+.awea-ci-row:hover {
+	border-color: var(--awea-ci-active-accent);
+	box-shadow: 0 16px 32px -14px color-mix(in srgb, var(--awea-ci-primary) 12%, transparent);
+}
+
+.awea-ci-has-link,
+.awea-ci-row-copy {
+	cursor: pointer;
+}
+
+.awea-ci-row-copy:focus-visible {
+	outline: 2px solid var(--awea-ci-active-accent);
+	outline-offset: 2px;
+}
+
+/* Full-Card Link Overlay */
+.awea-ci-wrap .awea-ci-cover-link {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	border-radius: inherit;
+}
+
+.awea-ci-wrap .awea-ci-cover-link:focus-visible {
+	outline: 2px solid var(--awea-ci-active-accent);
+	outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+3. Leading Icon Box, Styles & Shapes
+   -------------------------------------------------------------------------- */
+.awea-ci-icon {
+	position: relative;
+	z-index: 1;
+	width: 50px;
+	height: 50px;
+	border-radius: 14px;
+	background-color: var(--awea-ci-soft-tint);
+	border: 1px solid color-mix(in srgb, var(--awea-ci-active-accent) 18%, transparent);
+	color: var(--awea-ci-active-accent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease,
+		transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-ci-shape-circle .awea-ci-icon {
+	border-radius: 50% !important;
+}
+
+.awea-ci-shape-square .awea-ci-icon {
+	border-radius: 0 !important;
+}
+
+.awea-ci-icon-solid .awea-ci-icon {
+	background-color: var(--awea-ci-active-accent);
+	border-color: var(--awea-ci-active-accent);
+	color: var(--awea-ci-surface);
+}
+
+.awea-ci-icon-outlined .awea-ci-icon {
+	background-color: transparent;
+	border-width: 1.5px;
+	border-color: var(--awea-ci-active-accent);
+	color: var(--awea-ci-active-accent);
+}
+
+.awea-ci-icon i {
+	font-size: 18px;
+	line-height: 1;
+}
+
+.awea-ci-icon svg {
+	width: 18px;
+	height: 18px;
+	display: block;
+	fill: currentColor;
+}
+
+.awea-ci-row:hover .awea-ci-icon {
+	background-color: var(--awea-ci-active-accent);
+	border-color: var(--awea-ci-active-accent);
+	color: var(--awea-ci-surface);
+	transform: scale(1.05);
+}
+
+.awea-ci-row:hover .awea-ci-icon svg {
+	fill: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+4. Text Body & Badges
+   -------------------------------------------------------------------------- */
+.awea-ci-body {
+	position: relative;
+	z-index: 1;
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+
+.awea-ci-label-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.awea-ci-label {
+	display: block;
+	color: var(--awea-ci-secondary);
+}
+
+.awea-ci-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 100px;
+	font-size: 0.7em;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--awea-ci-active-accent);
+	background-color: var(--awea-ci-soft-tint);
+}
+
+.awea-ci-value {
+	display: block;
+	color: var(--awea-ci-primary);
+	font-weight: 700;
+	word-break: break-word;
+	transition: color 0.25s ease;
+}
+
+.awea-ci-row:hover .awea-ci-value {
+	color: var(--awea-ci-active-accent);
+}
+
+.awea-ci-subtext {
+	display: block;
+	color: var(--awea-ci-text);
+	opacity: 0.78;
+}
+
+/* --------------------------------------------------------------------------
+5. Trailing Actions (Copy Button + External Arrow)
+   -------------------------------------------------------------------------- */
+.awea-ci-actions {
+	position: relative;
+	z-index: 3;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.awea-ci-wrap button.awea-ci-copy-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 34px;
+	min-width: 34px;
+	margin: 0;
+	padding: 0 10px;
+	border-radius: 10px;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	border: 1px solid var(--awea-ci-border);
+	color: var(--awea-ci-text);
+	font-family: inherit;
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: none;
+	appearance: none;
+	-webkit-appearance: none;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		color 0.2s ease,
+		transform 0.2s ease;
+}
+
+.awea-ci-wrap button.awea-ci-copy-btn:hover,
+.awea-ci-wrap button.awea-ci-copy-btn:focus {
+	background-color: var(--awea-ci-active-accent);
+	border-color: var(--awea-ci-active-accent);
+	color: var(--awea-ci-surface);
+}
+
+.awea-ci-wrap button.awea-ci-copy-btn:focus-visible {
+	outline: 2px solid var(--awea-ci-active-accent);
+	outline-offset: 2px;
+}
+
+.awea-ci-copy-btn svg {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+}
+
+.awea-ci-ico-check,
+.awea-ci-copy-label {
+	display: none;
+}
+
+.awea-ci-row.is-copied .awea-ci-ico-copy {
+	display: none;
+}
+
+.awea-ci-row.is-copied .awea-ci-ico-check,
+.awea-ci-row.is-copied .awea-ci-copy-label {
+	display: inline-block;
+}
+
+.awea-ci-row.is-copied button.awea-ci-copy-btn {
+	background-color: var(--awea-ci-active-accent);
+	border-color: var(--awea-ci-active-accent);
+	color: var(--awea-ci-surface);
+	transform: scale(1.03);
+}
+
+.awea-ci-arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	color: var(--awea-ci-text);
+	opacity: 0.65;
+	transition:
+		color 0.25s ease,
+		opacity 0.25s ease,
+		transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-ci-arrow svg {
+	width: 18px;
+	height: 18px;
+}
+
+.awea-ci-row:hover .awea-ci-arrow {
+	color: var(--awea-ci-active-accent);
+	opacity: 1;
+	transform: translate(3px, -3px);
+}
+
+/* --------------------------------------------------------------------------
+6. Social Links Footer
+   -------------------------------------------------------------------------- */
+.awea-ci-socials {
+	margin-top: 24px;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+.awea-ci-socials-label {
+	font-size: 0.85em;
+	font-weight: 600;
+	color: var(--awea-ci-secondary);
+}
+
+.awea-ci-socials-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.awea-ci-wrap .awea-ci-soc-btn {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background-color: color-mix(in srgb, currentColor 5%, transparent);
+	border: 1px solid var(--awea-ci-border);
+	color: var(--awea-ci-primary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none !important;
+	box-shadow: none;
+	transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-ci-wrap .awea-ci-soc-btn:hover,
+.awea-ci-wrap .awea-ci-soc-btn:focus-visible {
+	background-color: var(--awea-ci-accent);
+	border-color: var(--awea-ci-accent);
+	color: var(--awea-ci-surface);
+	text-decoration: none !important;
+	transform: translateY(-2px);
+}
+
+.awea-ci-soc-btn i {
+	font-size: 15px;
+	line-height: 1;
+}
+
+.awea-ci-soc-btn svg {
+	width: 15px;
+	height: 15px;
+	fill: currentColor;
+	display: block;
+}
+
+/* --------------------------------------------------------------------------
+7. Accessibility & Responsive
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-ci-row,
+	.awea-ci-icon,
+	.awea-ci-arrow,
+	.awea-ci-copy-btn,
+	.awea-ci-soc-btn {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 640px) {
+	.awea-ci-header {
+		margin-bottom: 22px;
+		padding-inline-start: 14px;
+	}
+
+	.awea-ci-row {
+		padding: 16px;
+		border-radius: 14px;
+		gap: 12px;
+	}
+
+	.awea-ci-icon {
+		width: 42px;
+		height: 42px;
+		border-radius: 12px;
+	}
+
+	.awea-ci-icon i {
+		font-size: 16px;
+	}
+
+	.awea-ci-icon svg {
+		width: 16px;
+		height: 16px;
+	}
+}

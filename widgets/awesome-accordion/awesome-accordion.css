@@ -1,0 +1,416 @@
+/* ==========================================================================
+   Awesome Accordion Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-accordion-wrap {
+	--awea-ac-primary: var(--e-global-color-primary, #111827);
+	--awea-ac-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-ac-text: var(--e-global-color-text, #374151);
+	--awea-ac-accent: var(--e-global-color-accent, #6366f1);
+	--awea-ac-surface: var(--e-global-color-background, #ffffff);
+	--awea-ac-border: color-mix(in srgb, currentColor 12%, transparent);
+	--awea-ac-bar-size: 4px;
+	--awea-ac-lift: 2px;
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-accordion-wrap *,
+.awea-accordion-wrap *::before,
+.awea-accordion-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-ac-preset-saas .awea-accordion-item.is-active {
+	box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--awea-ac-active-accent, var(--awea-ac-accent)) 22%, transparent);
+}
+
+.awea-ac-preset-agency .awea-accordion-item:hover {
+	transform: translateY(calc(var(--awea-ac-lift) * -1));
+}
+
+.awea-ac-preset-corporate .awea-accordion-item:hover,
+.awea-ac-preset-corporate .awea-accordion-item.is-active {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-ac-preset-ecommerce .awea-accordion-item:hover {
+	transform: translateY(calc(var(--awea-ac-lift) * -1));
+	box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--awea-ac-active-accent, var(--awea-ac-accent)) 24%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+1. List Style Modes (Separate Boxes / Single Grouped Box / Clean Underline)
+   -------------------------------------------------------------------------- */
+.awea-ac-style-cards .awea-accordion-item {
+	--awea-ac-active-accent: var(--awea-ac-item-accent, var(--awea-ac-accent));
+
+	position: relative;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-ac-border);
+	border-radius: 16px;
+	margin-bottom: 14px;
+	overflow: hidden;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-ac-index, 0) * 65ms), calc(var(--awea-ac-index, 0) * 65ms), calc(var(--awea-ac-index, 0) * 65ms), 0ms, calc(var(--awea-ac-index, 0) * 65ms), calc(var(--awea-ac-index, 0) * 65ms);
+}
+
+.awea-ac-style-cards .awea-accordion-item:last-child {
+	margin-bottom: 0 !important;
+}
+
+.awea-ac-style-cards .awea-accordion-item:hover,
+.awea-ac-style-cards .awea-accordion-item.is-active {
+	border-color: var(--awea-ac-active-accent);
+}
+
+/* Single Grouped Box Mode */
+.awea-ac-style-connected .awea-accordion-wrap {
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-ac-border);
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+.awea-ac-style-connected .awea-accordion-item {
+	--awea-ac-active-accent: var(--awea-ac-item-accent, var(--awea-ac-accent));
+	position: relative;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+	transition:
+		background-color 0.25s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-ac-style-connected .awea-accordion-item:last-child {
+	border-bottom: none;
+}
+
+/* Clean Underline Rows Mode */
+.awea-ac-style-minimal .awea-accordion-item {
+	--awea-ac-active-accent: var(--awea-ac-item-accent, var(--awea-ac-accent));
+	position: relative;
+	background: transparent;
+	border: none;
+	border-bottom: 1px solid var(--awea-ac-border);
+	border-radius: 0;
+	transition:
+		background-color 0.25s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-ac-style-minimal .awea-accordion-item:last-child {
+	border-bottom: none;
+}
+
+/* --------------------------------------------------------------------------
+2. Item Hover Motion & Scroll Entrance
+   -------------------------------------------------------------------------- */
+.awea-ac-motion-lift .awea-accordion-item:hover {
+	transform: translateY(calc(var(--awea-ac-lift) * -1));
+}
+
+.awea-ac-motion-glow .awea-accordion-item:hover,
+.awea-ac-motion-glow .awea-accordion-item.is-active {
+	box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--awea-ac-active-accent, var(--awea-ac-accent)) 28%, transparent);
+}
+
+.awea-ac-enter-fade-up .awea-accordion-item:not(.is-visible),
+.awea-ac-enter-blur-fade .awea-accordion-item:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-ac-enter-fade-up .awea-accordion-item:not(.is-visible) {
+	transform: translateY(14px);
+}
+
+.awea-ac-enter-blur-fade .awea-accordion-item:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(10px);
+}
+
+.awea-ac-enter-fade-up .awea-accordion-item.is-visible,
+.awea-ac-enter-blur-fade .awea-accordion-item.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+/* Active Color Line Indicator */
+.awea-ac-accent-bar {
+	display: none;
+	position: absolute;
+	z-index: 3;
+	background-color: var(--awea-ac-active-accent);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-accordion-item.is-active .awea-ac-accent-bar {
+	opacity: 1;
+}
+
+.awea-ac-bar-left .awea-ac-accent-bar {
+	display: block;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: var(--awea-ac-bar-size);
+}
+
+.awea-ac-bar-top .awea-ac-accent-bar {
+	display: block;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--awea-ac-bar-size);
+}
+
+/* --------------------------------------------------------------------------
+3. Semantic Heading & Button Reset (Theme-safe reset)
+   -------------------------------------------------------------------------- */
+.awea-accordion-wrap .awea-accordion-heading-wrap {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+.awea-accordion-wrap button.awea-accordion-header {
+	width: 100%;
+	margin: 0;
+	padding: 20px 24px;
+	border: 0;
+	border-radius: 0;
+	background-color: transparent;
+	background-image: none;
+	box-shadow: none;
+	text-transform: none;
+	letter-spacing: normal;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	text-align: left;
+	cursor: pointer;
+	user-select: none;
+	appearance: none;
+	-webkit-appearance: none;
+	transition: background-color 0.25s ease;
+}
+
+.awea-accordion-wrap button.awea-accordion-header:hover,
+.awea-accordion-wrap button.awea-accordion-header:focus {
+	background-color: transparent;
+	box-shadow: none;
+}
+
+.awea-accordion-wrap button.awea-accordion-header:focus-visible {
+	outline: 2px solid var(--awea-ac-active-accent, var(--awea-ac-accent));
+	outline-offset: -2px;
+}
+
+/* Left Icon Alignment */
+.awea-icon-pos-left button.awea-accordion-header {
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+}
+
+.awea-accordion-title-group {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	flex: 1;
+	min-width: 0;
+}
+
+.awea-accordion-index {
+	font-size: 0.875em;
+	font-weight: 800;
+	color: var(--awea-ac-active-accent, var(--awea-ac-accent));
+	letter-spacing: 0.04em;
+	flex-shrink: 0;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-accordion-header:hover .awea-accordion-index {
+	transform: translateX(2px);
+}
+
+.awea-accordion-title {
+	margin: 0;
+	line-height: 1.38;
+	color: var(--awea-ac-primary);
+	word-break: break-word;
+	transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-accordion-header:hover .awea-accordion-title,
+.awea-accordion-item.is-active .awea-accordion-title {
+	color: var(--awea-ac-active-accent, var(--awea-ac-accent));
+}
+
+/* --------------------------------------------------------------------------
+4. Toggle Icons
+   -------------------------------------------------------------------------- */
+.awea-icon-box {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition:
+		background-color 0.25s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-accordion-header:hover .awea-icon-box {
+	transform: scale(1.06);
+}
+
+.awea-accordion-item.is-active .awea-icon-box {
+	background-color: color-mix(in srgb, var(--awea-ac-active-accent, var(--awea-ac-accent)) 12%, transparent);
+}
+
+/* Plus / Minus Morph */
+.awea-icon-line {
+	position: absolute;
+	background-color: var(--awea-ac-secondary);
+	border-radius: 2px;
+	transition:
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		opacity 0.25s ease,
+		background-color 0.25s ease;
+}
+
+.awea-icon-line.h {
+	width: 15px;
+	height: 2px;
+}
+
+.awea-icon-line.v {
+	width: 2px;
+	height: 15px;
+}
+
+.awea-accordion-item.is-active .awea-icon-line.v {
+	transform: rotate(90deg);
+	opacity: 0;
+}
+
+.awea-accordion-item.is-active .awea-icon-line.h {
+	transform: rotate(180deg);
+	background-color: var(--awea-ac-active-accent, var(--awea-ac-accent));
+}
+
+/* Chevron Rotate */
+.awea-icon-chevron {
+	width: 15px;
+	height: 15px;
+	stroke: var(--awea-ac-secondary);
+	display: block;
+	transition:
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+		stroke 0.25s ease;
+}
+
+.awea-accordion-item.is-active .awea-icon-chevron {
+	transform: rotate(180deg);
+	stroke: var(--awea-ac-active-accent, var(--awea-ac-accent));
+}
+
+/* --------------------------------------------------------------------------
+5. Fluid Collapse Panel
+   -------------------------------------------------------------------------- */
+.awea-accordion-collapse {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.awea-accordion-item.is-active .awea-accordion-collapse {
+	grid-template-rows: 1fr;
+}
+
+.awea-accordion-overflow {
+	overflow: hidden;
+	min-height: 0;
+}
+
+.awea-content-inner {
+	padding: 0 24px 24px 24px;
+	color: var(--awea-ac-text);
+	word-break: break-word;
+	opacity: 0;
+	transform: translateY(-4px);
+	transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.awea-accordion-item.is-active .awea-content-inner {
+	opacity: 1;
+	transform: translateY(0);
+	transition-delay: 0.06s;
+}
+
+.awea-content-inner p {
+	margin-top: 0;
+	margin-bottom: 12px;
+}
+
+.awea-content-inner p:last-child {
+	margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+6. Accessibility & Responsive
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-accordion-item,
+	.awea-accordion-header,
+	.awea-accordion-title,
+	.awea-accordion-index,
+	.awea-accordion-collapse,
+	.awea-content-inner,
+	.awea-icon-box,
+	.awea-icon-line,
+	.awea-icon-chevron,
+	.awea-ac-accent-bar {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 640px) {
+	.awea-accordion-wrap button.awea-accordion-header {
+		padding: 16px 18px;
+		gap: 12px;
+	}
+
+	.awea-content-inner {
+		padding: 0 18px 18px 18px;
+	}
+}

@@ -1,0 +1,732 @@
+/* ==========================================================================
+   Awesome Image Box Widget (Global Token Edition v3.3.0 - Production Ready)
+   ========================================================================== */
+
+.awea-ib-grid {
+	--awea-ib-primary: var(--e-global-color-primary, #111827);
+	--awea-ib-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-ib-text: var(--e-global-color-text, #374151);
+	--awea-ib-accent: var(--e-global-color-accent, #6366f1);
+	--awea-ib-surface: var(--e-global-color-background, #ffffff);
+	--awea-ib-border: color-mix(in srgb, currentColor 12%, transparent);
+	--awea-ib-btn-align: flex-start;
+	--awea-ib-bar-size: 4px;
+	--awea-ib-stagger: 28px;
+	--awea-ib-lift: 6px;
+	--awea-ib-spot-size: 280px;
+
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 24px;
+	row-gap: 24px;
+	width: 100%;
+	box-sizing: border-box;
+	align-items: stretch;
+	perspective: 1200px;
+}
+
+.awea-ib-grid *,
+.awea-ib-grid *::before,
+.awea-ib-grid *::after {
+	box-sizing: border-box;
+}
+
+.awea-ib-card {
+	--awea-ib-card-bg: color-mix(in srgb, currentColor 3%, transparent);
+	--awea-ib-active-accent: var(--awea-ib-item-accent, var(--awea-ib-accent));
+	--mx: 50%;
+	--my: 50%;
+	--rx: 0deg;
+	--ry: 0deg;
+	--card-tx: 0px;
+	--card-ty: 0px;
+	--card-scale: 1;
+	--card-rx: 0deg;
+	--card-ry: 0deg;
+	--card-tz: 0px;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	text-align: left;
+	gap: 20px;
+	height: 100%;
+	width: 100%;
+	background-color: var(--awea-ib-card-bg);
+	border: 1px solid var(--awea-ib-border);
+	border-radius: 16px;
+	padding: 22px;
+	overflow: hidden;
+	transform-style: preserve-3d;
+	transform:
+		translate3d(var(--card-tx), var(--card-ty), var(--card-tz))
+		scale(var(--card-scale))
+		rotateX(var(--card-rx))
+		rotateY(var(--card-ry));
+	transition:
+		background-color 0.3s ease,
+		border-color 0.3s ease,
+		box-shadow 0.35s ease,
+		opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-ib-index, 0) * 75ms), calc(var(--awea-ib-index, 0) * 75ms), calc(var(--awea-ib-index, 0) * 75ms), calc(var(--awea-ib-index, 0) * 75ms), calc(var(--awea-ib-index, 0) * 75ms), 0ms;
+}
+
+/* Scope GPU layer promotion strictly to active interaction */
+.awea-ib-card:hover {
+	will-change: transform, box-shadow;
+	transition-delay: 0ms !important;
+}
+
+/* Desktop Staggered Even Columns compose cleanly via --card-ty */
+@media (min-width: 1025px) {
+	.awea-ib-stagger-yes .awea-ib-card:nth-child(even) {
+		--card-ty: var(--awea-ib-stagger);
+	}
+}
+
+/* Full-Bleed Image Mode */
+.awea-ib-edge-yes .awea-ib-card {
+	padding: 0;
+	gap: 0;
+}
+
+.awea-ib-edge-yes .awea-ib-media {
+	border-radius: 0;
+	border: none;
+}
+
+.awea-ib-edge-yes .awea-ib-body {
+	padding: 22px;
+}
+
+.awea-ib-card:hover {
+	border-color: var(--awea-ib-active-accent);
+	box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--awea-ib-primary) 12%, transparent);
+}
+
+/* Featured Card State */
+.awea-ib-card.awea-ib-featured {
+	border-color: var(--awea-ib-active-accent);
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-ib-active-accent) 20%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+1. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-ib-preset-saas .awea-ib-spotlight-layer {
+	display: block;
+}
+
+.awea-ib-preset-saas .awea-ib-card:hover {
+	--card-rx: var(--rx);
+	--card-ry: var(--ry);
+	--card-tz: 6px;
+	transition: transform 0.12s ease-out, border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.awea-ib-preset-saas .awea-ib-card:hover .awea-ib-spotlight-layer {
+	opacity: 1;
+}
+
+.awea-ib-preset-agency .awea-ib-spotlight-layer,
+.awea-ib-preset-agency .awea-ib-sheen-layer {
+	display: block;
+}
+
+.awea-ib-preset-agency .awea-ib-card:hover {
+	--card-ty: calc(var(--awea-ib-lift) * -1);
+}
+
+.awea-ib-preset-agency .awea-ib-card:hover .awea-ib-spotlight-layer {
+	opacity: 1;
+}
+
+.awea-ib-preset-agency .awea-ib-card:hover .awea-ib-sheen-layer {
+	animation: aweaIbSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.awea-ib-preset-agency .awea-ib-card:hover .awea-ib-media img {
+	transform: scale(1.06) rotate(-1.2deg);
+}
+
+.awea-ib-preset-corporate .awea-ib-card:hover {
+	--card-ty: calc(var(--awea-ib-lift) * -0.75);
+}
+
+.awea-ib-preset-corporate .awea-ib-card:hover .awea-ib-media img {
+	transform: scale(1.04);
+}
+
+.awea-ib-preset-ecommerce .awea-ib-sheen-layer {
+	display: block;
+}
+
+.awea-ib-preset-ecommerce .awea-ib-card:hover {
+	border-color: var(--awea-ib-active-accent);
+	box-shadow:
+		0 0 0 1px var(--awea-ib-active-accent),
+		0 16px 36px -10px color-mix(in srgb, var(--awea-ib-active-accent) 32%, transparent);
+}
+
+.awea-ib-preset-ecommerce .awea-ib-card:hover .awea-ib-sheen-layer {
+	animation: aweaIbSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+2. Manual Card Hover Motion Variants (Explicit Override Layer)
+   -------------------------------------------------------------------------- */
+.awea-ib-motion-none .awea-ib-card:hover {
+	--card-tx: 0px;
+	--card-ty: 0px;
+	--card-scale: 1;
+	--card-rx: 0deg;
+	--card-ry: 0deg;
+	--card-tz: 0px;
+}
+
+@media (min-width: 1025px) {
+	.awea-ib-stagger-yes.awea-ib-motion-none .awea-ib-card:nth-child(even):hover {
+		--card-ty: var(--awea-ib-stagger);
+	}
+}
+
+.awea-ib-motion-lift .awea-ib-card:hover {
+	--card-ty: calc(var(--awea-ib-lift) * -1);
+	--card-scale: 1;
+	--card-rx: 0deg;
+	--card-ry: 0deg;
+	--card-tz: 0px;
+}
+
+@media (min-width: 1025px) {
+	.awea-ib-stagger-yes.awea-ib-motion-lift .awea-ib-card:nth-child(even):hover {
+		--card-ty: calc(var(--awea-ib-stagger) - var(--awea-ib-lift));
+	}
+}
+
+.awea-ib-motion-scale .awea-ib-card:hover {
+	--card-scale: 1.02;
+	--card-rx: 0deg;
+	--card-ry: 0deg;
+	--card-tz: 0px;
+}
+
+.awea-ib-motion-tilt .awea-ib-card:hover {
+	--card-scale: 1;
+	--card-rx: var(--rx);
+	--card-ry: var(--ry);
+	--card-tz: 6px;
+	transition:
+		transform 0.12s ease-out,
+		border-color 0.3s ease,
+		box-shadow 0.35s ease;
+}
+
+.awea-ib-motion-glow .awea-ib-card:hover {
+	border-color: var(--awea-ib-active-accent);
+	box-shadow:
+		0 0 0 1px var(--awea-ib-active-accent),
+		0 16px 36px -10px color-mix(in srgb, var(--awea-ib-active-accent) 32%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+3. Cursor Spotlight Halo & Glass Sheen Sweep
+   -------------------------------------------------------------------------- */
+.awea-ib-spotlight-layer {
+	display: none;
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	opacity: 0;
+	border-radius: inherit;
+	background: radial-gradient(
+		var(--awea-ib-spot-size) circle at var(--mx) var(--my),
+		color-mix(in srgb, var(--awea-ib-active-accent) 14%, transparent),
+		transparent 70%
+	);
+	transition: opacity 0.35s ease;
+}
+
+.awea-ib-spotlight-yes .awea-ib-spotlight-layer {
+	display: block;
+}
+
+.awea-ib-spotlight-yes .awea-ib-card:hover .awea-ib-spotlight-layer {
+	opacity: 1;
+}
+
+.awea-ib-sheen-layer {
+	display: none;
+	position: absolute;
+	top: 0;
+	left: -120%;
+	width: 75%;
+	height: 100%;
+	z-index: 3;
+	pointer-events: none;
+	background: linear-gradient(
+		105deg,
+		transparent 20%,
+		color-mix(in srgb, #ffffff 22%, transparent) 50%,
+		transparent 80%
+	);
+	transform: skewX(-20deg);
+}
+
+.awea-ib-sheen-yes .awea-ib-sheen-layer {
+	display: block;
+}
+
+.awea-ib-sheen-yes .awea-ib-card:hover .awea-ib-sheen-layer {
+	animation: aweaIbSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes aweaIbSheen {
+	0%   { left: -120%; }
+	100% { left: 160%; }
+}
+
+/* --------------------------------------------------------------------------
+4. Accent Line Indicator
+   -------------------------------------------------------------------------- */
+.awea-ib-accent-bar {
+	display: none;
+	position: absolute;
+	z-index: 4;
+	background: var(--awea-ib-active-accent);
+	pointer-events: none;
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.awea-ib-bar-top-hover .awea-ib-accent-bar,
+.awea-ib-bar-top-always .awea-ib-accent-bar {
+	display: block;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--awea-ib-bar-size);
+}
+
+.awea-ib-bar-top-hover .awea-ib-accent-bar {
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+.awea-ib-bar-top-hover .awea-ib-card:hover .awea-ib-accent-bar {
+	transform: scaleX(1);
+}
+
+.awea-ib-bar-bottom-hover .awea-ib-accent-bar {
+	display: block;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: var(--awea-ib-bar-size);
+	transform: scaleX(0);
+	transform-origin: center;
+}
+
+.awea-ib-bar-bottom-hover .awea-ib-card:hover .awea-ib-accent-bar {
+	transform: scaleX(1);
+}
+
+.awea-ib-bar-left-hover .awea-ib-accent-bar,
+.awea-ib-bar-left-always .awea-ib-accent-bar {
+	display: block;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: var(--awea-ib-bar-size);
+}
+
+.awea-ib-bar-left-hover .awea-ib-accent-bar {
+	transform: scaleY(0);
+	transform-origin: top center;
+}
+
+.awea-ib-bar-left-hover .awea-ib-card:hover .awea-ib-accent-bar {
+	transform: scaleY(1);
+}
+
+/* Whole-Card Overlay Link */
+.awea-ib-card-clickable {
+	cursor: pointer;
+}
+
+.awea-ib-card .awea-ib-cover-link {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	text-decoration: none !important;
+	border-radius: inherit;
+}
+
+.awea-ib-card .awea-ib-cover-link:focus-visible {
+	outline: 2px solid var(--awea-ib-active-accent);
+	outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+5. Media Frame, Overlay & Hover Effects
+   -------------------------------------------------------------------------- */
+.awea-ib-media {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	border-radius: 12px;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	border: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+	flex-shrink: 0;
+}
+
+.awea-ib-media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background-color: transparent;
+	pointer-events: none;
+	transition: background-color 0.35s ease;
+}
+
+.awea-ib-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+/* Image Hover Effects (Yield cleanly to explicit hover transforms) */
+.awea-ib-imganim-zoom-in .awea-ib-card:hover .awea-ib-media img {
+	transform: scale(1.06);
+}
+
+.awea-ib-imganim-zoom-out .awea-ib-media img {
+	transform: scale(1.08);
+}
+
+.awea-ib-imganim-zoom-out .awea-ib-card:hover .awea-ib-media img {
+	transform: scale(1);
+}
+
+.awea-ib-imganim-tilt .awea-ib-card:hover .awea-ib-media img {
+	transform: scale(1.07) rotate(-1.5deg);
+}
+
+.awea-ib-imganim-ken-burns .awea-ib-media img {
+	animation: aweaIbKenBurns 12s ease-in-out infinite alternate;
+}
+
+.awea-ib-imganim-ken-burns .awea-ib-card:hover .awea-ib-media img {
+	animation-play-state: paused;
+	transform: scale(1.08);
+}
+
+@keyframes aweaIbKenBurns {
+	0%   { transform: scale(1) translate(0, 0); }
+	100% { transform: scale(1.09) translate(-1.5%, -1.5%); }
+}
+
+/* Corner Badge Pill */
+.awea-ib-badge {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	z-index: 2;
+	padding: 5px 12px;
+	border-radius: 100px;
+	background-color: var(--awea-ib-active-accent);
+	border: 1px solid color-mix(in srgb, var(--awea-ib-surface) 20%, transparent);
+	color: var(--awea-ib-surface);
+	font-size: 0.72em;
+	font-weight: 600;
+	line-height: 1.2;
+	user-select: none;
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-ib-card:hover .awea-ib-badge {
+	transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+6. Staggered Scroll Entrance (Non-Colliding Opacity & Blur/Scale Variables)
+   -------------------------------------------------------------------------- */
+.awea-ib-entrance-fade-up .awea-ib-card,
+.awea-ib-entrance-zoom-in .awea-ib-card,
+.awea-ib-entrance-blur-fade .awea-ib-card {
+	opacity: 0;
+}
+
+.awea-ib-entrance-fade-up .awea-ib-card:not(.is-visible) {
+	--card-ty: 24px;
+}
+
+.awea-ib-entrance-zoom-in .awea-ib-card:not(.is-visible) {
+	--card-scale: 0.94;
+	--card-ty: 12px;
+}
+
+.awea-ib-entrance-blur-fade .awea-ib-card:not(.is-visible) {
+	filter: blur(8px);
+	--card-ty: 16px;
+}
+
+.awea-ib-entrance-fade-up .awea-ib-card.is-visible,
+.awea-ib-entrance-zoom-in .awea-ib-card.is-visible,
+.awea-ib-entrance-blur-fade .awea-ib-card.is-visible {
+	opacity: 1;
+	filter: blur(0);
+}
+
+/* --------------------------------------------------------------------------
+7. Content Body, Subtitle, Title, Description, Checklist & Action Button
+   -------------------------------------------------------------------------- */
+.awea-ib-body {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 100%;
+	width: 100%;
+}
+
+.awea-ib-subtitle {
+	display: inline-block;
+	margin: 0 0 6px 0;
+	color: var(--awea-ib-secondary);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	transition: color 0.25s ease;
+}
+
+.awea-ib-card .awea-ib-title {
+	margin: 0 0 10px 0;
+	color: var(--awea-ib-primary);
+	word-break: break-word;
+	transition: color 0.25s ease;
+}
+
+.awea-ib-card .awea-ib-title a,
+.awea-ib-card .awea-ib-title a:hover,
+.awea-ib-card .awea-ib-title a:focus {
+	color: inherit;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	transition: color 0.25s ease;
+}
+
+.awea-ib-card .awea-ib-title a:focus-visible {
+	outline: 2px solid var(--awea-ib-active-accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.awea-ib-card:hover .awea-ib-title,
+.awea-ib-card:hover .awea-ib-title a {
+	color: var(--awea-ib-active-accent);
+}
+
+.awea-ib-desc {
+	margin: 0 0 20px 0;
+	color: var(--awea-ib-text);
+	word-break: break-word;
+	transition: color 0.25s ease;
+}
+
+/* Feature Checklist (Theme-safe reset) */
+.awea-ib-card ul.awea-ib-features {
+	list-style: none !important;
+	margin: 0 0 22px 0 !important;
+	padding: 0 !important;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+}
+
+.awea-ib-card ul.awea-ib-features li {
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	color: var(--awea-ib-text);
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.awea-ib-card:hover ul.awea-ib-features li {
+	transform: translateX(3px);
+}
+
+.awea-ib-feat-div-yes .awea-ib-card ul.awea-ib-features li:not(:last-child) {
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--awea-ib-border);
+}
+
+.awea-ib-feat-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	color: var(--awea-ib-active-accent);
+}
+
+.awea-ib-feat-ico i {
+	font-size: 14px;
+	line-height: 1;
+}
+
+.awea-ib-feat-ico svg {
+	width: 14px;
+	height: 14px;
+	fill: currentColor;
+	display: block;
+}
+
+/* Bottom-Anchored Footer & Action Button */
+.awea-ib-footer-wrap {
+	width: 100%;
+	margin-top: auto;
+	display: flex;
+	flex-direction: column;
+	align-items: var(--awea-ib-btn-align, flex-start);
+	gap: 10px;
+}
+
+.awea-ib-btn-wrap {
+	width: 100%;
+	display: flex;
+	justify-content: var(--awea-ib-btn-align, flex-start);
+}
+
+.awea-ib-meta {
+	display: block;
+	font-size: 0.82em;
+	opacity: 0.72;
+	color: var(--awea-ib-text);
+	transition: color 0.25s ease;
+}
+
+.awea-ib-card .awea-ib-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 11px 20px;
+	border-radius: 10px;
+	background-color: var(--awea-ib-primary);
+	color: var(--awea-ib-surface);
+	border: 1px solid transparent;
+	text-decoration: none !important;
+	box-shadow: none;
+	font-weight: 600;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.25s ease,
+		color 0.25s ease;
+}
+
+.awea-ib-card .awea-ib-btn:focus-visible {
+	outline: 2px solid var(--awea-ib-active-accent);
+	outline-offset: 2px;
+}
+
+.awea-ib-card .awea-ib-btn:hover,
+.awea-ib-card:hover .awea-ib-btn {
+	background-color: var(--awea-ib-active-accent);
+	color: var(--awea-ib-surface);
+	text-decoration: none !important;
+}
+
+.awea-ib-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	flex-shrink: 0;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-ib-btn:hover .awea-ib-ico-right,
+.awea-ib-card:hover .awea-ib-ico-right {
+	transform: translateX(4px);
+}
+
+.awea-ib-btn:hover .awea-ib-ico-left,
+.awea-ib-card:hover .awea-ib-ico-left {
+	transform: translateX(-4px);
+}
+
+.awea-ib-ico svg {
+	width: 12px;
+	height: 12px;
+	fill: currentColor;
+	display: block;
+}
+
+.awea-ib-ico i {
+	font-size: 12px;
+	line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+8. Accessibility & Responsive
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-ib-card,
+	.awea-ib-media img,
+	.awea-ib-ico,
+	.awea-ib-accent-bar,
+	.awea-ib-spotlight-layer,
+	.awea-ib-sheen-layer,
+	.awea-ib-features li,
+	.awea-ib-badge {
+		animation: none !important;
+		transition: none !important;
+		opacity: 1 !important;
+		filter: none !important;
+		will-change: auto !important;
+		--card-tx: 0px;
+		--card-ty: 0px;
+		--card-scale: 1;
+		--card-rx: 0deg;
+		--card-ry: 0deg;
+		--card-tz: 0px;
+	}
+}
+
+@media (max-width: 767px) {
+	.awea-ib-grid:not(.awea-ib-pos-mobile-left):not(.awea-ib-pos-mobile-right) .awea-ib-media {
+		width: 100% !important;
+		min-height: auto;
+	}
+
+	.awea-ib-grid:not(.awea-ib-edge-yes) .awea-ib-card,
+	.awea-ib-edge-yes .awea-ib-body {
+		padding: 18px;
+	}
+
+	.awea-ib-card {
+		border-radius: 14px;
+		gap: 16px;
+	}
+
+	.awea-ib-desc {
+		margin-bottom: 18px;
+	}
+}

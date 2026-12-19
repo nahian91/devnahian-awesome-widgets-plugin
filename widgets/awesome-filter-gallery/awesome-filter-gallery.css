@@ -1,0 +1,403 @@
+/* ==========================================================================
+   Awesome Filter Gallery Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-fg-root {
+	--awea-fg-primary: var(--e-global-color-primary, #111827);
+	--awea-fg-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-fg-text: var(--e-global-color-text, #374151);
+	--awea-fg-accent: var(--e-global-color-accent, #6366f1);
+	--awea-fg-surface: var(--e-global-color-background, #ffffff);
+	--awea-fg-border: color-mix(in srgb, currentColor 12%, transparent);
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-fg-root *,
+.awea-fg-root *::before,
+.awea-fg-root *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-fg-preset-saas .awea-fg-card.awea-fg-featured {
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-fg-active-accent) 26%, transparent);
+}
+
+.awea-fg-preset-agency .awea-fg-card:hover .awea-fg-thumb img {
+	transform: scale(1.06) rotate(-1deg);
+}
+
+.awea-fg-preset-corporate .awea-fg-card:hover,
+.awea-fg-preset-corporate .awea-fg-card:hover .awea-fg-thumb img,
+.awea-fg-preset-corporate .awea-fg-action-btn:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-fg-preset-ecommerce .awea-fg-card:hover {
+	border-color: var(--awea-fg-active-accent);
+	box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--awea-fg-active-accent) 24%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+1. Sliding Pill Navigation Bar (Theme-safe button reset)
+   -------------------------------------------------------------------------- */
+.awea-fg-nav-wrapper {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	margin-bottom: 32px;
+}
+
+.awea-fg-nav-track {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	background-color: color-mix(in srgb, currentColor 5%, transparent);
+	padding: 5px;
+	border-radius: 100px;
+	border: 1px solid var(--awea-fg-border);
+	position: relative;
+}
+
+.awea-fg-pill-indicator {
+	position: absolute;
+	top: 0;
+	left: 0;
+	border-radius: 100px;
+	background-color: var(--awea-fg-accent);
+	pointer-events: none;
+	opacity: 0;
+	transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	z-index: 1;
+}
+
+.awea-fg-root button.awea-fg-btn {
+	position: relative;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	box-shadow: none !important;
+	text-transform: none;
+	letter-spacing: normal;
+	color: var(--awea-fg-text);
+	border: none !important;
+	padding: 8px 18px;
+	cursor: pointer;
+	border-radius: 100px;
+	appearance: none;
+	-webkit-appearance: none;
+	transition: color 0.25s ease, transform 0.2s ease;
+	user-select: none;
+	white-space: nowrap;
+}
+
+.awea-fg-root button.awea-fg-btn:focus-visible {
+	outline: 2px solid var(--awea-fg-accent);
+	outline-offset: 2px;
+}
+
+.awea-fg-root button.awea-fg-btn:hover {
+	color: var(--awea-fg-primary);
+}
+
+.awea-fg-root button.awea-fg-btn.is-active {
+	color: var(--awea-fg-surface);
+}
+
+.awea-fg-counter {
+	font-size: 0.78em;
+	padding: 2px 7px;
+	border-radius: 100px;
+	background-color: color-mix(in srgb, currentColor 8%, transparent);
+	color: inherit;
+	line-height: 1.1;
+}
+
+.awea-fg-root button.awea-fg-btn.is-active .awea-fg-counter {
+	background-color: color-mix(in srgb, currentColor 20%, transparent);
+	color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+2. Grid Architecture, Entrance & Filter Transitions
+   -------------------------------------------------------------------------- */
+.awea-fg-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 24px;
+	row-gap: 24px;
+	width: 100%;
+	align-items: stretch;
+}
+
+.awea-fg-item {
+	min-width: 0;
+	transition:
+		opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-fg-index, 0) * 55ms);
+}
+
+.awea-fg-enter-fade-up .awea-fg-item:not(.is-visible),
+.awea-fg-enter-blur-fade .awea-fg-item:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-fg-enter-fade-up .awea-fg-item:not(.is-visible) {
+	transform: translateY(16px);
+}
+
+.awea-fg-enter-blur-fade .awea-fg-item:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(12px);
+}
+
+.awea-fg-enter-fade-up .awea-fg-item.is-visible,
+.awea-fg-enter-blur-fade .awea-fg-item.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+.awea-fg-item.is-fading-out {
+	opacity: 0;
+	transform: scale(0.96);
+	transition-delay: 0ms;
+}
+
+.awea-fg-item.is-fading-in {
+	opacity: 1;
+	transform: scale(1);
+	transition-delay: 0ms;
+}
+
+/* --------------------------------------------------------------------------
+3. Card Shell & Text Placement Modes
+   -------------------------------------------------------------------------- */
+.awea-fg-card {
+	--awea-fg-active-accent: var(--awea-fg-item-accent, var(--awea-fg-accent));
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-fg-border);
+	border-radius: 16px;
+	overflow: hidden;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-fg-card.awea-fg-featured {
+	border-color: var(--awea-fg-active-accent);
+	box-shadow: 0 16px 34px -12px color-mix(in srgb, var(--awea-fg-active-accent) 22%, transparent);
+}
+
+.awea-fg-motion-lift .awea-fg-card:hover {
+	transform: translateY(-5px);
+}
+
+.awea-fg-motion-scale .awea-fg-card:hover {
+	transform: scale(1.02);
+}
+
+.awea-fg-card:hover {
+	border-color: var(--awea-fg-active-accent);
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-fg-primary) 14%, transparent);
+}
+
+/* Text Placement: Image Only */
+.awea-fg-style-none .awea-fg-body {
+	display: none !important;
+}
+
+/* Text Placement: Over Image (Bottom Overlay) */
+.awea-fg-style-overlay .awea-fg-thumb::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, transparent 35%, rgba(15, 23, 42, 0.85) 100%);
+	z-index: 1;
+	pointer-events: none;
+}
+
+.awea-fg-style-overlay .awea-fg-body {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 2;
+}
+
+.awea-fg-style-overlay .awea-fg-title {
+	color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+4. Thumbnail & Actions Overlay
+   -------------------------------------------------------------------------- */
+.awea-fg-thumb {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.awea-fg-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.awea-fg-card:hover .awea-fg-thumb img {
+	transform: scale(1.05);
+}
+
+.awea-fg-actions {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	z-index: 3;
+	opacity: 0;
+	transform: translateY(-4px);
+	transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-fg-card:hover .awea-fg-actions,
+.awea-fg-card:focus-within .awea-fg-actions {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.awea-fg-root a.awea-fg-action-btn {
+	width: 36px;
+	height: 36px;
+	border-radius: 10px;
+	background-color: var(--awea-fg-primary);
+	border: 1px solid color-mix(in srgb, var(--awea-fg-surface) 18%, transparent);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--awea-fg-surface);
+	text-decoration: none !important;
+	box-shadow: none !important;
+	transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.awea-fg-root a.awea-fg-action-btn:hover,
+.awea-fg-root a.awea-fg-action-btn:focus-visible {
+	background-color: var(--awea-fg-active-accent);
+	color: var(--awea-fg-surface);
+	text-decoration: none !important;
+	transform: translateY(-2px);
+}
+
+.awea-fg-root a.awea-fg-action-btn:focus-visible {
+	outline: 2px solid var(--awea-fg-active-accent);
+	outline-offset: 2px;
+}
+
+.awea-fg-action-btn svg {
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+5. Card Body
+   -------------------------------------------------------------------------- */
+.awea-fg-body {
+	padding: 20px 22px;
+	display: flex;
+	flex-direction: column;
+}
+
+.awea-fg-subtitle {
+	color: var(--awea-fg-active-accent);
+	margin-bottom: 4px;
+	line-height: 1.25;
+}
+
+.awea-fg-root .awea-fg-title {
+	margin: 0;
+	color: var(--awea-fg-primary);
+	word-break: break-word;
+	transition: color 0.22s ease;
+}
+
+.awea-fg-card:hover .awea-fg-title {
+	color: var(--awea-fg-active-accent);
+}
+
+.awea-fg-style-overlay .awea-fg-card:hover .awea-fg-title {
+	color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+6. Accessibility & Responsive
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-fg-pill-indicator,
+	.awea-fg-thumb img,
+	.awea-fg-item,
+	.awea-fg-card,
+	.awea-fg-actions,
+	.awea-fg-action-btn,
+	.awea-fg-title {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.awea-fg-nav-wrapper {
+		overflow-x: auto;
+		padding-bottom: 6px;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.awea-fg-nav-track {
+		flex-wrap: nowrap;
+	}
+
+	.awea-fg-card {
+		border-radius: 14px;
+	}
+
+	.awea-fg-actions {
+		opacity: 1;
+		transform: none;
+	}
+
+	.awea-fg-body {
+		padding: 16px 18px;
+	}
+}

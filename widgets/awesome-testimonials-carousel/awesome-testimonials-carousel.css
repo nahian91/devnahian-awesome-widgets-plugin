@@ -1,0 +1,434 @@
+/* ==========================================================================
+   Awesome Testimonials Carousel Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+@property --awea-beam-angle {
+	syntax: "<angle>";
+	initial-value: 0deg;
+	inherits: false;
+}
+
+.awea-testimonials-carousel-wrapper {
+	--awea-tsc-primary: var(--e-global-color-primary, #111827);
+	--awea-tsc-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-tsc-text: var(--e-global-color-text, #374151);
+	--awea-tsc-accent: var(--e-global-color-accent, #6366f1);
+	--awea-tsc-surface: var(--e-global-color-background, #ffffff);
+	--awea-tsc-border: color-mix(in srgb, currentColor 12%, transparent);
+
+	position: relative;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.awea-testimonials-carousel-wrapper *,
+.awea-testimonials-carousel-wrapper *::before,
+.awea-testimonials-carousel-wrapper *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-tsc-preset-saas .awea-testimonial-card.awea-tsc-featured {
+	box-shadow: 0 20px 40px -16px color-mix(in srgb, var(--awea-tsc-active-accent) 24%, transparent);
+}
+
+.awea-tsc-preset-agency .awea-testimonial-card:hover .awea-testimonial-quote-brand {
+	transform: rotate(-6deg) scale(1.06);
+}
+
+.awea-tsc-preset-corporate .awea-testimonial-card:hover,
+.awea-tsc-preset-corporate .awea-testimonial-card:hover .awea-testimonial-quote-brand,
+.awea-tsc-preset-corporate .awea-testimonials-carousel-wrapper .awea-carousel-arrow-border:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-tsc-preset-ecommerce .awea-testimonial-verify {
+	background-color: color-mix(in srgb, var(--awea-tsc-active-accent) 18%, transparent);
+}
+
+.awea-testimonials {
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+/* Individual Card Architecture & Entrance */
+.awea-testimonial-card {
+	--awea-tsc-active-accent: var(--awea-tsc-item-accent, var(--awea-tsc-accent));
+	--awea-tsc-beam-color: var(--awea-tsc-active-accent);
+	--awea-beam-speed: 3.5s;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	width: 100%;
+	padding: 32px 30px;
+	border-radius: 16px;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-tsc-border);
+	overflow: hidden;
+	box-sizing: border-box;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-tsc-enter-fade-up .awea-testimonial-card {
+	animation: aweaTscFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaTscFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.awea-tsc-enter-blur-fade .awea-testimonial-card {
+	animation: aweaTscBlurFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaTscBlurFade {
+	from {
+		opacity: 0;
+		filter: blur(6px);
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+.awea-testimonial-card.awea-tsc-featured {
+	border-color: var(--awea-tsc-active-accent);
+	box-shadow: 0 16px 34px -12px color-mix(in srgb, var(--awea-tsc-active-accent) 22%, transparent);
+}
+
+.awea-testimonial-card:hover {
+	border-color: var(--awea-tsc-active-accent);
+	box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--awea-tsc-primary) 12%, transparent);
+}
+
+.awea-tsc-motion-lift .awea-testimonial-card:hover {
+	transform: translateY(-4px);
+}
+
+.awea-tsc-motion-scale .awea-testimonial-card:hover {
+	transform: scale(1.015);
+}
+
+/* Kinetic Border Beam Masking */
+.awea-testimonial-card.awea-has-beam::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1.5px;
+	background: conic-gradient(from var(--awea-beam-angle), transparent 70%, var(--awea-tsc-beam-color), transparent);
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	pointer-events: none;
+}
+
+@keyframes aweaBeamSpin {
+	to {
+		--awea-beam-angle: 360deg;
+	}
+}
+
+.awea-testimonial-card.awea-has-beam:hover::after {
+	opacity: 1;
+	animation: aweaBeamSpin var(--awea-beam-speed, 3.5s) linear infinite;
+}
+
+/* Watermark Brand Quote */
+.awea-testimonial-quote-brand {
+	position: absolute;
+	top: 24px;
+	inset-inline-end: 24px;
+	width: 44px;
+	height: 44px;
+	opacity: 0.1;
+	color: var(--awea-tsc-active-accent);
+	z-index: 1;
+	pointer-events: none;
+	transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-testimonial-card:hover .awea-testimonial-quote-brand {
+	opacity: 0.18;
+	transform: scale(1.05);
+}
+
+/* Rating Stars */
+.awea-testimonial-stars {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	position: relative;
+	z-index: 2;
+	margin-bottom: 16px;
+}
+
+.awea-testimonial-stars i {
+	font-size: 14px;
+	line-height: 1;
+}
+
+.awea-star-filled {
+	color: #f59e0b;
+}
+
+.awea-star-empty {
+	color: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+/* Review Headline & Speech Text (Theme-safe blockquote reset) */
+.awea-testimonial-headline {
+	margin: 0 0 8px 0;
+	position: relative;
+	z-index: 2;
+	color: var(--awea-tsc-primary);
+	word-break: break-word;
+}
+
+.awea-testimonial-card blockquote.awea-testimonial-text {
+	margin: 0 0 24px 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	position: relative;
+	z-index: 2;
+	color: var(--awea-tsc-text);
+	font-style: italic;
+	word-break: break-word;
+}
+
+.awea-testimonial-card blockquote.awea-testimonial-text::before,
+.awea-testimonial-card blockquote.awea-testimonial-text::after {
+	content: none !important;
+}
+
+/* Author Footer Lockup */
+.awea-testimonial-card footer.awea-testimonial-footer {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: auto;
+	padding: 18px 0 0 0 !important;
+	background: transparent !important;
+	border: none;
+	border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+	position: relative;
+	z-index: 2;
+}
+
+/* Avatar Photo */
+.awea-testimonial-avatar {
+	width: 48px;
+	height: 48px;
+	border-radius: 100%;
+	object-fit: cover;
+	flex-shrink: 0;
+	border: 1px solid var(--awea-tsc-border);
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-testimonial-card:hover .awea-testimonial-avatar {
+	transform: scale(1.05);
+}
+
+.awea-testimonial-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.awea-testimonial-card .awea-testimonial-name {
+	margin: 0;
+	color: var(--awea-tsc-primary);
+	word-break: break-word;
+}
+
+.awea-testimonial-desg {
+	font-style: normal;
+	color: var(--awea-tsc-secondary);
+	display: block;
+	word-break: break-word;
+}
+
+/* Verified Customer Badge */
+.awea-testimonial-verify {
+	margin-inline-start: auto;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background-color: color-mix(in srgb, var(--awea-tsc-active-accent) 14%, transparent);
+	color: var(--awea-tsc-active-accent);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-testimonial-card:hover .awea-testimonial-verify {
+	transform: scale(1.08);
+}
+
+.awea-testimonial-verify svg {
+	width: 12px;
+	height: 12px;
+}
+
+/* ==========================================================================
+   Owl Carousel Navigation Controls (Theme-safe button reset)
+   ========================================================================== */
+.awea-testimonials.owl-carousel .owl-stage-outer {
+	padding: 8px 0;
+}
+
+.awea-testimonials .owl-nav {
+	position: static;
+}
+
+.awea-testimonials .owl-nav button.owl-prev,
+.awea-testimonials .owl-nav button.owl-next {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	z-index: 10;
+	outline: none;
+}
+
+.awea-testimonials .owl-nav button.owl-prev {
+	left: -20px;
+}
+
+.awea-testimonials .owl-nav button.owl-next {
+	right: -20px;
+}
+
+.awea-testimonials-carousel-wrapper .awea-carousel-arrow-border {
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--awea-tsc-surface);
+	border: 1px solid var(--awea-tsc-border);
+	cursor: pointer;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease,
+		transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-testimonials-carousel-wrapper .awea-carousel-arrow-border i {
+	color: var(--awea-tsc-primary);
+	transition: color 0.25s ease;
+}
+
+.awea-testimonials-carousel-wrapper .awea-carousel-arrow-border:hover {
+	background-color: var(--awea-tsc-accent);
+	border-color: var(--awea-tsc-accent);
+	color: var(--awea-tsc-surface);
+	transform: scale(1.05);
+}
+
+.awea-testimonials-carousel-wrapper .awea-carousel-arrow-border:hover i {
+	color: var(--awea-tsc-surface);
+}
+
+.awea-testimonials .owl-dots {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-top: 24px;
+}
+
+.awea-testimonials .owl-dots button.owl-dot {
+	width: 8px;
+	height: 8px;
+	min-width: 0;
+	min-height: 0;
+	border-radius: 50%;
+	background-color: color-mix(in srgb, currentColor 20%, transparent);
+	border: none !important;
+	box-shadow: none !important;
+	margin: 0 5px;
+	padding: 0 !important;
+	outline: none;
+	cursor: pointer;
+	transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.awea-testimonials .owl-dots button.owl-dot.active {
+	background-color: var(--awea-tsc-accent);
+	transform: scale(1.25);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+	.awea-testimonial-card.awea-has-beam:hover::after {
+		animation: none !important;
+	}
+
+	.awea-testimonial-card,
+	.awea-testimonial-quote-brand,
+	.awea-testimonial-avatar,
+	.awea-testimonial-verify,
+	.awea-testimonials-carousel-wrapper .awea-carousel-arrow-border {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+/* Mobile (<= 768px) */
+@media (max-width: 768px) {
+	.awea-testimonials .owl-nav button.owl-prev {
+		left: -6px;
+	}
+	.awea-testimonials .owl-nav button.owl-next {
+		right: -6px;
+	}
+	.awea-testimonials-carousel-wrapper .awea-carousel-arrow-border {
+		width: 36px;
+		height: 36px;
+	}
+	.awea-testimonial-card {
+		padding: 24px 20px;
+		border-radius: 14px;
+	}
+}

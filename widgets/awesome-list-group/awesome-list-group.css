@@ -1,0 +1,431 @@
+/* ==========================================================================
+   Awesome List Group Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-lg-container {
+	--awea-lg-primary: var(--e-global-color-primary, #111827);
+	--awea-lg-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-lg-text: var(--e-global-color-text, #374151);
+	--awea-lg-accent: var(--e-global-color-accent, #6366f1);
+	--awea-lg-surface: var(--e-global-color-background, #ffffff);
+	--awea-lg-border: color-mix(in srgb, currentColor 12%, transparent);
+
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.awea-lg-container *,
+.awea-lg-container *::before,
+.awea-lg-container *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-lg-preset-saas .awea-lg-item.awea-lg-featured {
+	box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--awea-lg-active-accent) 22%, transparent);
+}
+
+.awea-lg-preset-agency .awea-lg-item:hover .awea-lg-icon:not(.is-photo) {
+	transform: rotate(-4deg) scale(1.06);
+}
+
+.awea-lg-preset-corporate .awea-lg-item:hover,
+.awea-lg-preset-corporate .awea-lg-item:hover .awea-lg-icon,
+.awea-lg-preset-corporate .awea-lg-item:hover .awea-lg-arrow {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-lg-preset-ecommerce .awea-lg-mode-separated .awea-lg-item:hover {
+	border-color: var(--awea-lg-active-accent);
+	box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--awea-lg-active-accent) 24%, transparent);
+}
+
+/* Header */
+.awea-lg-header {
+	margin-bottom: 24px;
+}
+
+.awea-lg-eyebrow {
+	display: block;
+	color: var(--awea-lg-accent);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	margin-bottom: 4px;
+}
+
+.awea-lg-container .awea-lg-heading {
+	margin: 0;
+	color: var(--awea-lg-primary);
+}
+
+/* List Wrapper */
+.awea-lg-wrap {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	align-items: stretch;
+}
+
+/* --------------------------------------------------------------------------
+1. Single Box (Grouped Rows) Mode
+   -------------------------------------------------------------------------- */
+.awea-lg-mode-connected .awea-lg-wrap {
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-lg-border);
+	border-radius: 20px;
+	padding: 12px;
+	gap: 0;
+}
+
+.awea-lg-mode-connected .awea-lg-item,
+.awea-lg-mode-frameless .awea-lg-item {
+	border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+	border-radius: 0;
+}
+
+.awea-lg-mode-connected .awea-lg-item {
+	border-radius: 14px;
+}
+
+.awea-lg-mode-connected .awea-lg-item:last-child,
+.awea-lg-mode-frameless .awea-lg-item:last-child {
+	border-bottom: none;
+}
+
+/* --------------------------------------------------------------------------
+2. Separate Cards Mode
+   -------------------------------------------------------------------------- */
+.awea-lg-mode-separated .awea-lg-wrap {
+	column-gap: 14px;
+	row-gap: 14px;
+	background: transparent;
+	border: none;
+	padding: 0;
+}
+
+.awea-lg-mode-separated .awea-lg-item {
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-lg-border);
+	border-radius: 16px;
+}
+
+.awea-lg-mode-separated .awea-lg-item:hover {
+	border-color: var(--awea-lg-active-accent);
+	box-shadow: 0 16px 32px -14px color-mix(in srgb, var(--awea-lg-primary) 12%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+3. List Row Structure, Entrance & Hover Effects (Theme-safe link reset)
+   -------------------------------------------------------------------------- */
+.awea-lg-container .awea-lg-item,
+.awea-lg-container a.awea-lg-item,
+.awea-lg-container a.awea-lg-item:hover,
+.awea-lg-container a.awea-lg-item:focus {
+	--awea-lg-active-accent: var(--awea-lg-item-accent, var(--awea-lg-accent));
+	--awea-lg-soft-tint: color-mix(in srgb, var(--awea-lg-active-accent) 10%, transparent);
+
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	height: 100%;
+	padding: 20px 22px;
+	border-radius: 16px;
+	text-decoration: none !important;
+	box-shadow: none;
+	color: inherit;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--awea-lg-index, 0) * 55ms), calc(var(--awea-lg-index, 0) * 55ms), calc(var(--awea-lg-index, 0) * 55ms), 0ms, calc(var(--awea-lg-index, 0) * 55ms), calc(var(--awea-lg-index, 0) * 55ms);
+}
+
+.awea-lg-container .awea-lg-item:hover {
+	transition-delay: 0ms !important;
+}
+
+.awea-lg-enter-fade-up .awea-lg-item:not(.is-visible),
+.awea-lg-enter-blur-fade .awea-lg-item:not(.is-visible) {
+	opacity: 0;
+}
+
+.awea-lg-enter-fade-up .awea-lg-item:not(.is-visible) {
+	transform: translateY(14px);
+}
+
+.awea-lg-enter-blur-fade .awea-lg-item:not(.is-visible) {
+	filter: blur(6px);
+	transform: translateY(10px);
+}
+
+.awea-lg-enter-fade-up .awea-lg-item.is-visible,
+.awea-lg-enter-blur-fade .awea-lg-item.is-visible {
+	opacity: 1;
+	filter: blur(0);
+	transform: translateY(0);
+}
+
+.awea-lg-item.awea-lg-featured {
+	background-color: color-mix(in srgb, var(--awea-lg-active-accent) 5%, transparent);
+}
+
+.awea-lg-mode-separated .awea-lg-item.awea-lg-featured {
+	border-color: var(--awea-lg-active-accent);
+	box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--awea-lg-active-accent) 20%, transparent);
+}
+
+.awea-lg-container .awea-lg-item:hover {
+	background-color: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.awea-lg-motion-slide .awea-lg-item:hover {
+	transform: translateX(4px);
+}
+
+.awea-lg-motion-lift .awea-lg-item:hover {
+	transform: translateY(-4px);
+}
+
+.awea-lg-item:focus-visible {
+	outline: 2px solid var(--awea-lg-active-accent);
+	outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+4. Icon Box, Number & Photo
+   -------------------------------------------------------------------------- */
+.awea-lg-icon {
+	width: 50px;
+	height: 50px;
+	border-radius: 14px;
+	background-color: var(--awea-lg-soft-tint);
+	border: 1px solid transparent;
+	color: var(--awea-lg-active-accent);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	overflow: hidden;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease,
+		transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-lg-ishape-circle .awea-lg-icon {
+	border-radius: 50% !important;
+}
+
+.awea-lg-ishape-square .awea-lg-icon {
+	border-radius: 0 !important;
+}
+
+.awea-lg-icon.is-photo {
+	padding: 0;
+	background: transparent;
+}
+
+.awea-lg-icon.is-photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.awea-lg-num-txt {
+	font-weight: 800;
+	font-size: 0.95em;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.awea-lg-icon-solid .awea-lg-icon:not(.is-photo) {
+	background-color: var(--awea-lg-active-accent);
+	color: var(--awea-lg-surface);
+}
+
+.awea-lg-icon-framed .awea-lg-icon:not(.is-photo) {
+	background-color: transparent;
+	border-width: 1.5px;
+	border-color: var(--awea-lg-active-accent);
+}
+
+.awea-lg-icon-minimal .awea-lg-icon:not(.is-photo) {
+	width: auto;
+	height: auto;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+}
+
+.awea-lg-icon i {
+	font-size: 18px;
+	line-height: 1;
+}
+
+.awea-lg-icon svg {
+	width: 18px;
+	height: 18px;
+	display: block;
+	fill: currentColor;
+}
+
+.awea-lg-item:hover .awea-lg-icon:not(.is-photo) {
+	background-color: var(--awea-lg-active-accent);
+	border-color: var(--awea-lg-active-accent);
+	color: var(--awea-lg-surface);
+	transform: scale(1.05);
+}
+
+.awea-lg-icon-minimal .awea-lg-item:hover .awea-lg-icon:not(.is-photo) {
+	background: transparent !important;
+	color: var(--awea-lg-active-accent);
+}
+
+.awea-lg-item:hover .awea-lg-icon svg {
+	fill: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+5. Typography Spine
+   -------------------------------------------------------------------------- */
+.awea-lg-body {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.awea-lg-subtitle {
+	display: block;
+	margin: 0 0 3px 0;
+	color: var(--awea-lg-secondary);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.awea-lg-container .awea-lg-title {
+	margin: 0 0 4px 0;
+	color: var(--awea-lg-primary);
+	word-break: break-word;
+	transition: color 0.25s ease;
+}
+
+.awea-lg-item:hover .awea-lg-title {
+	color: var(--awea-lg-active-accent);
+}
+
+.awea-lg-desc {
+	margin: 0;
+	color: var(--awea-lg-text);
+	word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+6. Trailing Tag Pill & Chevron Arrow
+   -------------------------------------------------------------------------- */
+.awea-lg-meta {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+	margin-inline-start: 8px;
+}
+
+.awea-lg-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 100px;
+	background-color: var(--awea-lg-soft-tint);
+	border: 1px solid color-mix(in srgb, var(--awea-lg-active-accent) 20%, transparent);
+	color: var(--awea-lg-active-accent);
+	font-size: 0.72em;
+	font-weight: 600;
+	line-height: 1.2;
+	user-select: none;
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-lg-item:hover .awea-lg-badge {
+	transform: translateY(-1px);
+}
+
+.awea-lg-arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--awea-lg-text);
+	opacity: 0.65;
+	transition:
+		color 0.25s ease,
+		opacity 0.25s ease,
+		transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-lg-arrow svg {
+	width: 17px;
+	height: 17px;
+}
+
+.awea-lg-item:hover .awea-lg-arrow {
+	color: var(--awea-lg-active-accent);
+	opacity: 1;
+	transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+7. Accessibility & Responsive
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.awea-lg-item,
+	.awea-lg-icon,
+	.awea-lg-badge,
+	.awea-lg-arrow {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 640px) {
+	.awea-lg-mode-connected .awea-lg-wrap {
+		padding: 8px;
+		border-radius: 14px;
+	}
+
+	.awea-lg-container .awea-lg-item {
+		padding: 16px;
+		gap: 14px;
+		border-radius: 12px;
+		flex-wrap: wrap;
+	}
+
+	.awea-lg-meta {
+		margin-inline-start: auto;
+	}
+
+	.awea-lg-icon {
+		width: 42px;
+		height: 42px;
+		border-radius: 12px;
+	}
+
+	.awea-lg-icon i {
+		font-size: 16px;
+	}
+
+	.awea-lg-icon svg {
+		width: 16px;
+		height: 16px;
+	}
+}

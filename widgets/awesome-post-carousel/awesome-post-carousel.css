@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Awesome Post Carousel Widget (Global Token Edition v3.0.0 - Production Ready)
+   ========================================================================== */
+
+.awea-post-carousel-wrap {
+	--awea-pc-primary: var(--e-global-color-primary, #111827);
+	--awea-pc-secondary: var(--e-global-color-secondary, #4b5563);
+	--awea-pc-text: var(--e-global-color-text, #374151);
+	--awea-pc-accent: var(--e-global-color-accent, #6366f1);
+	--awea-pc-surface: var(--e-global-color-background, #ffffff);
+	--awea-pc-border: color-mix(in srgb, currentColor 12%, transparent);
+	--awea-pc-bar-size: 4px;
+
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+.awea-post-carousel-wrap *,
+.awea-post-carousel-wrap *::before,
+.awea-post-carousel-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   0. Site Style Presets (Base Layer - Overridden Cleanly by Manual Controls)
+   -------------------------------------------------------------------------- */
+.awea-pc-preset-saas .awea-post-carousel-wrap .awea-blog-card:hover {
+	box-shadow: 0 20px 40px -16px color-mix(in srgb, var(--awea-pc-accent) 22%, transparent);
+}
+
+.awea-pc-preset-agency .awea-post-carousel-wrap .awea-blog-card:hover .awea-blog-img {
+	transform: scale(1.06) rotate(-1deg);
+}
+
+.awea-pc-preset-corporate .awea-post-carousel-wrap .awea-blog-card:hover,
+.awea-pc-preset-corporate .awea-post-carousel-wrap .awea-blog-card:hover .awea-blog-img,
+.awea-pc-preset-corporate .awea-carousel-arrow-border:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+.awea-pc-preset-ecommerce .awea-post-carousel-wrap .awea-blog-link {
+	font-weight: 600;
+}
+
+.awea-post-carousel {
+	width: 100%;
+	position: relative;
+	box-sizing: border-box;
+}
+
+/* 1. Blog Card Shell & Entrance */
+.awea-post-carousel-wrap .awea-blog-card {
+	position: relative;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 3%, transparent);
+	border: 1px solid var(--awea-pc-border);
+	border-radius: 16px;
+	padding: 24px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	height: 100%;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.3s ease,
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-pc-enter-fade-up .awea-post-carousel-wrap .awea-blog-card {
+	animation: aweaPcFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaPcFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.awea-pc-enter-blur-fade .awea-post-carousel-wrap .awea-blog-card {
+	animation: aweaPcBlurFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aweaPcBlurFade {
+	from {
+		opacity: 0;
+		filter: blur(6px);
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+.awea-pc-motion-lift .awea-post-carousel-wrap .awea-blog-card:hover {
+	transform: translateY(-4px);
+}
+
+.awea-pc-motion-scale .awea-post-carousel-wrap .awea-blog-card:hover {
+	transform: scale(1.015);
+}
+
+.awea-post-carousel-wrap .awea-blog-card:hover {
+	border-color: var(--awea-pc-accent);
+	box-shadow: 0 20px 40px -15px color-mix(in srgb, var(--awea-pc-primary) 12%, transparent);
+}
+
+/* Accent Line Indicator */
+.awea-pc-accent-bar {
+	display: none;
+	position: absolute;
+	z-index: 3;
+	left: 0;
+	right: 0;
+	height: var(--awea-pc-bar-size);
+	background-color: var(--awea-pc-accent);
+	pointer-events: none;
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-pc-bar-top-always .awea-pc-accent-bar,
+.awea-pc-bar-top-hover .awea-pc-accent-bar {
+	display: block;
+	top: 0;
+}
+
+.awea-pc-bar-top-hover .awea-pc-accent-bar {
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+.awea-pc-bar-top-hover .awea-blog-card:hover .awea-pc-accent-bar {
+	transform: scaleX(1);
+}
+
+.awea-pc-bar-bottom-hover .awea-pc-accent-bar {
+	display: block;
+	bottom: 0;
+	transform: scaleX(0);
+	transform-origin: center;
+}
+
+.awea-pc-bar-bottom-hover .awea-blog-card:hover .awea-pc-accent-bar {
+	transform: scaleX(1);
+}
+
+/* 2. Featured Image Frame */
+.awea-post-carousel-wrap .awea-blog-img-wrap {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	border-radius: 12px;
+	overflow: hidden;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	margin-bottom: 18px;
+	box-sizing: border-box;
+}
+
+.awea-post-carousel-wrap .awea-blog-img-link {
+	display: block;
+	width: 100%;
+	height: 100%;
+	text-decoration: none !important;
+	box-shadow: none !important;
+}
+
+.awea-post-carousel-wrap .awea-blog-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.awea-post-carousel-wrap .awea-blog-card:hover .awea-blog-img {
+	transform: scale(1.05);
+}
+
+.awea-post-carousel-wrap a.awea-blog-badge,
+.awea-post-carousel-wrap a.awea-blog-badge:hover,
+.awea-post-carousel-wrap a.awea-blog-badge:focus {
+	position: absolute;
+	top: 12px;
+	inset-inline-start: 12px;
+	z-index: 2;
+	padding: 5px 12px;
+	border-radius: 100px;
+	background-color: var(--awea-pc-accent);
+	border: 1px solid color-mix(in srgb, var(--awea-pc-surface) 20%, transparent);
+	color: var(--awea-pc-surface);
+	text-decoration: none !important;
+	box-shadow: none !important;
+	font-size: 0.72em;
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	line-height: 1.2;
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.awea-post-carousel-wrap a.awea-blog-badge:hover,
+.awea-post-carousel-wrap a.awea-blog-badge:focus-visible {
+	opacity: 0.95;
+	transform: translateY(-1px);
+}
+
+/* 3. Card Body & Typography */
+.awea-post-carousel-wrap .awea-blog-body {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+}
+
+.awea-post-carousel-wrap .awea-blog-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	color: var(--awea-pc-secondary);
+	margin-bottom: 10px;
+	line-height: 1.2;
+}
+
+.awea-post-carousel-wrap .awea-meta-dot {
+	opacity: 0.4;
+}
+
+.awea-post-carousel-wrap .awea-blog-title {
+	margin-top: 0;
+	margin-bottom: 12px;
+	word-break: break-word;
+}
+
+.awea-post-carousel-wrap .awea-blog-title a,
+.awea-post-carousel-wrap .awea-blog-title a:hover,
+.awea-post-carousel-wrap .awea-blog-title a:focus {
+	text-decoration: none !important;
+	box-shadow: none !important;
+	color: var(--awea-pc-primary);
+	transition: color 0.25s ease;
+}
+
+.awea-post-carousel-wrap .awea-blog-card:hover .awea-blog-title a,
+.awea-post-carousel-wrap .awea-blog-title a:hover {
+	color: var(--awea-pc-accent);
+}
+
+.awea-post-carousel-wrap .awea-blog-desc {
+	color: var(--awea-pc-text);
+	margin-top: 0;
+	margin-bottom: 20px;
+	word-break: break-word;
+}
+
+/* 4. Card Footer Lockup */
+.awea-post-carousel-wrap .awea-blog-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 16px;
+	border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+	margin-top: auto;
+	gap: 12px;
+}
+
+.awea-post-carousel-wrap a.awea-blog-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	padding: 8px 16px;
+	border-radius: 100px;
+	background-color: color-mix(in srgb, currentColor 6%, transparent);
+	color: var(--awea-pc-primary);
+	border: 1px solid transparent;
+	transition:
+		background-color 0.25s ease,
+		color 0.25s ease,
+		transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+	line-height: 1;
+}
+
+.awea-post-carousel-wrap a.awea-blog-link:focus-visible {
+	outline: 2px solid var(--awea-pc-accent);
+	outline-offset: 2px;
+}
+
+.awea-post-carousel-wrap a.awea-blog-link svg {
+	width: 13px;
+	height: 13px;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-post-carousel-wrap .awea-blog-card:hover a.awea-blog-link,
+.awea-post-carousel-wrap a.awea-blog-link:hover,
+.awea-post-carousel-wrap a.awea-blog-link:focus-visible {
+	background-color: var(--awea-pc-accent);
+	color: var(--awea-pc-surface);
+	text-decoration: none !important;
+}
+
+.awea-post-carousel-wrap .awea-blog-card:hover a.awea-blog-link svg {
+	transform: translateX(4px);
+}
+
+.awea-post-carousel-wrap .awea-blog-num {
+	color: var(--awea-pc-secondary);
+	opacity: 0.45;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+/* 5. Carousel Navigation & Dots (Theme-safe button reset) */
+.awea-post-carousel.owl-carousel .owl-stage-outer {
+	padding: 8px 0;
+}
+
+.awea-post-carousel .owl-nav {
+	position: static;
+}
+
+.awea-post-carousel .owl-nav button.owl-prev,
+.awea-post-carousel .owl-nav button.owl-next {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	z-index: 10;
+	outline: none;
+}
+
+.awea-post-carousel .owl-nav button.owl-prev {
+	left: -20px;
+}
+
+.awea-post-carousel .owl-nav button.owl-next {
+	right: -20px;
+}
+
+.awea-carousel-arrow-border {
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--awea-pc-surface);
+	border: 1px solid var(--awea-pc-border);
+	cursor: pointer;
+	transition:
+		background-color 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease,
+		transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.awea-carousel-arrow-border i {
+	color: var(--awea-pc-primary);
+	transition: color 0.25s ease;
+}
+
+.awea-carousel-arrow-border:hover {
+	background-color: var(--awea-pc-accent);
+	border-color: var(--awea-pc-accent);
+	color: var(--awea-pc-surface);
+	transform: scale(1.05);
+}
+
+.awea-carousel-arrow-border:hover i {
+	color: var(--awea-pc-surface);
+}
+
+.awea-post-carousel .owl-dots {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-top: 24px;
+}
+
+.awea-post-carousel .owl-dots button.owl-dot {
+	width: 8px;
+	height: 8px;
+	min-width: 0;
+	min-height: 0;
+	border-radius: 50%;
+	background-color: color-mix(in srgb, currentColor 20%, transparent);
+	border: none !important;
+	box-shadow: none !important;
+	margin: 0 5px;
+	padding: 0 !important;
+	outline: none;
+	cursor: pointer;
+	transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.awea-post-carousel .owl-dots button.owl-dot.active {
+	background-color: var(--awea-pc-accent);
+	transform: scale(1.25);
+}
+
+/* Accessibility & Mobile */
+@media (prefers-reduced-motion: reduce) {
+	.awea-post-carousel-wrap .awea-blog-card,
+	.awea-post-carousel-wrap .awea-blog-img,
+	.awea-post-carousel-wrap .awea-blog-badge,
+	.awea-post-carousel-wrap .awea-blog-link,
+	.awea-post-carousel-wrap .awea-blog-link svg,
+	.awea-pc-accent-bar,
+	.awea-carousel-arrow-border {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		filter: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.awea-post-carousel .owl-nav button.owl-prev {
+		left: -6px;
+	}
+	.awea-post-carousel .owl-nav button.owl-next {
+		right: -6px;
+	}
+	.awea-carousel-arrow-border {
+		width: 36px;
+		height: 36px;
+	}
+	.awea-post-carousel-wrap .awea-blog-card {
+		padding: 18px;
+		border-radius: 14px;
+	}
+	.awea-post-carousel-wrap .awea-blog-img-wrap {
+		border-radius: 10px;
+		margin-bottom: 14px;
+	}
+}
